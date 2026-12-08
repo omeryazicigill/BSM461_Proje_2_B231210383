@@ -667,7 +667,7 @@ Onay (ad + tarih): Kadir Duyan ☑ 2026-12-08 · Metehan Köse ☑ 2026-12-08 ·
 ## Kaynakça
 
 1. BSM461 dönem projesi başlangıç kiti, `KIT_README.md`. https://github.com/sumeyyekaynak/bsm461-proje-kit (README'si `KIT_README.md` ile bayt bayt aynı, 2026-12-07'de kontrol edildi).
-2. BSM461 dönem projesi ödev yönergesi, Bölüm 6 (rapor düzeni). ⚠️ EKSİK: yönergenin URL'si ya da yayın yeri.
+2. BSM461 dönem projesi ödev yönergesi, Bölüm 6 (rapor düzeni). Sakarya Üniversitesi SABİS ders sayfasında öğrencilere paylaşıldı; herkese açık bağlantısı yok.
 3. Apache Kafka 4.0 Documentation (replikasyon, `acks`, `min.insync.replicas`). https://kafka.apache.org/40/documentation.html
 4. librdkafka Configuration properties (`message.timeout.ms`, bölümleyici). https://github.com/confluentinc/librdkafka/blob/master/CONFIGURATION.md
 5. Apache Spark 3.5.3 Documentation. https://spark.apache.org/docs/3.5.3/
