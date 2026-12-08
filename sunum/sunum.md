@@ -74,9 +74,9 @@ lang: tr
 
 ::: {.iki}
 ::: {}
-- **Claude Code:** kurulum, kod, deneyler, belgeler
-- İnsan denetimi: her aşama incelendi ve onaylandı
-- Yapay zekâ payı: kod %… · metin %…
+- **ChatGPT:** konu ve akış tartışması, iş tanımları
+- **Claude Code:** kod ~%90 · rapor metni ~%85
+- **Grup:** akış kararları, test ve onay
 :::
 ::: {.s .turuncu .dar style="flex:0 0 4.2in"}
 [0]{.n} [kanıt dosyasında bulunamayan sayı]{.e} [rapordaki her sayı denetlendi]{.k}

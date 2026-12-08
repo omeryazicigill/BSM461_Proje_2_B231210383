@@ -617,18 +617,15 @@ Kitin özgün ayarında Kafka'nın günlük dizini `/tmp/kafka-logs` idi ve comp
 
 ## 12. Yapay zekâ kullanım beyanı (Z12)
 
-*Tablo 12.1 – Yapay zekâ kullanımı*
+*Tablo 12.1 – Yapay zekâ kullanımı (paylar grubun tahminidir)*
 
-| Araç | Hangi adımda | Ne kadar |
+| Araç | Hangi adımda | Ne kadarı |
 |---|---|---|
-| Claude (Anthropic) — Claude Code, Claude uygulamasının Remote Control özelliğiyle Omer'in Mac bilgisayarında | Z0–Z11: veri ve kit incelemesi, kurulum (Docker, override dosyası), kodlar (`is/`, `analiz/`, `pano/`), deneylerin çalıştırılması ve ölçümü, `docs/*.md` belgeleri, bu rapor taslağı ve sayı kontrol betiği | Yoğun: kodun ve belgelerin büyük bölümünün ilk hâli |
-| İnsan denetimi | Omer her aşamayı inceledi ve onayladı (ör. MongoDB bağlayıcısının indirilmesi, kararların kabulü) | Her aşamada |
+| ChatGPT (OpenAI) | Proje konusunun ve veri akışının tartışılması; Claude'a verilen iş tanımlarının (prompt) yazılması | Planlama: tartışma ChatGPT ile, akış kararları grubun · prompt metinleri ~%80 ChatGPT |
+| Claude (Anthropic) — Claude Code, Claude uygulamasının Remote Control özelliğiyle Omer'in Mac bilgisayarında | Z0–Z11: veri ve kit incelemesi, kurulum (Docker, override dosyası), kodlar (`is/`, `analiz/`, `pano/`), deneylerin çalıştırılması ve ölçümü, `docs/*.md` belgeleri, rapor taslağı, sayı kontrol betiği, sunum tasarımı | Kod ve kurulum ~%90 · deney ve ölçümler ~%80 · rapor metni ~%85 · sunum ~%80 |
+| Grup | Konunun ve akışın belirlenmesi, her aşamanın incelenmesi ve onayı (Omer), sistemin test edilmesi, iş bölümü (Tablo 13.1), raporun düzenlenmesi ve sunum | Akış kararları, kontrol, test ve onay: grup |
 
-Yapay zekânın ürettiği her sayı bir kanıt dosyasına bağlıdır (`kanit/`, `olcumler.csv`) ve `analiz/rapor_sayi_kontrol.py` ile denetlenmiştir (Ek B).
-
-> ⚠️ EKSİK: Grubun kullandığı başka yapay zekâ araçları (varsa) ve hangi adımda kullanıldıkları.
-
-> ⚠️ EKSİK: Grubun tahmini yapay zekâ payı (ör. kod %…, belge %…). Bu sayıyı grup vermeli; uydurmadık.
+Akış şöyleydi: grup konuyu ChatGPT ile tartışıp veri akışını belirledi, ChatGPT bu kararlardan Claude için iş tanımlarını yazdı, Claude kodu yazıp sistemi kurdu ve deneyleri çalıştırdı, grup sonuçları kontrol edip sistemi test etti. Kodun ve metnin büyük kısmı yapay zekâ ile üretildi; grup akışı belirledi, sonuçları kontrol etti ve her üye kendi bölümündeki kararları sunumda savunur. Yapay zekânın ürettiği her sayı bir kanıt dosyasına bağlıdır (`kanit/`, `olcumler.csv`) ve `analiz/rapor_sayi_kontrol.py` ile denetlenmiştir (Ek B).
 
 ---
 
