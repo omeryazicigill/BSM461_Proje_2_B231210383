@@ -1,0 +1,6 @@
+  s3://ham/satis_baslangic_stok.csv  (500 ürünün başlangıç stoğu)
+  s3://ham/boyut/satis/urunler.csv  (500 satır · boyut tablosu)
+  s3://ham/boyut/satis/magazalar.csv  (20 satır · boyut tablosu)
+  s3://ham/satis/tarih=2026-11-17/parca-9528e520.jsonl  (10.000 olay)
+  s3://ham/satis/tarih=2026-11-18/parca-e734a90c.jsonl  (10.000 olay)
+✓ toplam 20.000 satır S3'e yazıldı (içinde 41 tekrar) · grup B231210383

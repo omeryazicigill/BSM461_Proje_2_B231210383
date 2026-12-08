@@ -1,0 +1,12 @@
+s3a://tablolar/deney/yb/stok_canli: satır 497
+  v28 2026-11-20 08:42:44 MERGE {'numOutputRows': '496', 'numTargetRowsInserted': '0', 'numTargetRowsCopied': '389', 'numTargetRowsUpdated': '107', 'numSourceRows': '107'}
+  v29 2026-11-20 08:42:53 MERGE {'numOutputRows': '497', 'numTargetRowsInserted': '1', 'numTargetRowsCopied': '301', 'numTargetRowsUpdated': '195', 'numSourceRows': '196'}
+  v30 2026-11-20 08:46:36 MERGE {'numOutputRows': '497', 'numTargetRowsInserted': '0', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '497', 'numSourceRows': '497'}
+s3a://tablolar/deney/yb/akis_karantina: satır 36
+  v33 2026-11-20 08:42:44 STREAMING UPDATE {'numOutputRows': '1'}
+  v34 2026-11-20 08:42:52 STREAMING UPDATE {'numOutputRows': '0'}
+  v35 2026-11-20 08:46:34 STREAMING UPDATE {'numOutputRows': '18'}
+s3a://tablolar/deney/yb/magaza_saatlik_ciro_gecici: satır 20
+  v32 2026-11-20 08:42:52 MERGE {'numOutputRows': '20', 'numTargetRowsInserted': '0', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '20', 'numSourceRows': '20'}
+  v33 2026-11-20 08:42:56 MERGE {'numOutputRows': '20', 'numTargetRowsInserted': '0', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '20', 'numSourceRows': '20'}
+  v34 2026-11-20 08:46:36 MERGE {'numOutputRows': '20', 'numTargetRowsInserted': '0', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '20', 'numSourceRows': '20'}

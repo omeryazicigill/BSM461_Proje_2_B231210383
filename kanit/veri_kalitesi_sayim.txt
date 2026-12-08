@@ -1,0 +1,67 @@
+Z10 VERİ KALİTESİ SAYIMI · 2026-11-20T12:43:53+00:00 · analiz/veri_kalitesi.py
+Toplu kaynak: s3://ham/satis/ (14 dosya)
+
+=== TOPLU s3://ham/satis ===  (17 sn)
+satır: 3,000,000 · farklı satır: 2,994,123
+TEKRAR: 5,877 olay birden çok kez · fazladan kopya 5,877 (%0.196) · en çok 2 kez
+KİRLİ (en az bir alan eksik ya da boş): 6,205 satır (%0.207)
+  alan         eksik kayıt  boş alan   toplam
+  olay_zamani            0         0        0
+  siparis_id           510       526    1,036
+  magaza_id            568       497    1,065
+  urun_id              539       485    1,024
+  adet                 496       499      995
+  birim_fiyat          502       513    1,015
+  tur                  540       530    1,070
+  TOPLAM             3,155     3,050    6,205
+AKIBET (toplu_is.py kuralı satır satır uygulandı):
+  tutuldu: temiz                                             2,991,041
+  silindi: birebir tekrar (dropDuplicates)                       5,877
+  düzeltildi: birim_fiyat ürünün fiyatıyla dolduruldu            1,015
+  ayrı tutuldu: karantina                                        3,082
+  tutuldu: siparis_id boş (hiçbir analiz kullanmıyor)            1,035
+  tutuldu, mağaza analizlerinden hariç: magaza_id boş            1,061
+  karantina nedenleri: tur boş 1,068, urun_id boş 1,021, adet boş 993
+  kontrol: 3,000,000 = temiz 2,991,041 + tekrar 5,877 + karantina 3,082 → TUTUYOR
+DİĞER KONTROLLER (temiz satırlarda):
+  aynı içerik, farklı siparis_id (grup)                  4
+  aynı siparis_id, farklı içerik (siparis_id)            0
+  aynı ürüne birden çok fiyat (ürün)                     0
+  beklenmeyen alan içeren satır                          0
+  olay_zamani günleri (UTC): 2026-11-05 … 2026-11-18 (14 gün)
+
+GERÇEK TABLOLAR (Spark toplu_is.py çıktısı, DuckDB ile sayıldı):
+  s3://islenmis/satis            : 2,991,041 satır (magaza_id boş 1,061) · betiğin hesabı 2,991,041 → AYNI
+  s3://islenmis/satis_karantina  : 3,082 satır · betiğin hesabı 3,082 → AYNI
+
+Akış kaynağı: Kafka 'satislar' (6 bölüm, toplam 69,740 mesaj, okuma anı sonları)
+
+=== AKIŞ Kafka satislar ===  (0 sn)
+satır: 69,740 · farklı satır: 69,600
+TEKRAR: 140 olay birden çok kez · fazladan kopya 140 (%0.201) · en çok 2 kez
+KİRLİ (en az bir alan eksik ya da boş): 122 satır (%0.175)
+  alan         eksik kayıt  boş alan   toplam
+  olay_zamani            0         0        0
+  siparis_id             5        13       18
+  magaza_id             11         9       20
+  urun_id               17         0       17
+  adet                  17        10       27
+  birim_fiyat            6         9       15
+  tur                   15        10       25
+  TOPLAM                71        51      122
+AKIBET (toplu_is.py kuralı satır satır uygulandı):
+  tutuldu: temiz                                                69,531
+  ayrı tutuldu: karantina                                           69
+  tutuldu: siparis_id boş (hiçbir analiz kullanmıyor)               18
+  silindi: birebir tekrar (dropDuplicates)                         140
+  tutuldu, mağaza analizlerinden hariç: magaza_id boş               20
+  düzeltildi: birim_fiyat ürünün fiyatıyla dolduruldu               15
+  karantina nedenleri: adet boş 27, tur boş 25, urun_id boş 17
+  kontrol: 69,740 = temiz 69,531 + tekrar 140 + karantina 69 → TUTUYOR
+DİĞER KONTROLLER (temiz satırlarda):
+  aynı içerik, farklı siparis_id (grup)              1,066
+  aynı siparis_id, farklı içerik (siparis_id)       19,174
+  aynı ürüne birden çok fiyat (ürün)                     0
+  beklenmeyen alan içeren satır                          0
+  olay_zamani günleri (UTC): 2026-11-20 … 2026-11-20 (1 gün)
+

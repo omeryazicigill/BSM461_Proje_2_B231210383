@@ -1,0 +1,2 @@
+Grafik 1: En çok satan ürün 1 (elektronik) 1.623.645 adetle ikinci üründen 2.16 kat fazla satıyor; ilk 10 ürün mağazası bilinen tüm satış adedinin %53.0'ini oluşturuyor (çarpık talep).
+Grafik 2: Mağaza iade oranları %4.31 (mağaza 18) ile %4.56 (mağaza 15) arasında, genel ortalama %4.44; fark 0.25 puan. Üretici kodunda iade olasılığı mağazaya bağlı olmadığı için (uretici.py satır 180) bu farklar rastlantısal kabul edilmelidir.

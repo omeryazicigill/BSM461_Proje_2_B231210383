@@ -1,0 +1,92 @@
+### ES/Kibana kurulumu — 2026-11-20T09:31:43Z
+$ docker compose --profile servis --profile arama --profile pano up -d   (ilk seferde elasticsearch:8.15.3 ve kibana:8.15.3 imajları indirildi, 2 dk 13 sn)
+
+$ docker compose ps
+NAME             IMAGE                                                  STATUS
+bsm461-araclar   bsm461-araclar:2                                       Up 2 hours
+bsm461-es        docker.elastic.co/elasticsearch/elasticsearch:8.15.3   Up 17 seconds (healthy)
+bsm461-kafka     apache/kafka:4.0.0                                     Up 2 hours (healthy)
+bsm461-kibana    docker.elastic.co/kibana/kibana:8.15.3                 Up 6 seconds
+bsm461-mongo     mongo:7.0                                              Up 2 hours
+bsm461-s3        chrislusf/seaweedfs:4.48                               Up 2 hours (healthy)
+bsm461-spark     apache/spark:3.5.3-scala2.12-java17-python3-ubuntu     Up 2 hours
+
+$ curl -s localhost:9200
+{
+  "name" : "ac565f4433c3",
+  "cluster_name" : "docker-cluster",
+  "cluster_uuid" : "XXbPT_KHStC96RR45CR5DQ",
+  "version" : {
+    "number" : "8.15.3",
+    "build_flavor" : "default",
+    "build_type" : "docker",
+    "build_hash" : "f97532e680b555c3a05e73a74c28afb666923018",
+    "build_date" : "2024-10-09T22:08:00.328917561Z",
+    "build_snapshot" : false,
+    "lucene_version" : "9.11.1",
+    "minimum_wire_compatibility_version" : "7.17.0",
+    "minimum_index_compatibility_version" : "7.0.0"
+  },
+  "tagline" : "You Know, for Search"
+}
+
+$ curl -s localhost:9200/_cluster/health?pretty
+{
+  "cluster_name" : "docker-cluster",
+  "status" : "yellow",
+  "timed_out" : false,
+  "number_of_nodes" : 1,
+  "number_of_data_nodes" : 1,
+  "active_primary_shards" : 25,
+  "active_shards" : 25,
+  "relocating_shards" : 0,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 1,
+  "delayed_unassigned_shards" : 0,
+  "number_of_pending_tasks" : 17,
+  "number_of_in_flight_fetch" : 0,
+  "task_max_waiting_in_queue_millis" : 1004,
+  "active_shards_percent_as_number" : 96.15384615384616
+}
+$ curl -s localhost:5601/api/status (özet)
+sürüm 8.15.3 · genel durum unavailable · Status not yet reported
+
+$ docker compose exec araclar python araclar/dogrula.py
+
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
+  ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
+  ✅  Elasticsearch (yalnızca --profile arama ile)   küme durumu: green
+  ✅  MongoDB (yalnızca --profile servis ile)        MongoDB 7.0.48
+
+  🎉 Çekirdek kit çalışıyor.
+
+$ docker stats --no-stream
+NAME             MEM USAGE / LIMIT     CPU %
+bsm461-kibana    677.4MiB / 7.748GiB   10.23%
+bsm461-es        1.228GiB / 7.748GiB   20.14%
+bsm461-mongo     121.8MiB / 7.748GiB   0.53%
+bsm461-kafka     730.4MiB / 7.748GiB   1.37%
+bsm461-s3        542.5MiB / 7.748GiB   0.40%
+bsm461-spark     12.57MiB / 7.748GiB   0.00%
+bsm461-araclar   15.64MiB / 7.748GiB   0.00%
+
+### Yeniden başlatma (Docker kapatılıp açıldıktan sonra) — 2026-11-20T11:27:05Z
+$ curl -s localhost:5601/api/status (özet)
+sürüm 8.15.3 · genel durum available · All services and plugins are available
+$ docker compose exec araclar python araclar/dogrula.py
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
+  ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
+  ✅  Elasticsearch (yalnızca --profile arama ile)   küme durumu: green
+  ✅  MongoDB (yalnızca --profile servis ile)        MongoDB 7.0.48
+  🎉 Çekirdek kit çalışıyor.
+NAME             MEM USAGE / LIMIT     MEM %     CPU %
+bsm461-kibana    665.6MiB / 7.748GiB   8.39%     2.84%
+bsm461-es        1.425GiB / 7.748GiB   18.39%    4.04%
+bsm461-mongo     117.2MiB / 7.748GiB   1.48%     0.53%
+bsm461-kafka     669MiB / 7.748GiB     8.43%     1.46%
+bsm461-s3        508.3MiB / 7.748GiB   6.41%     0.34%
+bsm461-spark     12.91MiB / 7.748GiB   0.16%     0.00%
+bsm461-araclar   189.2MiB / 7.748GiB   2.38%     0.00%
+(es_kurulum.txt'e eklenen docker stats: 2026-11-20T11:36:08Z, canlı demo bittikten sonra, Spark işi kapalıyken)

@@ -1,0 +1,20 @@
+# Kesme deneyi · düz Parquet · 2026-11-19T12:38:02Z
+== 1) hazırlık: iki hedefe tam yazma
+hazır: Delta s3a://tablolar/satis_kesme 2,991,041 satır · Parquet s3a://islenmis/satis_kesme_pq/ 2,991,041 satır
+Delta dosyaları: 39 · Parquet dosyaları: 39
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|version|          timestamp|operation|                          operationParameters|                                                      operationMetrics|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|      0|2026-11-19 12:38:10|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 38, numOutputRows -> 2991041, numOutputBytes -> 50548035}|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+
+== 2b) Parquet: büyük üzerine yazma + kill -9
+## buyuk-parquet · KAT=6 · kesmeden önce hedefte 38 .parquet dosyası
+12:38:29 spark-submit başlatıldı
+BAŞLADI 12:38:32 · buyuk-parquet · hedef s3a://islenmis/satis_kesme_pq/ · ~6 × temiz veri
+12:38:41 hedefte 96 .parquet dosyası (yeni: 58) → kill -9
+12:38:41 süreç sonlandı (spark-submit çıkış kodu: 0) · son durum dosya sayısı: 103
+== 3) kontrol (yeni Spark oturumu)
+── Düz Parquet: s3a://islenmis/satis_kesme_pq/
+  dosyalar: toplam 103 · _temporary altında 103 · kalıcı .parquet 0 · _SUCCESS YOK
+  okuma: HATA · [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.

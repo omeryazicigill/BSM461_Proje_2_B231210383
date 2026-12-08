@@ -1,0 +1,27 @@
+[12:30:31] Z11 deney C — olay hızı 3000 olay/sn × 120 sn · konu deney-hiz · etiket hiz
+[12:30:37] 1. akış işi hazır (tetik 30 sn) · üretici başlıyor
+[12:30:38]    bellek: bsm461-kafka=646.2MiB / 7.748GiB 8.10% bsm461-spark=728.6MiB / 7.748GiB 308.52% bsm461-araclar=200.1MiB / 7.748GiB 4.07% 
+[12:31:00]    bellek: bsm461-kafka=695.6MiB / 7.748GiB 2.27% bsm461-spark=14.41MiB / 7.748GiB 0.00% bsm461-araclar=202MiB / 7.748GiB 3.63% 
+[12:31:22]    bellek: bsm461-kafka=696.1MiB / 7.748GiB 1.98% bsm461-spark=14.41MiB / 7.748GiB 0.00% bsm461-araclar=202.1MiB / 7.748GiB 3.79% 
+[12:31:44]    bellek: bsm461-kafka=696.6MiB / 7.748GiB 1.67% bsm461-spark=14.41MiB / 7.748GiB 0.00% bsm461-araclar=202MiB / 7.748GiB 3.80% 
+[12:32:06]    bellek: bsm461-kafka=759.3MiB / 7.748GiB 42.47% bsm461-spark=14.41MiB / 7.748GiB 0.00% bsm461-araclar=201.6MiB / 7.748GiB 3.26% 
+[12:32:28]    bellek: bsm461-kafka=809MiB / 7.748GiB 93.35% bsm461-spark=14.41MiB / 7.748GiB 0.00% bsm461-araclar=201.6MiB / 7.748GiB 1.63% 
+[12:32:48] 2. üretici bitti (131 sn): ✓ toplam 360.000 olay
+[12:32:48] 3. akış işi durdu: ❌ karantina: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition. ❌ defter: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition. ❌ stok: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition. ✓ süre doldu, sorgular durduruldu 
+[12:32:48] 4. yığın tablosu (defter sorgusu) → kanit/kirilma-deneyi-hiz.csv
+[12:32:48] 5. doğrulama: akis_dogrula.py --konu deney-hiz --etiket hiz
+KAFKA 'deney-hiz': mesaj 360678 · farklı olay_id 360000 · fazladan kopya 678 · geçerli tekil olay 359679 · kurala uymayan mesaj 321
+[12:32:57] bitti
+
+=== Bu ilk deneme neden geçersiz? (analiz/cikti/hiz_is.log)
+6:java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition.
+60:Caused by: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition.
+62:java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition.
+116:Caused by: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition.
+118:java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition.
+172:Caused by: org.apache.kafka.common.errors.UnknownTopicOrPartitionException: This server does not host this topic-partition.
+Konu (deney-hiz) iş başladığında yoktu, üretici ilk mesajla otomatik oluşturdu. Kafka A deneyinde aynı durum yalnızca uyarıydı;
+burada 12:30:37'de 3 deneme sonunda vazgeçildi ve 12:30:38'de karantina, defter, stok sorguları 'terminated with error' ile ÖLDÜ;
+akis_iskelet.py bir sorgu ölünce hepsini durdurur (--sure döngüsü). Üretici 12:30:37'de başlamıştı: iş 1 sn sonra, üretim bitmeden çöktü.
+Üretici etkilenmedi: 131 sn'de 360.000 olay (gerçek hız ~2.750/sn, istenen 3.000) Kafka'ya yazıldı (mesaj 360.678).
+Sonuç: konunun önceden oluşturulmaması akış işini başlangıçta düşürebilir (yarış durumu). İkinci denemede konu önceden oluşturuldu.

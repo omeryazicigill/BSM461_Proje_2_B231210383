@@ -1,0 +1,18 @@
+açılış stoğu: 500 ürün · konu deney-wm-05 · çıktı delta · checkpoint s3a://islenmis/_checkpoint/wm05/ · tablolar s3a://tablolar/deney/wm05/
+08:09:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:09:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:09:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:09:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:09:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:09:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+başlayan sorgular: karantina, defter, stok, ciro_gecici, ciro_kesin, ciro_w_2minutes
+⚠️  yığın 2: kritik stok (2 ürün): ürün 13=-26, ürün 6=-1
+⚠️  yığın 3: kritik stok (1 ürün): ürün 18=-5
+⚠️  yığın 5: kritik stok (1 ürün): ürün 23=-2
+⚠️  yığın 6: kritik stok (1 ürün): ürün 61=2
+⚠️  yığın 7: kritik stok (4 ürün): ürün 17=6, ürün 61=-4, ürün 44=-18, ürün 78=14
+⚠️  yığın 8: kritik stok (3 ürün): ürün 17=-10, ürün 44=-23, ürün 78=9
+⚠️  yığın 9: kritik stok (7 ürün): ürün 48=10, ürün 17=-36, ürün 117=19, ürün 31=19, ürün 44=-35, ürün 24=9, ürün 78=-1
+⚠️  yığın 10: kritik stok (9 ürün): ürün 117=13, ürün 48=-6, ürün 17=-30, ürün 31=0, ürün 83=10, ürün 44=-63, ürün 45=5, ürün 96=19, ürün 78=-5
+⚠️  yığın 11: kritik stok (7 ürün): ürün 17=-60, ürün 31=-6, ürün 83=15, ürün 44=-70, ürün 45=1, ürün 96=11, ürün 87=11
+✓ süre doldu, sorgular durduruldu

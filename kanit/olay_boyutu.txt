@@ -1,0 +1,16 @@
+Toplu örnek: 2 dosya, 20000 satır, dosyaların toplam boyutu 3086592 bayt
+JSON satır boyutu (UTF-8, satır sonu hariç):
+  tüm satırlar                 n= 20000  ort=153.33  medyan=153.0  min=125  max=163  p95=160  (bayt)
+  temiz satırlar               n= 19953  ort=153.36  medyan=153  min=150  max=163  p95=160  (bayt)
+  tur = iade                   n=   758  ort=151.89  medyan=152.0  min=128  max=156  p95=154  (bayt)
+  tur = satis                  n= 17969  ort=152.89  medyan=153  min=125  max=157  p95=155  (bayt)
+  tur = stok_girisi            n=  1269  ort=160.43  medyan=160  min=144  max=163  p95=162  (bayt)
+Dosya boyutu ÷ satır sayısı (satır sonu dahil): 3086592 / 20000 = 154.33 bayt
+
+Akış örneği (Kafka 'satislar'): 50 mesaj
+  mesaj değeri (JSON)          n=    50  ort=153.40  medyan=153.0  min=151  max=161  p95=159  (bayt)
+  mesaj anahtarı (urun_id)     n=    50  ort=1.76  medyan=2.0  min=1  max=3  p95=3  (bayt)
+Not: Kafka diskte bunlara ek olarak kayıt/yığın başlıkları tutar ve lz4 ile sıkıştırır;
+     50 mesajlık örnek bu ek yükü ölçmek için temsilî değildir.
+
+✓ kanit/olcumler.csv dosyasına eklendi

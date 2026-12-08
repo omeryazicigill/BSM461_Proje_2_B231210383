@@ -1,0 +1,21 @@
+# S3 ham düzeni (satis) — gerçek listeleme
+s3://ham/satis_baslangic_stok.csv: başlık=['urun_id', 'baslangic_stok'] · veri satırı=500 · 3759 bayt
+s3://ham/boyut/satis/urunler.csv: başlık=['urun_id', 'kategori', 'marka', 'birim_maliyet'] · veri satırı=500 · 13770 bayt
+s3://ham/boyut/satis/magazalar.csv: başlık=['magaza_id', 'sehir', 'metrekare'] · veri satırı=20 · 320 bayt
+
+s3://ham/satis/ nesneleri:
+  satis/tarih=2026-11-05/parca-4e8eb0cd.jsonl    28,228,679 bayt   182,926 satır    28.2 MB
+  satis/tarih=2026-11-06/parca-fe5bbd96.jsonl    47,988,780 bayt   310,975 satır    48.0 MB
+  satis/tarih=2026-11-07/parca-7677a0f4.jsonl    42,345,008 bayt   274,390 satır    42.3 MB
+  satis/tarih=2026-11-08/parca-f38ac16e.jsonl    31,052,028 bayt   201,219 satır    31.1 MB
+  satis/tarih=2026-11-09/parca-1f763a6d.jsonl    25,407,256 bayt   164,634 satır    25.4 MB
+  satis/tarih=2026-11-10/parca-b309c294.jsonl    28,229,121 bayt   182,926 satır    28.2 MB
+  satis/tarih=2026-11-11/parca-2a1cfa32.jsonl    28,227,974 bayt   182,926 satır    28.2 MB
+  satis/tarih=2026-11-12/parca-f71bbc77.jsonl    28,229,525 bayt   182,926 satır    28.2 MB
+  satis/tarih=2026-11-13/parca-cb5a8c75.jsonl    47,990,084 bayt   310,975 satır    48.0 MB
+  satis/tarih=2026-11-14/parca-4cc27b29.jsonl    42,344,043 bayt   274,390 satır    42.3 MB
+  satis/tarih=2026-11-15/parca-09ca8b09.jsonl    31,051,261 bayt   201,219 satır    31.1 MB
+  satis/tarih=2026-11-16/parca-c412125a.jsonl    25,406,186 bayt   164,634 satır    25.4 MB
+  satis/tarih=2026-11-17/parca-51632dac.jsonl    28,230,579 bayt   182,926 satır    28.2 MB
+  satis/tarih=2026-11-18/parca-e7e89299.jsonl    28,230,686 bayt   182,934 satır    28.2 MB
+TOPLAM: 14 nesne · 3,000,000 satır · 462,961,210 bayt (463.0 MB) · satır başına 154.32 bayt

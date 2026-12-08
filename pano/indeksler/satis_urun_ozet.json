@@ -1,0 +1,42 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "5s"
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "urun_id": {
+        "type": "integer"
+      },
+      "urun_adi": {
+        "type": "keyword"
+      },
+      "kategori": {
+        "type": "keyword"
+      },
+      "marka": {
+        "type": "keyword"
+      },
+      "toplam_adet": {
+        "type": "long"
+      },
+      "ciro": {
+        "type": "double"
+      },
+      "iade_adet": {
+        "type": "long"
+      },
+      "iade_orani": {
+        "type": "double"
+      },
+      "kaynak": {
+        "type": "keyword"
+      },
+      "guncelleme_zamani": {
+        "type": "date"
+      }
+    }
+  }
+}

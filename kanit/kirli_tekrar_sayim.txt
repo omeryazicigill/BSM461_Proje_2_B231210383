@@ -1,0 +1,39 @@
+Ham satır: 3,000,000 (14 dosya)
+Farklı satır: 2,994,123
+
+── Tekrarlar
+  birden çok kez geçen satır (olay): 5,877
+  fazladan satır (atılması gereken): 5,877
+  bir satırın en çok geçme sayısı: 2
+  tekrar oranı: %0.196
+  aynı siparis_id'li birden çok satır: 5,876 siparis_id
+  kirli olup aynı zamanda tekrar eden olay: 12
+
+── Kirli kayıtlar
+  en az bir alanı eksik ya da null olan satır: 6,205 (%0.207)
+  alan           eksik    null  toplam
+  olay_zamani        0       0       0
+  siparis_id       510     526   1,036
+  magaza_id        568     497   1,065
+  urun_id          539     485   1,024
+  adet             496     499     995
+  birim_fiyat      502     513   1,015
+  tur              540     530   1,070
+  TOPLAM         3,155   3,050   6,205
+
+── Örnekler (her türden ilki)
+  [eksik: adet] {"olay_zamani": "2026-11-05T16:14:21.427Z", "siparis_id": "S000015592", "magaza_id": 10, "urun_id": 3, "birim_fiyat": 195.62, "tur": "satis"}
+  [eksik: birim_fiyat] {"olay_zamani": "2026-11-05T18:19:26.299Z", "siparis_id": "S000001020", "magaza_id": 12, "urun_id": 12, "adet": 5, "tur": "satis"}
+  [eksik: magaza_id] {"olay_zamani": "2026-11-05T13:30:05.835Z", "siparis_id": "S000006636", "urun_id": 177, "adet": 4, "birim_fiyat": 2373.23, "tur": "satis"}
+  [eksik: siparis_id] {"olay_zamani": "2026-11-05T11:55:09.103Z", "magaza_id": 13, "urun_id": 7, "adet": 1, "birim_fiyat": 1337.78, "tur": "satis"}
+  [eksik: tur] {"olay_zamani": "2026-11-05T15:32:12.053Z", "siparis_id": "S000007528", "magaza_id": 10, "urun_id": 5, "adet": 5, "birim_fiyat": 403.15}
+  [eksik: urun_id] {"olay_zamani": "2026-11-05T06:13:57.208Z", "siparis_id": "S000003412", "magaza_id": 13, "adet": 2, "birim_fiyat": 1041.81, "tur": "satis"}
+  [null: adet] {"olay_zamani": "2026-11-05T16:16:55.365Z", "siparis_id": "S000006785", "magaza_id": 9, "urun_id": 1, "adet": null, "birim_fiyat": 1041.81, "tur": "satis"}
+  [null: birim_fiyat] {"olay_zamani": "2026-11-05T13:53:58.175Z", "siparis_id": "S000002676", "magaza_id": 6, "urun_id": 6, "adet": 5, "birim_fiyat": null, "tur": "satis"}
+  [null: magaza_id] {"olay_zamani": "2026-11-05T14:59:40.529Z", "siparis_id": "S000010264", "magaza_id": null, "urun_id": 316, "adet": 3, "birim_fiyat": 2483.04, "tur": "satis"}
+  [null: siparis_id] {"olay_zamani": "2026-11-05T16:17:49.572Z", "siparis_id": null, "magaza_id": 7, "urun_id": 18, "adet": 1, "birim_fiyat": 205.25, "tur": "satis"}
+  [null: tur] {"olay_zamani": "2026-11-05T18:00:35.294Z", "siparis_id": "S000001330", "magaza_id": 14, "urun_id": 1, "adet": 3, "birim_fiyat": 1041.81, "tur": null}
+  [null: urun_id] {"olay_zamani": "2026-11-05T16:29:45.032Z", "siparis_id": "S000002577", "magaza_id": 17, "urun_id": null, "adet": 5, "birim_fiyat": 1041.81, "tur": "satis"}
+  [tekrar ×2] {"olay_zamani": "2026-11-05T09:24:54.447Z", "siparis_id": "S000000318", "magaza_id": 2, "urun_id": 3, "adet": 4, "birim_fiyat": 195.62, "tur": "satis"}
+
+✓ kanit/olcumler.csv dosyasına eklendi

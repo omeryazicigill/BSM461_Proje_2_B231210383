@@ -1,0 +1,45 @@
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+KAFKA 'deney-kirilma': mesaj 9619 · farklı olay_id 9600 · fazladan kopya 19 · geçerli tekil olay 9588 · kurala uymayan mesaj 12
+TEKRAR ETKİSİ: ayıklanmasaydı 12 üründe stok farklı olurdu · toplam fark 86 adet · mutlak fark toplamı 202 adet
+  en çok etkilenen 10 ürün (urun_id, doğru stok, tekrarlı stok, fark):
+       4      1814      1958    +144
+       3      3122      3106     -16
+       1      6929      6916     -13
+      27       564       558      -6
+     224       154       149      -5
+       8       737       733      -4
+      19       624       620      -4
+     192        83        79      -4
+     130        53        50      -3
+       5      1706      1705      -1
+DEFTER s3a://tablolar/deney/kirilma/stok_hareketleri: satır 9588 · farklı olay_id 9588 · defterde iki kez olan 0 · Kafka'da olup defterde olmayan (kayıp) 0 · defterde olup Kafka'da olmayan 0
+STOK (hareketi olan 484 ürün): doğru≠defter 0 ürün · doğru≠akış 0 ürün · toplam stok doğru 96562 / defterden 96562 / akış çıktısı 96562
+KARANTİNA: satır 12 · farklı olay_id 12 (Kafka'da kurala uymayan mesaj 12)
+|neden      |count|
+|adet boş   |6    |
+|tur boş    |3    |
+|urun_id boş|3    |
+
+MONGODB bsm461_kirilma.stok_canli: 484 ürün · doğru≠mongo 0 ürün · toplam stok 96562
+DEFTER GEÇMİŞİ (sürüm, zaman, işlem, eklenen satır, MERGE kaynağındaki satır):
+  v0   2026-11-20 12:17:58  WRITE  eklenen     0  kaynak None
+  v1   2026-11-20 12:18:04  MERGE  eklenen   200  kaynak 200
+  v2   2026-11-20 12:18:13  MERGE  eklenen   396  kaynak 396
+  v3   2026-11-20 12:18:25  MERGE  eklenen   400  kaynak 400
+  v4   2026-11-20 12:18:36  MERGE  eklenen   400  kaynak 400
+  v5   2026-11-20 12:18:42  MERGE  eklenen   399  kaynak 399
+  v6   2026-11-20 12:18:56  MERGE  eklenen   400  kaynak 400
+  v7   2026-11-20 12:20:18  MERGE  eklenen   280  kaynak 280
+  v8   2026-11-20 12:20:22  MERGE  eklenen  3235  kaynak 3235
+  v9   2026-11-20 12:20:27  MERGE  eklenen   160  kaynak 160
+  v10  2026-11-20 12:20:36  MERGE  eklenen   280  kaynak 280
+  v11  2026-11-20 12:20:43  MERGE  eklenen   400  kaynak 400
+  v12  2026-11-20 12:20:57  MERGE  eklenen   400  kaynak 400
+  v13  2026-11-20 12:21:05  MERGE  eklenen   399  kaynak 399
+  v14  2026-11-20 12:21:18  MERGE  eklenen   400  kaynak 400
+  v15  2026-11-20 12:21:25  MERGE  eklenen   400  kaynak 400
+  v16  2026-11-20 12:21:36  MERGE  eklenen   400  kaynak 400
+  v17  2026-11-20 12:21:46  MERGE  eklenen   400  kaynak 400
+  v18  2026-11-20 12:21:54  MERGE  eklenen   400  kaynak 400
+  v19  2026-11-20 12:22:05  MERGE  eklenen   239  kaynak 239
+defterde yığın başına satır: {1: 200, 2: 396, 3: 400, 4: 400, 5: 399, 6: 400, 7: 280, 8: 3235, 9: 160, 10: 280, 11: 400, 12: 400, 13: 399, 14: 400, 15: 400, 16: 400, 17: 400, 18: 400, 19: 239}

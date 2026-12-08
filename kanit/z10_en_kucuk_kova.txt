@@ -1,0 +1,4 @@
+Z10 KVKK kontrolü — mağaza × saat kovalarının en küçüğü (DuckDB, s3://islenmis/satis, saat UTC)
+tüm türler: kova 3920 · en küçük kova 111 olay · 5 olaydan az kova 0
+yalnız satis+iade: kova 3920 · en küçük kova 104 olay · 5 olaydan az kova 0
+ölçüm: 2026-12-07, araclar kapsayıcısında DuckDB (tek sorgu, 1 kez)

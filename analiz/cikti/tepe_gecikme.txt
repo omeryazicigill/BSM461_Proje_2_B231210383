@@ -1,0 +1,2 @@
+s3a://tablolar/deney/tepe/stok_canli: 3252 (ürün, yığın) güncellemesi · gecikme_sn medyan 10.8 · p95 26.3 · p99 32.3 · en çok 37.0
+not: gecikme = yığındaki EN SON olayın Kafka zamanı → yazma anı. Yığının ilk olayı için gecikme, tetik aralığı kadar fazladır.

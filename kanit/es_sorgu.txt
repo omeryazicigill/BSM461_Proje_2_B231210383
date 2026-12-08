@@ -1,0 +1,18 @@
+### ES sorguları — 2026-11-20T11:35:56Z (Z9 canlı demodan sonra; akış verisi bsm461_canli'den)
+
+### 1) Arama sorgusu: kritik stoktaki ürünler (kritik = true), en düşük güncel stok önce, ilk 5
+$ curl -s localhost:9200/satis_stok/_search -H 'Content-Type: application/json' -d '{"size":5,"query":{"bool":{"filter":[{"term":{"kritik":true}}]}},"sort":[{"guncel_stok":"asc"}],"_source":["urun_id","kategori","kaynak","guncel_stok","kritik_esik","guncelleme_zamani"]}'
+toplam eşleşen: 53 · took 1 ms
+  akis|31 {"urun_id": 31, "kategori": "spor", "guncel_stok": -199, "kritik_esik": 20, "kaynak": "akis", "guncelleme_zamani": "2026-11-20T11:33:00.106000Z"}
+  akis|48 {"urun_id": 48, "kategori": "giyim", "guncel_stok": -169, "kritik_esik": 20, "kaynak": "akis", "guncelleme_zamani": "2026-11-20T11:33:00.106000Z"}
+  akis|117 {"urun_id": 117, "kategori": "spor", "guncel_stok": -130, "kritik_esik": 20, "kaynak": "akis", "guncelleme_zamani": "2026-11-20T11:33:00.106000Z"}
+  akis|63 {"urun_id": 63, "kategori": "giyim", "guncel_stok": -95, "kritik_esik": 20, "kaynak": "akis", "guncelleme_zamani": "2026-11-20T11:33:00.106000Z"}
+  akis|195 {"urun_id": 195, "kategori": "kozmetik", "guncel_stok": -89, "kritik_esik": 20, "kaynak": "akis", "guncelleme_zamani": "2026-11-20T11:33:00.106000Z"}
+
+### 2) Toplama sorgusu: kaynak başına brüt/iade/net ciro, adetler ve iade oranı (satis_magaza_saatlik)
+$ curl -s localhost:9200/satis_magaza_saatlik/_search -H 'Content-Type: application/json' -d '{"size":0,"aggs":{"kaynak":{"terms":{"field":"kaynak"},"aggs":{"brut":{"sum":{"field":"brut_ciro"}},"iade":{"sum":{"field":"iade_tutari"}},"net":{"sum":{"field":"net_ciro"}},"satis_adet":{"sum":{"field":"satis_adet"}},"iade_adet":{"sum":{"field":"iade_adet"}}}}}}'
+took 1 ms
+  toplu: 3920 belge · brüt 9,425,134,101.49 · iade 419,433,346.20 · net 9,005,700,755.29 · satış adet 8,073,265 · iade adet 358,751 · iade oranı 0.0444
+  akis: 62 belge · brüt 219,513,971.72 · iade 9,203,676.80 · net 210,310,294.92 · satış adet 187,448 · iade adet 7,919 · iade oranı 0.0422
+Çapraz kontrol (toplu): satis_magaza_ozet toplamı (MongoDB bsm461.magaza_satis'ten)
+  net 9,005,700,755.29 · satış adet 8,073,265 · iade oranı 0.0444

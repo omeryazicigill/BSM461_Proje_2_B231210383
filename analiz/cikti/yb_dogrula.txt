@@ -1,0 +1,49 @@
+KAFKA 'deney-yb': mesaj 18036 · farklı olay_id 18000 · fazladan kopya 36 · geçerli tekil olay 17982 · kurala uymayan mesaj 18
+TEKRAR ETKİSİ: ayıklanmasaydı 21 üründe stok farklı olurdu · toplam fark 175 adet · mutlak fark toplamı 343 adet
+DEFTER s3a://tablolar/deney/yb/stok_hareketleri: satır 17982 · farklı olay_id 17982 · defterde iki kez olan 0 · Kafka'da olup defterde olmayan (kayıp) 0 · defterde olup Kafka'da olmayan 0
+STOK (hareketi olan 497 ürün): doğru≠defter 0 ürün · doğru≠akış 0 ürün · toplam stok doğru 132621 / defterden 132621 / akış çıktısı 132621
+KARANTİNA: satır 18 · farklı olay_id 18 (Kafka'da kurala uymayan mesaj 18)
++-----------+-----+
+|neden      |count|
++-----------+-----+
+|adet boş   |8    |
+|tur boş    |5    |
+|urun_id boş|5    |
++-----------+-----+
+
+DEFTER GEÇMİŞİ (sürüm, zaman, işlem, eklenen satır, MERGE kaynağındaki satır):
+  v0   2026-11-20 08:36:45  WRITE  eklenen     0  kaynak None
+  v1   2026-11-20 08:36:57  MERGE  eklenen   250  kaynak 250
+  v2   2026-11-20 08:37:05  MERGE  eklenen   496  kaynak 496
+  v3   2026-11-20 08:37:16  MERGE  eklenen   500  kaynak 500
+  v4   2026-11-20 08:37:28  MERGE  eklenen   499  kaynak 499
+  v5   2026-11-20 08:37:32  MERGE  eklenen   500  kaynak 500
+  v6   2026-11-20 08:37:44  MERGE  eklenen   500  kaynak 500
+  v7   2026-11-20 08:37:56  MERGE  eklenen   500  kaynak 500
+  v8   2026-11-20 08:38:04  MERGE  eklenen   500  kaynak 500
+  v9   2026-11-20 08:38:15  MERGE  eklenen   498  kaynak 498
+  v10  2026-11-20 08:38:25  MERGE  eklenen   499  kaynak 499
+  v11  2026-11-20 08:38:35  MERGE  eklenen   498  kaynak 498
+  v12  2026-11-20 08:38:44  MERGE  eklenen   500  kaynak 500
+  v13  2026-11-20 08:38:58  MERGE  eklenen   500  kaynak 500
+  v14  2026-11-20 08:39:08  MERGE  eklenen   500  kaynak 500
+  v15  2026-11-20 08:40:01  MERGE  eklenen   499  kaynak 499
+  v16  2026-11-20 08:40:07  MERGE  eklenen  2549  kaynak 2549
+  v17  2026-11-20 08:40:18  MERGE  eklenen   400  kaynak 400
+  v18  2026-11-20 08:40:23  MERGE  eklenen   500  kaynak 500
+  v19  2026-11-20 08:40:36  MERGE  eklenen   500  kaynak 500
+  v20  2026-11-20 08:40:46  MERGE  eklenen   500  kaynak 500
+  v21  2026-11-20 08:40:54  MERGE  eklenen   499  kaynak 499
+  v22  2026-11-20 08:41:06  MERGE  eklenen   499  kaynak 499
+  v23  2026-11-20 08:41:15  MERGE  eklenen   499  kaynak 499
+  v24  2026-11-20 08:41:29  MERGE  eklenen   500  kaynak 500
+  v25  2026-11-20 08:41:35  MERGE  eklenen   500  kaynak 500
+  v26  2026-11-20 08:41:48  MERGE  eklenen   499  kaynak 499
+  v27  2026-11-20 08:41:59  MERGE  eklenen   500  kaynak 500
+  v28  2026-11-20 08:42:06  MERGE  eklenen   499  kaynak 499
+  v29  2026-11-20 08:42:17  MERGE  eklenen   500  kaynak 500
+  v30  2026-11-20 08:42:29  MERGE  eklenen   500  kaynak 500
+  v31  2026-11-20 08:42:35  MERGE  eklenen   500  kaynak 500
+  v32  2026-11-20 08:42:47  MERGE  eklenen   499  kaynak 499
+  v33  2026-11-20 08:42:53  MERGE  eklenen   300  kaynak 300
+defterde yığın başına satır: {1: 250, 2: 496, 3: 500, 4: 499, 5: 500, 6: 500, 7: 500, 8: 500, 9: 498, 10: 499, 11: 498, 12: 500, 13: 500, 14: 500, 15: 499, 16: 2549, 17: 400, 18: 500, 19: 500, 20: 500, 21: 499, 22: 499, 23: 499, 24: 500, 25: 500, 26: 499, 27: 500, 28: 499, 29: 500, 30: 500, 31: 500, 32: 499, 33: 300}

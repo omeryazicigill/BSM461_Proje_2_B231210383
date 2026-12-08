@@ -1,0 +1,3 @@
+kesin satır 594 · farklı (magaza_id, saat) 594 · pencere aralığı Row(min(saat)=datetime.datetime(2026, 11, 20, 8, 21), max(saat)=datetime.datetime(2026, 11, 20, 8, 51))
+geçici satır 634
+kesin pencerelerde: 594 (mağaza, pencere) · kesin≠geçici 0 · olay sayısı kesin 22410 / Kafka'daki doğru 22410 (fark = watermark dışı kalan geç olaylar) · olay sayısı farklı pencere 0

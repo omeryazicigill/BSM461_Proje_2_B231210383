@@ -1,0 +1,11 @@
+urun_id,iade_adet,satilan_adet,iade_orani,kategori,marka
+1,72051,1623645,0.0444,elektronik,marka-02
+2,33396,750905,0.0445,ev,marka-01
+3,20869,474544,0.044,elektronik,marka-28
+4,15807,343381,0.046,elektronik,marka-40
+5,11543,268468,0.043,ev,marka-34
+6,9963,218884,0.0455,spor,marka-33
+7,8384,184276,0.0455,gıda,marka-15
+8,6817,156220,0.0436,gıda,marka-11
+9,5915,138643,0.0427,gıda,marka-27
+10,5531,123191,0.0449,kırtasiye,marka-07

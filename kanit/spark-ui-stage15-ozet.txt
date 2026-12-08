@@ -1,0 +1,5 @@
+executorRunTime ms [1065.0, 1136.0, 1294.0, 1735.0, 2350.0]
+shuffleWrite bytes [5088791.0, 5663257.0, 5666473.0, 7617817.0, 8499311.0]
+input bytes [25406186.0, 28228679.0, 28230686.0, 42344043.0, 47990084.0]
+önbellek: AdaptiveSparkPlan isFinalPlan=false
++- Project [urun_id#3L,  bellek 103470216 disk 0 bölüm 8

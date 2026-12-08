@@ -1,0 +1,22 @@
+[08:36:39] 1. akış işi başlıyor (--cikti delta )
+[08:36:45]    iş 1 hazır
+[08:36:45] 2. üretici başlıyor (50 olay/sn, 360 sn)
+[08:39:15] 3. akış işi kill -9 ile öldürülüyor
+   kill -9 13945
+   kill -9 14012
+[08:39:15]    kill gönderildi
+[08:39:18]    checkpoint durumu (öldürüldükten hemen sonra):
+   karantina    son offsets yığını 15 · son commits yığını 15
+   defter       son offsets yığını 15 · son commits yığını 14  ← YARIDA KALAN YIĞIN
+   stok         son offsets yığını 13 · son commits yığını 12  ← YARIDA KALAN YIĞIN
+   ciro_gecici  son offsets yığını 15 · son commits yığını 14  ← YARIDA KALAN YIĞIN
+   ciro_kesin   son offsets yığını 15 · son commits yığını 14  ← YARIDA KALAN YIĞIN
+[08:39:48] 4. akış işi AYNI checkpoint'le yeniden başlıyor (üretici çalışmaya devam ediyor)
+[08:42:45] 5. üretici bitti: ✓ toplam 18.000 olay
+[08:45:26]    iş 2 durdu: ✓ süre doldu, sorgular durduruldu 
+[08:45:26]    checkpoint durumu (son):
+   karantina    son offsets yığını 34 · son commits yığını 34
+   defter       son offsets yığını 34 · son commits yığını 34
+   stok         son offsets yığını 30 · son commits yığını 30
+   ciro_gecici  son offsets yığını 34 · son commits yığını 34
+   ciro_kesin   son offsets yığını 34 · son commits yığını 34

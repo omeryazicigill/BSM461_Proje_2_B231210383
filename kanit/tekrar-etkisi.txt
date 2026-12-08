@@ -1,0 +1,23 @@
+TEKRARIN STOKA ETKİSİ — Z8 · 2026-11-20 · is/akis_dogrula.py --tekrar-etkisi
+Aynı Kafka verisi (konu deney-tepe, 320 olay/sn × 180 sn, varsayılan --tekrar-orani 0.002) iki kez toplu hesaplandı:
+tekrarlar ayıklanarak (olay_id = SHA-256(değer)) ve ayıklanmadan. Stok = açılış + Σ işaretli hareket.
+
+KAFKA 'deney-tepe': mesaj 57706 · farklı olay_id 57600 · fazladan kopya 106 · geçerli tekil olay 57545 · kurala uymayan mesaj 55
+TEKRAR ETKİSİ: ayıklanmasaydı 51 üründe stok farklı olurdu · toplam fark 631 adet · mutlak fark toplamı 1091 adet
+  en çok etkilenen 10 ürün (urun_id, doğru stok, tekrarlı stok, fark):
+       5     10812     11006    +194
+      21      2176      2369    +193
+       2     22459     22616    +157
+       4      8216      8348    +132
+     437       134       249    +115
+       1     45320     45245     -75
+      46       645       711     +66
+       3     12935     12917     -18
+       8      4270      4260     -10
+      27      1450      1441      -9
+DEFTER s3a://tablolar/deney/tepe/stok_hareketleri: satır 57545 · farklı olay_id 57545 · defterde iki kez olan 0 · Kafka'da olup defterde olmayan (kayıp) 0 · defterde olup Kafka'da olmayan 0
+STOK (hareketi olan 500 ürün): doğru≠defter 0 ürün · doğru≠akış 0 ürün · toplam stok doğru 288601 / defterden 288601 / akış çıktısı 288601
+
+Diğer deneyler (aynı betik):
+  deney-yb (50 olay/sn × 360 sn): TEKRAR ETKİSİ: ayıklanmasaydı 21 üründe stok farklı olurdu · toplam fark 175 adet · mutlak fark toplamı 343 adet
+  deney-duman (20 olay/sn × 30 sn, --tekrar-orani 0.05): ayıklanmasaydı 13 üründe stok farklı olurdu · toplam fark 16 adet · mutlak fark toplamı 124 adet (en büyük: ürün 2, +70)

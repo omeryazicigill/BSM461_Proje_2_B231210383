@@ -1,0 +1,48 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "5s"
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "magaza_id": {
+        "type": "integer"
+      },
+      "sehir": {
+        "type": "keyword"
+      },
+      "saat": {
+        "type": "date"
+      },
+      "brut_ciro": {
+        "type": "double"
+      },
+      "iade_tutari": {
+        "type": "double"
+      },
+      "net_ciro": {
+        "type": "double"
+      },
+      "satis_adet": {
+        "type": "long"
+      },
+      "iade_adet": {
+        "type": "long"
+      },
+      "olay_sayisi": {
+        "type": "long"
+      },
+      "kesin": {
+        "type": "boolean"
+      },
+      "kaynak": {
+        "type": "keyword"
+      },
+      "guncelleme_zamani": {
+        "type": "date"
+      }
+    }
+  }
+}

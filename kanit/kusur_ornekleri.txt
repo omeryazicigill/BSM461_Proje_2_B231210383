@@ -1,0 +1,46 @@
+KUSUR ÖRNEKLERİ · grup B231210383 · şablon satis
+Kaynak: analiz/veri_inceleme.py (gerçek veriden, uydurma yok)
+Toplu örnek: s3://ham/satis/ (20000 satır) · Akış örneği: kanit/kafka_satislar_ornek.txt (50 mesaj)
+
+1) ÇARPIK ANAHTAR (urun_id) — toplu örnek
+   urun_id 1: 4016 olay (%20.08)
+   urun_id 2: 1829 olay (%9.14)
+   urun_id 3: 1215 olay (%6.08)
+   urun_id 4: 866 olay (%4.33)
+   urun_id 5: 668 olay (%3.34)
+   ilk 10 ürünün payı: %53.52 (eşit dağılımda %2)
+   en az olaylı ürün: 1 olay
+   magaza_id 10: 2184 olay (%10.92; 20 mağaza eşit olsaydı %5)
+   magaza_id 13: 2102 olay (%10.51; 20 mağaza eşit olsaydı %5)
+   magaza_id 19: 1455 olay (%7.28; 20 mağaza eşit olsaydı %5)
+
+2) GEÇ OLAY — akış örneği (Kafka CreateTime − olay_zamani > 30 sn)
+   1215.0 sn (20.3 dk) geç · Partition:2 · CreateTime:1795082624210
+   {"olay_zamani": "2026-11-19T09:43:29.205Z", "siparis_id": "S000000049", "magaza_id": 20, "urun_id": 124, "adet": 1, "birim_fiyat": 1504.01, "tur": "satis"}
+   1122.2 sn (18.7 dk) geç · Partition:0 · CreateTime:1795082616195
+   {"olay_zamani": "2026-11-19T09:44:53.992Z", "siparis_id": "S000000010", "magaza_id": 16, "urun_id": 25, "adet": 2, "birim_fiyat": 639.11, "tur": "satis"}
+   224.0 sn (3.7 dk) geç · Partition:0 · CreateTime:1795082617196
+   {"olay_zamani": "2026-11-19T09:59:53.171Z", "siparis_id": "S000000013", "magaza_id": 5, "urun_id": 50, "adet": 1, "birim_fiyat": 596.75, "tur": "satis"}
+
+3) TEKRARLANAN OLAY — toplu örnek (birebir aynı JSON satırı iki kez)
+   toplam 41 olay iki kez yazılmış. İlk 3 örnek:
+   2 kez: {"olay_zamani": "2026-11-17T09:24:54.447Z", "siparis_id": "S000000318", "magaza_id": 2, "urun_id": 3, "adet": 4, "birim_fiyat": 195.62, "tur": "satis"}
+   2 kez: {"olay_zamani": "2026-11-17T08:41:02.164Z", "siparis_id": "S000000491", "magaza_id": 14, "urun_id": 44, "adet": 5, "birim_fiyat": 480.52, "tur": "satis"}
+   2 kez: {"olay_zamani": "2026-11-17T14:06:14.406Z", "siparis_id": "S000000824", "magaza_id": 20, "urun_id": 1, "adet": 4, "birim_fiyat": 1041.81, "tur": "satis"}
+   Akış örneğinde tekrar: 0
+
+4) EKSİK / KİRLİ KAYIT — toplu örnek
+   toplam 47 kirli satır. Her sorun türünden birer örnek:
+   [eksik: birim_fiyat] {"olay_zamani": "2026-11-17T18:19:26.299Z", "siparis_id": "S000001020", "magaza_id": 12, "urun_id": 12, "adet": 5, "tur": "satis"}
+   [null: tur] {"olay_zamani": "2026-11-17T18:00:35.294Z", "siparis_id": "S000001330", "magaza_id": 14, "urun_id": 1, "adet": 3, "birim_fiyat": 1041.81, "tur": null}
+   [eksik: siparis_id] {"olay_zamani": "2026-11-17T11:55:09.103Z", "magaza_id": 13, "urun_id": 7, "adet": 1, "birim_fiyat": 1337.78, "tur": "satis"}
+   [null: urun_id] {"olay_zamani": "2026-11-17T16:29:45.032Z", "siparis_id": "S000002577", "magaza_id": 17, "urun_id": null, "adet": 5, "birim_fiyat": 1041.81, "tur": "satis"}
+   [null: birim_fiyat] {"olay_zamani": "2026-11-17T13:53:58.175Z", "siparis_id": "S000002676", "magaza_id": 6, "urun_id": 6, "adet": 5, "birim_fiyat": null, "tur": "satis"}
+   [eksik: urun_id] {"olay_zamani": "2026-11-17T06:13:57.208Z", "siparis_id": "S000003412", "magaza_id": 13, "adet": 2, "birim_fiyat": 1041.81, "tur": "satis"}
+   [eksik: magaza_id] {"olay_zamani": "2026-11-17T13:30:05.835Z", "siparis_id": "S000006636", "urun_id": 177, "adet": 4, "birim_fiyat": 2373.23, "tur": "satis"}
+   [null: adet] {"olay_zamani": "2026-11-17T16:16:55.365Z", "siparis_id": "S000006785", "magaza_id": 9, "urun_id": 1, "adet": null, "birim_fiyat": 1041.81, "tur": "satis"}
+   [eksik: tur] {"olay_zamani": "2026-11-17T15:32:12.053Z", "siparis_id": "S000007528", "magaza_id": 10, "urun_id": 5, "adet": 5, "birim_fiyat": 403.15}
+   [null: magaza_id] {"olay_zamani": "2026-11-18T14:59:40.529Z", "siparis_id": "S000010264", "magaza_id": null, "urun_id": 316, "adet": 3, "birim_fiyat": 2483.04, "tur": "satis"}
+   [null: siparis_id] {"olay_zamani": "2026-11-18T16:17:49.572Z", "siparis_id": null, "magaza_id": 7, "urun_id": 18, "adet": 1, "birim_fiyat": 205.25, "tur": "satis"}
+   [eksik: adet] {"olay_zamani": "2026-11-18T16:14:21.427Z", "siparis_id": "S000015592", "magaza_id": 10, "urun_id": 3, "birim_fiyat": 195.62, "tur": "satis"}
+   Akış örneğinde kirli mesaj: 0

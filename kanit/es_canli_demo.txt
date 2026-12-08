@@ -1,0 +1,49 @@
+### Canlı demo — 2026-11-20T11:27:58Z
+Önce (ES, kaynak başına belge sayısı ve en son guncelleme_zamani):
+  satis_stok: {'toplu': (500, '2026-11-19T12:32:10.553Z'), 'akis': (449, '2026-11-20T09:11:08.517Z')}
+  satis_magaza_saatlik: {'toplu': (3920, '2026-11-20T09:33:12.053Z'), 'akis': (40, '2026-11-20T09:11:08.710Z')}
+
+Eski akış belgeleri (bsm461_deney: yeniden başlatma deneyinin 'deney-yb' konusu) ES'ten siliniyor; demo asıl 'satislar' konusunu okuyup bsm461_canli'ye yazacak.
+(Silinen belgeler türetilmiş veridir: es_aktar.py --akis-db bsm461_deney ile geri yüklenir. MongoDB bsm461_deney'e dokunulmadı.)
+  silinen: 489
+
+Silmeden hemen sonra (akış belgesi yok):
+  satis_stok / satis_magaza_saatlik: yalnızca toplu (500 / 3920)
+
+Çalışan üç süreç (aynı anda):
+  1) spark-submit --conf spark.jars.packages=<README'deki tam liste: kafka, hadoop-aws, delta, mongo-spark-connector 10.4.1> \
+       is/akis_iskelet.py --sablon satis --cikti tam --etiket pano --mongo-db bsm461_canli --sure 330   (başlangıç 11:28:00Z)
+     --etiket pano: ayrı checkpoint (s3a://islenmis/_checkpoint/pano/) ve ayrı Delta tabloları; asıl hattın checkpoint'ine dokunulmadı.
+     Checkpoint yeni olduğu için 'satislar' konusunu baştan (earliest, 57.714 kayıt) okudu, sonra canlı olayları işledi.
+  2) uretici.py --grup B231210383 --sablon satis --hiz 50 --sure 240                                  (2026-11-20T11:28:52Z)
+  3) es_aktar.py --yalniz-akis --akis-db bsm461_canli --dongu 30  (timeout -s INT 290 ile durduruldu)
+
+--- üretici çıktısı (son satırlar) ---
+  11.000 olay gönderildi
+  11.500 olay gönderildi
+✓ toplam 12.000 olay
+--- Spark (kritik stok uyarıları, ilk ve son yığın) ---
+⚠️  yığın 0: kritik stok (33 ürün): ürün 304=3, ürün 320=-23, ürün 86=-19, ürün 117=-90, ürün 141=-13, ürün 48=-113, ü
+⚠️  yığın 10: kritik stok (29 ürün): ürün 304=-12, ürün 299=11, ürün 121=4, ürün 48=-169, ürün 117=-130, ürün 31=-199, 
+✓ süre doldu, sorgular durduruldu
+--- es_aktar --dongu 30 (her tur; belge sayısı sabit kalır çünkü _id = kaynak|anahtar → upsert) ---
+[2026-11-20T11:28:53.233150Z] akış: 540 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:29:23.251840Z] akış: 560 belge yazıldı, hata 0 · 0.1 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:29:53.243047Z] akış: 562 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:30:23.240165Z] akış: 562 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:30:53.244774Z] akış: 562 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:31:23.225746Z] akış: 562 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:31:53.229325Z] akış: 562 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:32:23.252704Z] akış: 562 belge yazıldı, hata 0 · 0.1 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:32:53.238813Z] akış: 562 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+[2026-11-20T11:33:23.246929Z] akış: 562 belge yazıldı, hata 0 · 0.0 sn · indeks başına belge (kaynak): {'satis_stok': {'akis': 500, 'toplu': 500}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis
+(SIGINT bekleme sırasında gelince eski sürüm Traceback bastı; es_aktar.py'ye temiz çıkış eklendi ve doğrulandı:)
+[2026-11-20T11:34:39.639066Z] durduruldu (2 tur)
+
+MongoDB bsm461_canli (akış işinin çıktısı): stok_canli 500 · magaza_saatlik_ciro 62 · kritik_stok 53 · son guncelleme_zamani 2026-11-20T11:33:00.106Z
+
+Sonra (üç süreç durduktan ve son eşitlemeden sonra, 2026-11-20T11:34:54Z):
+  satis_stok [akis]: 500 belge · son guncelleme_zamani 2026-11-20T11:33:00.106Z · Σ güncel stok 326,877 · kritik 53
+  satis_stok [toplu]: 500 belge · son guncelleme_zamani 2026-11-19T12:32:10.553Z · Σ güncel stok 12,127,641 · kritik 0
+  satis_magaza_saatlik [toplu]: 3920 belge · son guncelleme_zamani 2026-11-20T09:33:12.053Z · Σ net ciro 9,005,700,755.29
+  satis_magaza_saatlik [akis]: 62 belge · son guncelleme_zamani 2026-11-20T11:33:02.125Z · Σ net ciro 210,310,294.92

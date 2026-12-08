@@ -1,0 +1,25 @@
+konu satislar · gerçek bölüm sayısı 3 · okunan mesaj 115428
+
+1) Gerçek bölüm dağılımı
+   bölüm 0:   27706  (%24.00)
+   bölüm 1:   47566  (%41.21)
+   bölüm 2:   40156  (%34.79)
+   en dolu ÷ ortalama = 1.24
+   en sık 5 anahtar: urun_id '1': %20.17 (bölüm [2]), urun_id '2': %9.16 (bölüm [1]), urun_id '3': %5.76 (bölüm [1]), urun_id '4': %4.36 (bölüm [1]), urun_id '5': %3.31 (bölüm [1])
+
+2) Benzetim: bölüm = crc32(anahtar) mod N  (boş anahtar rastgele bölüme gider → eşit dağıtıldı)
+   N=3 benzetim: [27703, 47565, 40159]  gerçekle uyumlu mu: EVET
+   N  | en dolu bölüm payı | en dolu ÷ ortalama | boş bölüm | tepe 320/sn'de en dolu bölüm (olay/sn)
+   1  | %100.00           |  1.00              | 0         |  320.0
+   2  | % 64.09           |  1.28              | 0         |  205.1
+   3  | % 41.21           |  1.24              | 0         |  131.9
+   4  | % 40.40           |  1.62              | 0         |  129.3
+   6  | % 27.59           |  1.66              | 0         |   88.3
+   8  | % 26.39           |  2.11              | 0         |   84.4
+   10 | % 23.98           |  2.40              | 0         |   76.7
+   12 | % 25.14           |  3.02              | 0         |   80.4
+   16 | % 24.41           |  3.91              | 0         |   78.1
+
+3) Tekrar ve kirli kayıt
+   farklı değer (olay_id adayı): 115200 · fazladan kopya: 228 · 2'den fazla geçen değer: 0
+   anahtarı boş (urun_id eksik) mesaj: 28 · anahtarı 'None' (urun_id null): 0

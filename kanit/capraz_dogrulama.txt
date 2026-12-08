@@ -1,0 +1,10 @@
+DuckDB temiz Parquet satır sayısı: 2,991,041
+
+  EŞLEŞTİ    A1 en çok satan 10 ürün  (10 satır, alanlar: urun_id, satilan_adet, ciro)
+  EŞLEŞTİ    A2 en çok iade edilen 10 ürün  (10 satır, alanlar: urun_id, iade_adet, satilan_adet, iade_orani)
+  EŞLEŞTİ    A3 mağaza brüt / net ciro  (20 satır, alanlar: magaza_id, brut_ciro, iade_tutari, net_ciro)
+  EŞLEŞTİ    A4 mağaza iade oranı  (20 satır, alanlar: magaza_id, satilan_adet, iade_adet, iade_orani)
+  EŞLEŞTİ    A5 kategori ciro ve brüt kâr (urunler join)  (8 satır, alanlar: kategori, satilan_adet, ciro, brut_kar)
+  EŞLEŞTİ    A6 saatlik satış (Türkiye saati)  (14 satır, alanlar: saat, satilan_adet, ciro, satis_olayi)
+
+SONUÇ: 6 / 6 kontrol eşleşti

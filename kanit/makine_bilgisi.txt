@@ -1,0 +1,17 @@
+# Makine bilgisi — 2026-11-25T11:45:26Z (rapor taslağı için, salt okuma komutları)
+$ sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+Apple M5
+10
+25769803776
+$ df -k ~  (1K blok)
+Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk3s5   971298980 218081948 724504176    24% 1682548 7245041760    0%   /System/Volumes/Data
+$ df -h ~
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   926Gi   208Gi   691Gi    24%    1.7M  7.2G    0%   /System/Volumes/Data
+$ docker info --format 'CPUs={{.NCPU}} MemTotal={{.MemTotal}}'
+CPUs=10 MemTotal=8319438848 ServerVersion=29.9.3
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434

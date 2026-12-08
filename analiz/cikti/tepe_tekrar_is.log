@@ -1,0 +1,11 @@
+açılış stoğu: 500 ürün · konu deney-tepe · çıktı delta · checkpoint s3a://islenmis/_checkpoint/tepe_tekrar/ · tablolar s3a://tablolar/deney/tepe/
+08:57:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:57:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:57:10 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:57:10 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:57:10 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+başlayan sorgular: karantina, defter, stok, ciro_gecici, ciro_kesin
+08:57:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10763 milliseconds
+⚠️  yığın 0: kritik stok (17 ürün): ürün 304=15, ürün 282=19, ürün 117=-64, ürün 141=-2, ürün 191=-21, ürün 102=10, ürün 179=3, ürün 178=-27, ürün 135=-24, ürün 333=11
+08:57:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13053 milliseconds
+✓ süre doldu, sorgular durduruldu

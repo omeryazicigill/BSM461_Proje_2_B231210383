@@ -1,0 +1,26 @@
+[12:33:28] Z11 deney C — olay hızı 3000 olay/sn × 120 sn · konu deney-hiz2 · etiket hiz2
+[12:33:34] 1. akış işi hazır (tetik 30 sn) · üretici başlıyor
+[12:33:35]    bellek: bsm461-kafka=698.4MiB / 7.748GiB 1.73% bsm461-spark=1.109GiB / 7.748GiB 142.20% bsm461-araclar=200.9MiB / 7.748GiB 3.04% 
+[12:33:57]    bellek: bsm461-kafka=795.1MiB / 7.748GiB 2.62% bsm461-spark=1.174GiB / 7.748GiB 1.50% bsm461-araclar=201.8MiB / 7.748GiB 4.07% 
+[12:34:19]    bellek: bsm461-kafka=796.9MiB / 7.748GiB 2.59% bsm461-spark=1.797GiB / 7.748GiB 0.49% bsm461-araclar=202.1MiB / 7.748GiB 3.06% 
+[12:34:41]    bellek: bsm461-kafka=796.8MiB / 7.748GiB 1.81% bsm461-spark=1.891GiB / 7.748GiB 3.22% bsm461-araclar=202.2MiB / 7.748GiB 3.82% 
+[12:35:03]    bellek: bsm461-kafka=816.6MiB / 7.748GiB 4.14% bsm461-spark=1.929GiB / 7.748GiB 703.95% bsm461-araclar=201.8MiB / 7.748GiB 1.68% 
+[12:35:25]    bellek: bsm461-kafka=834.5MiB / 7.748GiB 1.96% bsm461-spark=1.947GiB / 7.748GiB 0.51% bsm461-araclar=201.7MiB / 7.748GiB 4.03% 
+[12:35:45] 2. üretici bitti (131 sn): ✓ toplam 360.000 olay
+[12:40:35] 3. akış işi durdu: ✓ süre doldu, sorgular durduruldu 
+[12:40:35] 4. yığın tablosu (defter sorgusu) → kanit/kirilma-deneyi-hiz.csv
+yığın başlangıç   +sn   girdi  süre_ms işleme/sn
+    0  12:33:32    -2       0     4740         0
+    1  12:34:00    26   75138     6819     11019
+    2  12:34:30    56   87180     3489     24980
+    3  12:35:00    86   87159     5098     17097
+    4  12:35:30   116   87156     3457     25211
+    5  12:36:00   146   24045     4167      5770
+    6  12:36:30   176       0     5964         0
+toplam girdi 360,678 · en uzun yığın 6.8 sn · en yüksek işleme hızı 25,211/sn · son dolu yığın üretim bitiminden 19 sn sonra bitti
+[12:40:35] 5. doğrulama: akis_dogrula.py --konu deney-hiz2 --etiket hiz2
+KAFKA 'deney-hiz2': mesaj 360678 · farklı olay_id 360000 · fazladan kopya 678 · geçerli tekil olay 359679 · kurala uymayan mesaj 321
+DEFTER s3a://tablolar/deney/hiz2/stok_hareketleri: satır 359679 · farklı olay_id 359679 · defterde iki kez olan 0 · Kafka'da olup defterde olmayan (kayıp) 0 · defterde olup Kafka'da olmayan 0
+STOK (hareketi olan 500 ürün): doğru≠defter 0 ürün · doğru≠akış 0 ürün · toplam stok doğru 1491851 / defterden 1491851 / akış çıktısı 1491851
+KARANTİNA: satır 321 · farklı olay_id 321 (Kafka'da kurala uymayan mesaj 321)
+[12:40:50] bitti

@@ -1,0 +1,5 @@
+deney,gec_orani,watermark_dk,gonderilen,kafka_mesaj,tekrar_ayiklanan,watermark_disi,oran_yuzde,not
+wm05,0.05,25,15000,15032,30,85,0.60,"payda: ciroya uygun tekil olay 14109; gecikmesi > W olan olay 108; sorgu ciro_kesin"
+wm05,0.05,2,15000,15032,30,590,4.18,"payda: ciroya uygun tekil olay 14109; gecikmesi > W olan olay 676; sorgu ciro_w_2minutes"
+wm30,0.3,25,15000,15027,23,517,3.67,"payda: ciroya uygun tekil olay 14087; gecikmesi > W olan olay 703; sorgu ciro_kesin"
+wm30,0.3,2,15000,15027,18,3475,24.67,"payda: ciroya uygun tekil olay 14087; gecikmesi > W olan olay 4035; sorgu ciro_w_2minutes"

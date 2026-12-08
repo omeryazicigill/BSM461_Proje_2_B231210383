@@ -1,0 +1,7 @@
+# HATALI ÇAĞRI KAYDI (ölçüm değil). 2026-11-20 11:25: bir kabuk döngüsü bağımsız değişkenleri tek parça verdiği için
+# watermark_ozet.py çalışmadan hata verdi; dosya adı da boşluklu oluştu. Asıl özet: watermark_wm30_ozet.txt
+# 2026-12-07: dosya adı düzeltildi; betik artık özeti kendisi temiz adla yazıyor.
+usage: watermark_ozet.py [-h] --konu KONU --ilerleme ILERLEME --deney DENEY
+                         --gec-orani GEC_ORANI --gonderilen GONDERILEN
+                         [--csv CSV]
+watermark_ozet.py: error: argument --konu: expected one argument

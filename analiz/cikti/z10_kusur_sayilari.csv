@@ -1,0 +1,31 @@
+kaynak,kusur,alan,sayi
+TOPLU s3://ham/satis,eksik kayıt,olay_zamani,0
+TOPLU s3://ham/satis,boş alan,olay_zamani,0
+TOPLU s3://ham/satis,eksik kayıt,siparis_id,510
+TOPLU s3://ham/satis,boş alan,siparis_id,526
+TOPLU s3://ham/satis,eksik kayıt,magaza_id,568
+TOPLU s3://ham/satis,boş alan,magaza_id,497
+TOPLU s3://ham/satis,eksik kayıt,urun_id,539
+TOPLU s3://ham/satis,boş alan,urun_id,485
+TOPLU s3://ham/satis,eksik kayıt,adet,496
+TOPLU s3://ham/satis,boş alan,adet,499
+TOPLU s3://ham/satis,eksik kayıt,birim_fiyat,502
+TOPLU s3://ham/satis,boş alan,birim_fiyat,513
+TOPLU s3://ham/satis,eksik kayıt,tur,540
+TOPLU s3://ham/satis,boş alan,tur,530
+TOPLU s3://ham/satis,tekrar (fazladan kopya),,5877
+AKIŞ Kafka satislar,eksik kayıt,olay_zamani,0
+AKIŞ Kafka satislar,boş alan,olay_zamani,0
+AKIŞ Kafka satislar,eksik kayıt,siparis_id,5
+AKIŞ Kafka satislar,boş alan,siparis_id,13
+AKIŞ Kafka satislar,eksik kayıt,magaza_id,11
+AKIŞ Kafka satislar,boş alan,magaza_id,9
+AKIŞ Kafka satislar,eksik kayıt,urun_id,17
+AKIŞ Kafka satislar,boş alan,urun_id,0
+AKIŞ Kafka satislar,eksik kayıt,adet,17
+AKIŞ Kafka satislar,boş alan,adet,10
+AKIŞ Kafka satislar,eksik kayıt,birim_fiyat,6
+AKIŞ Kafka satislar,boş alan,birim_fiyat,9
+AKIŞ Kafka satislar,eksik kayıt,tur,15
+AKIŞ Kafka satislar,boş alan,tur,10
+AKIŞ Kafka satislar,tekrar (fazladan kopya),,140

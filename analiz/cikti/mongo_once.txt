@@ -1,0 +1,4 @@
+bsm461_deney.stok_canli: 449 belge · içerik özeti 611cea52d5c25355 · toplam guncel_stok 80548
+bsm461_deney.kritik_stok: 1 belge · içerik özeti aae9a4fbfafc63c4 · kritik=true 1
+bsm461_deney.magaza_saatlik_ciro: 40 belge · içerik özeti 94eff8a5ddcf9977 · toplam brut_ciro 19252774.45
+örnek stok_canli belgesi: {'_id': 1, 'urun_id': 1, 'baslangic_stok': 87, 'net_hareket': 4056, 'guncel_stok': 4143, 'hareket_sayisi': 1188, 'kritik_esik': 20, 'kritik': False, 'son_kafka_zamani': datetime.datetime(2026, 11, 20, 9, 7, 47, 745000), 'guncelleme_zamani': datetime.datetime(2026, 11, 20, 9, 8, 50, 621000), 'gecikme_sn': 62.9, 'yigin_no': 0, 'kaynak': 'akış'}

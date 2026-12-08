@@ -1,0 +1,296 @@
+2026-11-19T12:16:50Z
+ham satır: 3,000,000   (2.1 s)
+12:16:56 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:56 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:16:57 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:00 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:00 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+12:17:02 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+temizleme: ham 3,000,000 = temiz 2,991,041 + tekrar 5,877 + karantina 3,082 · fiyatı doldurulan 1,015 · magaza_id'siz tutulan 1,061
+12:17:06 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:06 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:06 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:07 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+Parquet yazıldı: s3a://islenmis/satis/   (4.4 s)
+12:17:12 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:12 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:12 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:12 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:12 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:17:13 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+Delta sürümleri:
++-------+-------------------+---------+
+|version|timestamp          |operation|
++-------+-------------------+---------+
+|1      |2026-11-19 12:17:17|WRITE    |
+|0      |2026-11-19 12:03:05|WRITE    |
++-------+-------------------+---------+
+
+boyutlar: urunler 500 · magazalar 20 · baslangic_stok 500 satır
+
+[a1_en_cok_satan_10_urun] 10 satır → analiz/cikti/a1_en_cok_satan_10_urun.csv
++-------+------------+---------------+----------+--------+-------------+
+|urun_id|satilan_adet|ciro           |kategori  |marka   |birim_maliyet|
++-------+------------+---------------+----------+--------+-------------+
+|1      |1623645     |1.69152959745E9|elektronik|marka-02|739.72       |
+|2      |750905      |8.844759814E8  |ev        |marka-01|668.07       |
+|3      |474544      |9.283029728E7  |elektronik|marka-28|99.84        |
+|4      |343381      |4.936445256E8  |elektronik|marka-40|969.14       |
+|5      |268468      |1.082328742E8  |ev        |marka-34|283.98       |
+|6      |218884      |3.2045493136E8 |spor      |marka-33|789.27       |
+|7      |184276      |2.4652074728E8 |gıda      |marka-15|848.1        |
+|8      |156220      |2.83078451E8   |gıda      |marka-11|1271.71      |
+|9      |138643      |3.1807892989E8 |gıda      |marka-27|1755.37      |
+|10     |123191      |2.3405304472E8 |kırtasiye |marka-07|1039.46      |
++-------+------------+---------------+----------+--------+-------------+
+
+
+[a2_en_cok_iade_10_urun] 10 satır → analiz/cikti/a2_en_cok_iade_10_urun.csv
++-------+---------+------------+----------+----------+--------+
+|urun_id|iade_adet|satilan_adet|iade_orani|kategori  |marka   |
++-------+---------+------------+----------+----------+--------+
+|1      |72051    |1623645     |0.0444    |elektronik|marka-02|
+|2      |33396    |750905      |0.0445    |ev        |marka-01|
+|3      |20869    |474544      |0.044     |elektronik|marka-28|
+|4      |15807    |343381      |0.046     |elektronik|marka-40|
+|5      |11543    |268468      |0.043     |ev        |marka-34|
+|6      |9963     |218884      |0.0455    |spor      |marka-33|
+|7      |8384     |184276      |0.0455    |gıda      |marka-15|
+|8      |6817     |156220      |0.0436    |gıda      |marka-11|
+|9      |5915     |138643      |0.0427    |gıda      |marka-27|
+|10     |5531     |123191      |0.0449    |kırtasiye |marka-07|
++-------+---------+------------+----------+----------+--------+
+
+
+[a3_magaza_ciro] 20 satır → analiz/cikti/a3_magaza_ciro.csv
++---------+---------------+-------------+------------+---------+--------------+----------+---------+---------+-----------+
+|magaza_id|brut_ciro      |iade_tutari  |satilan_adet|iade_adet|net_ciro      |iade_orani|sehir    |metrekare|net_ciro_m2|
++---------+---------------+-------------+------------+---------+--------------+----------+---------+---------+-----------+
+|13       |1.01218954625E9|4.560904489E7|866836      |38654    |9.6658050136E8|0.0446    |Eskişehir|1569     |616048.76  |
+|10       |1.00953178954E9|4.574378211E7|864850      |39001    |9.6378800743E8|0.0451    |İzmir    |1301     |740805.54  |
+|12       |6.7721063609E8 |2.99170629E7 |578990      |25601    |6.4729357319E8|0.0442    |Konya    |929      |696763.8   |
+|19       |6.7502685708E8 |2.926540723E7|577109      |24982    |6.4576144985E8|0.0433    |Ankara   |958      |674072.49  |
+|20       |6.7529933852E8 |2.983601181E7|577833      |25587    |6.4546332671E8|0.0443    |Antalya  |1156     |558359.28  |
+|6        |6.7069052534E8 |3.011860829E7|574428      |25559    |6.4057191705E8|0.0445    |Antalya  |1014     |631727.73  |
+|9        |3.3762906118E8 |1.494563972E7|289177      |12877    |3.2268342146E8|0.0445    |Kocaeli  |443      |728405.01  |
+|11       |3.3725695247E8 |1.497578522E7|288821      |12835    |3.2228116725E8|0.0444    |Adana    |428      |752993.38  |
+|18       |3.3628878166E8 |1.426163934E7|287843      |12405    |3.2202714232E8|0.0431    |Antalya  |519      |620476.19  |
+|15       |3.3732520106E8 |1.549965252E7|289077      |13176    |3.2182554854E8|0.0456    |Ankara   |594      |541793.85  |
++---------+---------------+-------------+------------+---------+--------------+----------+---------+---------+-----------+
+only showing top 10 rows
+
+
+[a4_magaza_iade_orani] 20 satır → analiz/cikti/a4_magaza_iade_orani.csv
++---------+---------+------------+---------+----------+
+|magaza_id|sehir    |satilan_adet|iade_adet|iade_orani|
++---------+---------+------------+---------+----------+
+|15       |Ankara   |289077      |13176    |0.0456    |
+|7        |Kocaeli  |288916      |13056    |0.0452    |
+|10       |İzmir    |864850      |39001    |0.0451    |
+|16       |Adana    |287801      |12853    |0.0447    |
+|14       |İstanbul |286890      |12786    |0.0446    |
+|5        |Konya    |288383      |12859    |0.0446    |
+|13       |Eskişehir|866836      |38654    |0.0446    |
+|9        |Kocaeli  |289177      |12877    |0.0445    |
+|17       |Eskişehir|286411      |12741    |0.0445    |
+|4        |Kocaeli  |288537      |12854    |0.0445    |
++---------+---------+------------+---------+----------+
+only showing top 10 rows
+
+
+[a5_kategori_satis] 8 satır → analiz/cikti/a5_kategori_satis.csv
++----------+------------+---------------+--------------+
+|kategori  |satilan_adet|ciro           |brut_kar      |
++----------+------------+---------------+--------------+
+|elektronik|2826649     |2.90974189405E9|9.3854889136E8|
+|ev        |1502202     |1.42514180943E9|5.776379272E8 |
+|gıda      |914822      |1.42410595718E9|4.5802994886E8|
+|spor      |652181      |8.727774585E8  |3.7435887534E8|
+|oyuncak   |555870      |8.3530482328E8 |2.7096048818E8|
+|kırtasiye |545678      |7.9017290044E8 |3.257750089E8 |
+|giyim     |587603      |6.7170551666E8 |2.8231921151E8|
+|kozmetik  |491126      |4.9952156649E8 |1.8674810196E8|
++----------+------------+---------------+--------------+
+
+
+[a6_gunluk_satis] 14 satır → analiz/cikti/a6_gunluk_satis.csv
++----------+------------+--------------+-----------+-------------+
+|gun       |satilan_adet|ciro          |satis_olayi|haftanin_gunu|
++----------+------------+--------------+-----------+-------------+
+|2026-11-05|492603      |5.7533195118E8|164220     |Thu          |
+|2026-11-06|837367      |9.7593635732E8|278893     |Fri          |
+|2026-11-07|737279      |8.61095259E8  |246153     |Sat          |
+|2026-11-08|542778      |6.3387290925E8|180457     |Sun          |
+|2026-11-09|443630      |5.1805984131E8|147694     |Mon          |
+|2026-11-10|491663      |5.7334771695E8|164009     |Tue          |
+|2026-11-11|492918      |5.7482865911E8|164259     |Wed          |
+|2026-11-12|492023      |5.7517001897E8|164046     |Thu          |
+|2026-11-13|836270      |9.7709099177E8|278978     |Fri          |
+|2026-11-14|739388      |8.6489536169E8|246165     |Sat          |
++----------+------------+--------------+-----------+-------------+
+only showing top 10 rows
+
+
+[a6_saatlik_satis] 14 satır → analiz/cikti/a6_saatlik_satis.csv
++----+------------+--------------+-----------+
+|saat|satilan_adet|ciro          |satis_olayi|
++----+------------+--------------+-----------+
+|9   |197613      |2.3104670802E8|65847      |
+|10  |397376      |4.6400831339E8|132625     |
+|11  |527798      |6.1520910535E8|176081     |
+|12  |660012      |7.7014037818E8|220006     |
+|13  |593719      |6.9296187543E8|197584     |
+|14  |530506      |6.1936515977E8|176770     |
+|15  |532415      |6.2119046187E8|177391     |
+|16  |595430      |6.9545117783E8|198486     |
+|17  |661799      |7.7155673636E8|220374     |
+|18  |795430      |9.2859469144E8|264959     |
++----+------------+--------------+-----------+
+only showing top 10 rows
+
+
+[a6_haftanin_gunu_satis] 7 satır → analiz/cikti/a6_haftanin_gunu_satis.csv
++------+-------------+----------+---------------+---------------+
+|gun_no|haftanin_gunu|gun_sayisi|ciro           |gun_basina_ciro|
++------+-------------+----------+---------------+---------------+
+|1     |Sun          |2         |1.26642140164E9|6.3321070082E8 |
+|2     |Mon          |2         |1.03613478456E9|5.1806739228E8 |
+|3     |Tue          |2         |1.14747743227E9|5.7373871614E8 |
+|4     |Wed          |2         |1.14891836763E9|5.7445918382E8 |
+|5     |Thu          |2         |1.15050197015E9|5.7525098508E8 |
+|6     |Fri          |2         |1.95302734909E9|9.7651367455E8 |
+|7     |Sat          |2         |1.72599062069E9|8.6299531035E8 |
++------+-------------+----------+---------------+---------------+
+
+
+[a7_donem_sonu_stok] 500 satır → analiz/cikti/a7_donem_sonu_stok.csv
++-------+--------------+-----------+---------------+
+|urun_id|baslangic_stok|net_hareket|donem_sonu_stok|
++-------+--------------+-----------+---------------+
+|427    |169           |1012       |1181           |
+|437    |59            |1132       |1191           |
+|470    |160           |1071       |1231           |
+|447    |109           |1187       |1296           |
+|387    |129           |1362       |1491           |
+|455    |85            |1512       |1597           |
+|403    |81            |1545       |1626           |
+|404    |118           |1570       |1688           |
+|458    |196           |1499       |1695           |
+|500    |150           |1566       |1716           |
++-------+--------------+-----------+---------------+
+only showing top 10 rows
+
+
+explain çıktıları: kanit/explain-1.txt · BroadcastHashJoin: 0 · SortMergeJoin: 0 · Exchange: 26 · InMemoryTableScan: 3
+
+en büyük anahtar (urun_id = 1): 601,616 / 2,991,041 = %20.11
+
+TOPLAM İŞ SÜRESİ (--onbellek acik): 32.9 s
+✓ 9 ölçüm kanit/olcumler.csv dosyasına eklendi
+exit=0

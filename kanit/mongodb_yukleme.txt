@@ -1,0 +1,41 @@
+### 1. çalıştırma
+kaynaklar: urunler 500 · magazalar 20 · baslangic_stok 500 · a3 20 · a5 8 · a7 500 · ürün toplamı (DuckDB) 500
+
+Yazma (mongodb://mongo:27017, veritabanı bsm461):
+  urunler           500 belge · eklenen  500 · değişen    0 · aynı kalan    0 ·     9.8 ms · koleksiyonda 500
+  magazalar          20 belge · eklenen   20 · değişen    0 · aynı kalan    0 ·     4.7 ms · koleksiyonda 20
+  stok              500 belge · eklenen  500 · değişen    0 · aynı kalan    0 ·     6.3 ms · koleksiyonda 500
+  magaza_satis       20 belge · eklenen   20 · değişen    0 · aynı kalan    0 ·     2.5 ms · koleksiyonda 20
+  urun_satis        500 belge · eklenen  500 · değişen    0 · aynı kalan    0 ·     6.2 ms · koleksiyonda 500
+  kategori_satis      8 belge · eklenen    8 · değişen    0 · aynı kalan    0 ·     3.1 ms · koleksiyonda 8
+  magaza_saatlik_ciro  boş (akış dolduracak) · koleksiyonda 0
+
+İndeksler:
+  stok                 _id_, guncel_stok_1
+  urun_satis           _id_, toplam_adet_-1
+  magaza_satis         _id_, net_ciro_-1
+  magaza_saatlik_ciro  _id_, magaza_id_1_saat_1 (benzersiz)
+
+kritik_esik = 20 (grup kararı, senaryo kartında yok)
+exit=0
+
+### 2. çalıştırma (idempotentlik kanıtı)
+kaynaklar: urunler 500 · magazalar 20 · baslangic_stok 500 · a3 20 · a5 8 · a7 500 · ürün toplamı (DuckDB) 500
+
+Yazma (mongodb://mongo:27017, veritabanı bsm461):
+  urunler           500 belge · eklenen    0 · değişen    0 · aynı kalan  500 ·     3.5 ms · koleksiyonda 500
+  magazalar          20 belge · eklenen    0 · değişen    0 · aynı kalan   20 ·     0.2 ms · koleksiyonda 20
+  stok              500 belge · eklenen    0 · değişen  500 · aynı kalan    0 ·     4.2 ms · koleksiyonda 500
+  magaza_satis       20 belge · eklenen    0 · değişen    0 · aynı kalan   20 ·     0.3 ms · koleksiyonda 20
+  urun_satis        500 belge · eklenen    0 · değişen    0 · aynı kalan  500 ·     2.8 ms · koleksiyonda 500
+  kategori_satis      8 belge · eklenen    0 · değişen    0 · aynı kalan    8 ·     0.2 ms · koleksiyonda 8
+  magaza_saatlik_ciro  boş (akış dolduracak) · koleksiyonda 0
+
+İndeksler:
+  stok                 _id_, guncel_stok_1
+  urun_satis           _id_, toplam_adet_-1
+  magaza_satis         _id_, net_ciro_-1
+  magaza_saatlik_ciro  _id_, magaza_id_1_saat_1 (benzersiz)
+
+kritik_esik = 20 (grup kararı, senaryo kartında yok)
+exit=0

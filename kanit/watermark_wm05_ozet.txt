@@ -1,0 +1,7 @@
+KAFKA deney-wm-05: mesaj 15032 · üretici 'gönderilen' 15000 · fazladan kopya 32
+ciroya uygun tekil olay (satis/iade, alanlar dolu): 14109 · gecikmesi >30 sn: 715 · >2 dk: 676 · >25 dk: 108 · en büyük gecikme 30.0 dk
+  ciro_gecici      W=25 dk · yığın 12 · girdi satırı 0 · tekrar ayıklanan 0 · watermark dışı (atılan) 0 = ciroya uygun olayların %0.00 · gecikmesi > W olan olay 108
+  ciro_kesin       W=25 dk · yığın 13 · girdi satırı 15032 · tekrar ayıklanan 30 · watermark dışı (atılan) 85 = ciroya uygun olayların %0.60 · gecikmesi > W olan olay 108
+  ciro_w_2minutes  W= 2 dk · yığın 13 · girdi satırı 15032 · tekrar ayıklanan 30 · watermark dışı (atılan) 590 = ciroya uygun olayların %4.18 · gecikmesi > W olan olay 676
+  stok tekrar ayıklaması (defter sorgusu): girdi 15032 · tekrar ayıklanan 32 · watermark dışı 0 (Kafka zamanına göre; geç olay ATILMAZ)
+→ /kit/kanit/watermark-deneyi.csv dosyasına 2 satır eklendi

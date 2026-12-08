@@ -1,0 +1,5 @@
+DEFTER s3a://tablolar/deney/mongo/stok_hareketleri: satır 5990 · farklı olay_id 5990 · defterde iki kez olan 0 · Kafka'da olup defterde olmayan (kayıp) 0 · defterde olup Kafka'da olmayan 0
+STOK (hareketi olan 449 ürün): doğru≠defter 0 ürün · doğru≠akış 0 ürün · toplam stok doğru 80548 / defterden 80548 / akış çıktısı 80548
+KARANTİNA: satır 10 · farklı olay_id 10 (Kafka'da kurala uymayan mesaj 10)
+MONGODB bsm461_deney.stok_canli: 449 ürün · doğru≠mongo 0 ürün · toplam stok 80548
+DEFTER GEÇMİŞİ (sürüm, zaman, işlem, eklenen satır, MERGE kaynağındaki satır):

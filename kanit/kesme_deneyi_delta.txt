@@ -1,0 +1,29 @@
+# Kesme deneyi · Delta · 2026-11-19T12:38:02Z
+== 1) hazırlık: iki hedefe tam yazma
+hazır: Delta s3a://tablolar/satis_kesme 2,991,041 satır · Parquet s3a://islenmis/satis_kesme_pq/ 2,991,041 satır
+Delta dosyaları: 39 · Parquet dosyaları: 39
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|version|          timestamp|operation|                          operationParameters|                                                      operationMetrics|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|      0|2026-11-19 12:38:10|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 38, numOutputRows -> 2991041, numOutputBytes -> 50548035}|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+
+== 2a) Delta: büyük üzerine yazma + kill -9
+## buyuk-delta · KAT=6 · kesmeden önce hedefte 38 .parquet dosyası
+12:38:15 spark-submit başlatıldı
+BAŞLADI 12:38:19 · buyuk-delta · hedef s3a://tablolar/satis_kesme · ~6 × temiz veri
+12:38:28 hedefte 71 .parquet dosyası (yeni: 33) → kill -9
+12:38:28 süreç sonlandı (spark-submit çıkış kodu: 0) · son durum dosya sayısı: 76
+== 3) kontrol (yeni Spark oturumu)
+── Delta: s3a://tablolar/satis_kesme
+  okuma: BAŞARILI · 2,991,041 satır · sütunlar ['urun_id', 'olay_zamani', 'siparis_id', 'magaza_id', 'adet', 'birim_fiyat', 'tur', 'tarih']
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|version|          timestamp|operation|                          operationParameters|                                                      operationMetrics|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|      0|2026-11-19 12:38:10|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 38, numOutputRows -> 2991041, numOutputBytes -> 50548035}|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+
+  _delta_log commit'leri: ['/_delta_log/00000000000000000000.json']
+  S3'teki Parquet dosyası: 76 (65.3 MB)
+  güncel sürümün kullandığı dosya: 38 → günlükte olmayan (yetim) dosya: 38
+

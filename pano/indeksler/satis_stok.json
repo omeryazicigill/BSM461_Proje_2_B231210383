@@ -1,0 +1,48 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "5s"
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "urun_id": {
+        "type": "integer"
+      },
+      "kategori": {
+        "type": "keyword"
+      },
+      "marka": {
+        "type": "keyword"
+      },
+      "baslangic_stok": {
+        "type": "integer"
+      },
+      "guncel_stok": {
+        "type": "long"
+      },
+      "net_hareket": {
+        "type": "long"
+      },
+      "hareket_sayisi": {
+        "type": "long"
+      },
+      "kritik_esik": {
+        "type": "integer"
+      },
+      "kritik": {
+        "type": "boolean"
+      },
+      "kaynak": {
+        "type": "keyword"
+      },
+      "guncelleme_zamani": {
+        "type": "date"
+      },
+      "gecikme_sn": {
+        "type": "double"
+      }
+    }
+  }
+}

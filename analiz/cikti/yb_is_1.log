@@ -1,0 +1,30 @@
+açılış stoğu: 500 ürün · konu deney-yb · çıktı delta · checkpoint s3a://islenmis/_checkpoint/yb/ · tablolar s3a://tablolar/deney/yb/
+08:36:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:36:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:36:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:36:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:36:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+başlayan sorgular: karantina, defter, stok, ciro_gecici, ciro_kesin
+08:37:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12562 milliseconds
+08:37:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10768 milliseconds
+⚠️  yığın 2: kritik stok (1 ürün): ürün 5=3
+08:37:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10870 milliseconds
+⚠️  yığın 3: kritik stok (1 ürün): ürün 13=2
+08:37:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10956 milliseconds
+08:37:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10920 milliseconds
+⚠️  yığın 4: kritik stok (1 ürün): ürün 6=-7
+08:37:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13282 milliseconds
+⚠️  yığın 5: kritik stok (1 ürün): ürün 18=19
+08:37:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12965 milliseconds
+08:37:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10879 milliseconds
+⚠️  yığın 6: kritik stok (1 ürün): ürün 18=4
+08:37:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13285 milliseconds
+08:38:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 14517 milliseconds
+08:38:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 14498 milliseconds
+08:38:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 14051 milliseconds
+⚠️  yığın 10: kritik stok (1 ürün): ürün 23=13
+08:38:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10347 milliseconds
+08:38:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10901 milliseconds
+⚠️  yığın 11: kritik stok (1 ürün): ürün 23=-2
+08:39:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12698 milliseconds
+⚠️  yığın 12: kritik stok (2 ürün): ürün 23=-5, ürün 61=18

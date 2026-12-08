@@ -1,0 +1,69 @@
+2026-11-19T12:03:39Z
+Ham JSON: 3,000,000 satır · 14 dosya · 462,961,210 bayt (463.0 MB)
+12:03:44 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:03:44 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 84.44% for 9 writers
+12:03:44 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 76.00% for 10 writers
+12:03:45 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 84.44% for 9 writers
+12:03:45 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:03:45 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+Parquet snappy: yazma    5.6 s · 14 dosya · 55,434,184 bayt (55.4 MB) · JSON'a oran 8.35× · olay başına 18.48 bayt
+Parquet zstd  : yazma    2.4 s · 14 dosya · 29,785,987 bayt (29.8 MB) · JSON'a oran 15.54× · olay başına 9.93 bayt
+12:03:51 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+12:03:51 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 84.44% for 9 writers
+12:03:51 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 76.00% for 10 writers
+12:03:51 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 84.44% for 9 writers
+12:03:51 WARN MemoryManager: Total allocation exceeds 95.00% (1,020,054,720 bytes) of heap memory
+Scaling row group sizes to 95.00% for 8 writers
+Parquet gzip  : yazma    2.8 s · 14 dosya · 34,078,357 bayt (34.1 MB) · JSON'a oran 13.59× · olay başına 11.36 bayt
+
+Sorgular: S1 = magaza_id başına ciro · S2 = tarih 2026-11-12, magaza_id 10 cirosu · her biri 3 kez
+  JSON            S1: 0.94 · 0.73 · 0.70 s  → ortalama 0.79 s
+  JSON            S2: 0.12 · 0.09 · 0.09 s  → ortalama 0.10 s
+  Parquet snappy  S1: 0.47 · 0.15 · 0.16 s  → ortalama 0.26 s
+  Parquet snappy  S2: 0.06 · 0.05 · 0.05 s  → ortalama 0.06 s
+  Parquet zstd    S1: 0.14 · 0.14 · 0.14 s  → ortalama 0.14 s
+  Parquet zstd    S2: 0.05 · 0.04 · 0.04 s  → ortalama 0.04 s
+  Parquet gzip    S1: 0.15 · 0.18 · 0.18 s  → ortalama 0.17 s
+  Parquet gzip    S2: 0.06 · 0.06 · 0.06 s  → ortalama 0.06 s
+  S1 sonucu tüm biçimlerde aynı mı: EVET
+  S2 sonucu tüm biçimlerde aynı mı: EVET
+
+S1 sonucu (magaza_id → ciro):
+  magaza_id None: 3,358,722.80
+  magaza_id    1: 334,014,667.75
+  magaza_id    2: 336,501,063.50
+  magaza_id    3: 336,924,814.54
+  magaza_id    4: 336,940,049.59
+  magaza_id    5: 336,797,923.96
+  magaza_id    6: 671,890,008.39
+  magaza_id    7: 337,631,829.64
+  magaza_id    8: 337,121,819.96
+  magaza_id    9: 338,291,062.86
+  magaza_id   10: 1,011,451,199.57
+  magaza_id   11: 337,820,377.96
+  magaza_id   12: 678,479,591.17
+  magaza_id   13: 1,014,192,083.13
+  magaza_id   14: 335,706,900.51
+  magaza_id   15: 338,081,917.05
+  magaza_id   16: 337,114,425.49
+  magaza_id   17: 334,645,538.01
+  magaza_id   18: 336,983,125.70
+  magaza_id   19: 676,294,359.91
+  magaza_id   20: 676,642,980.59
+S2 sonucu: 62386924.68
+
+JSON şema çıkarımıyla: okuma+çıkarım 1.05 s · S1 dahil toplam 1.81 s (1 kez)
+explain çıktıları: kanit/explain-0-format.txt
+
+✓ 23 ölçüm kanit/olcumler.csv dosyasına eklendi
+exit=0

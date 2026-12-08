@@ -1,0 +1,97 @@
+açılış stoğu: 500 ürün · konu deney-yb · çıktı delta · checkpoint s3a://islenmis/_checkpoint/yb/ · tablolar s3a://tablolar/deney/yb/
+08:39:53 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:39:53 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:39:53 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:39:53 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+08:39:54 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+başlayan sorgular: karantina, defter, stok, ciro_gecici, ciro_kesin
+08:39:54 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:54 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:54 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:54 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:54 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:54 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:54 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:55 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 13 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:57 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+08:39:58 WARN HDFSBackedStateStoreProvider: The state for version 15 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
+⚠️  yığın 13: kritik stok (1 ürün): ürün 61=14
+⚠️  yığın 14: kritik stok (4 ürün): ürün 17=0, ürün 44=-23, ürün 29=19, ürün 78=9
+08:40:12 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10579 milliseconds
+⚠️  yığın 15: kritik stok (2 ürün): ürün 17=-5, ürün 29=7
+⚠️  yığın 16: kritik stok (1 ürün): ürün 17=-10
+08:40:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10568 milliseconds
+08:40:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 13158 milliseconds
+⚠️  yığın 17: kritik stok (4 ürün): ürün 17=-18, ürün 117=19, ürün 44=-27, ürün 78=3
+08:40:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10857 milliseconds
+⚠️  yığın 18: kritik stok (3 ürün): ürün 17=-26, ürün 44=-31, ürün 24=15
+08:40:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11663 milliseconds
+⚠️  yığın 19: kritik stok (7 ürün): ürün 17=-57, ürün 48=10, ürün 31=17, ürün 83=19, ürün 44=-42, ürün 24=1, ürün 78=-1
+08:41:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10377 milliseconds
+⚠️  yığın 20: kritik stok (6 ürün): ürün 17=-7, ürün 48=-3, ürün 117=18, ürün 31=8, ürün 44=-57, ürün 24=-1
+08:41:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 15292 milliseconds
+⚠️  yığın 21: kritik stok (9 ürün): ürün 17=-30, ürün 117=13, ürün 48=-6, ürün 31=0, ürün 83=10, ürün 44=-63, ürün 45=5, ürün 96=19, ürün 78=-5
+08:41:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10038 milliseconds
+⚠️  yığın 22: kritik stok (6 ürün): ürün 17=-41, ürün 31=1, ürün 83=14, ürün 44=-65, ürün 45=2, ürün 96=14
+⚠️  yığın 23: kritik stok (3 ürün): ürün 17=-52, ürün 31=-4, ürün 83=19
+08:41:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 18696 milliseconds
+08:42:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10114 milliseconds
+⚠️  yığın 24: kritik stok (8 ürün): ürün 17=-64, ürün 31=-16, ürün 83=10, ürün 44=-80, ürün 45=0, ürün 87=11, ürün 96=11, ürün 78=-10
+08:42:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 11913 milliseconds
+⚠️  yığın 25: kritik stok (6 ürün): ürün 17=-77, ürün 31=-26, ürün 83=9, ürün 45=-6, ürün 78=-11, ürün 96=6
+08:42:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10984 milliseconds
+08:42:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12047 milliseconds
+⚠️  yığın 26: kritik stok (8 ürün): ürün 17=-92, ürün 117=11, ürün 48=-9, ürün 31=-30, ürün 83=5, ürün 44=-87, ürün 45=-11, ürün 78=-13
+⚠️  yığın 27: kritik stok (2 ürün): ürün 17=-6, ürün 31=-29
+08:42:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10304 milliseconds
+⚠️  yığın 28: kritik stok (4 ürün): ürün 117=6, ürün 17=-7, ürün 48=-14, ürün 44=-93
+08:42:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 15691 milliseconds
+08:42:52 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12591 milliseconds
+⚠️  yığın 29: kritik stok (5 ürün): ürün 117=5, ürün 48=-20, ürün 83=-1, ürün 44=-96, ürün 45=-17
+✓ süre doldu, sorgular durduruldu

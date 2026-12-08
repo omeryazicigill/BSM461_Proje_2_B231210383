@@ -1,0 +1,64 @@
+TEMİZ KLASÖR TESTİ — Adım 17 PROVASI (resmî Adım 17 değildir)
+Yapan: Claude (Claude Code, Omer'in Mac'inde), 2026-12-07, saatler UTC
+Resmî Adım 17'yi en az kod yazan grup üyesi GitHub'dan klonlayarak yapmalı — BEKLİYOR.
+
+YÖNTEM
+- Depoya girecek dosyalar (git ls-files --others --cached --exclude-standard, 217 dosya, 7,0 MB)
+  boş bir klasöre kopyalandı: ~/bsm461_temiz_test/BSM461_Proje_2_B231210383
+  (GitHub'dan klon değil: depoda henüz commit yok.)
+- Asıl verilere dokunmamak için:
+    * asıl yığın "docker compose --profile servis --profile arama --profile pano down" ile kaldırıldı
+      (-v YOK; birimler bsm461_* yerinde kaldı). Kit kapsayıcı adlarını sabit verdiği (container_name: bsm461-kafka …)
+      için "stop" yetmiyordu: iki proje aynı adla kapsayıcı açamaz.
+    * test COMPOSE_PROJECT_NAME=bsm461temiz ile çalıştırıldı → ayrı birimler bsm461temiz_*.
+- Yalnızca yeni README.md'deki komutlar (calistir.sh) sırayla çalıştırıldı.
+- Docker: Desktop 4.99.0, Engine 29.9.3, Compose v5.7.0; Docker'a ayrılan bellek 7,75 GiB, 10 CPU.
+- İmajlar bu bilgisayarda zaten vardı (ilk indirme ve araclar imajı derlemesi denenmedi).
+  spark-ivy birimi yeni olduğu için Spark kütüphaneleri ve Mongo bağlayıcısı baştan indirildi.
+
+ADIMLAR
+10:39:15  1  ./calistir.sh baslat           ✅ 13,2 sn. kafka, s3 healthy; "Created topic satislar."
+          2  ./calistir.sh dogrula          ✅ Kafka ✅ S3 ✅ DuckDB ✅ MongoDB 7.0.48 ✅ (ES kapalı, beklenen)
+          3  ./dogrula.sh --tam             ✅ 73,0 sn. Spark → S3 Parquet (1000 satır), Delta 2 sürüm, Kafka 2 mesaj
+          4  ./calistir.sh veri             ✅ 16,7 sn. 3.000.000 satır, içinde 5.877 tekrar, 14 gün (2026-11-23 … 2026-12-06)
+          5  ./calistir.sh toplu            ✅ 30,5 sn (iş 29,1 sn). Ürün 1 payı 601.616 / 2.991.041 = %20,11; dönem sonu en düşük stok ürün 427 = 1.181
+                                            BULGU: iş kanit/olcumler.csv'ye 9 satır ekliyor, kanit/explain-1.txt ve analiz/cikti/a*.csv'yi
+                                            yeniden yazıyor → README §6 ve §13'e uyarı eklendi.
+          6  ./calistir.sh mongo            ✅ indeksler: stok guncel_stok_1, urun_satis toplam_adet_-1, magaza_satis net_ciro_-1,
+                                            magaza_saatlik_ciro magaza_id_1_saat_1 (benzersiz)
+          7  ./calistir.sh sorgu            ✅ p99: 0,109 / 0,161 / 0,105 / 0,150 / 0,198 / 0,125 / 0,238 / 0,121 ms (sınır 200 ms).
+                                            olcumler.csv'ye 32 satır ekledi (aynı uyarı).
+10:42:16  8  ./calistir.sh akis 270         ✅ "başlayan sorgular: karantina, defter, stok, ciro_gecici, ciro_kesin";
+                                            "yığın 3: kritik stok (1 ürün): ürün 18=-4"; "süre doldu, sorgular durduruldu"
+          9  ./calistir.sh uretici 40 120   ✅ "toplam 4.800 olay" (akışla aynı anda)
+             docker stats (akış + üretici sırasında): spark 2,17 GiB · s3 871,4 MiB · kafka 626,8 MiB · mongo 121,1 MiB
+         10  ./calistir.sh akis-dogrula     ✅ Kafka 4.812 mesaj, 4.800 farklı olay_id, 12 kopya, 4.791 geçerli tekil
+                                            defter 4.791 satır: iki kez 0, kayıp 0, fazladan 0
+                                            stok (427 ürün): doğru≠defter 0, doğru≠akış 0; toplam 73.366 = 73.366 = 73.366
+                                            karantina 9 = Kafka'da kurala uymayan 9
+10:47:40 11  ./calistir.sh pano             ✅ 24,4 sn. 4 indeks; toplu 4.940 + akış 447 belge, hata 0;
+                                            Kibana'da "Satış ve Stok Takibi" panosu var (_find ile görüldü; ekran görüntüsü alınmadı)
+                                            docker stats: es 1,419 GiB · kibana 789 MiB · s3 897,4 MiB · kafka 652,7 MiB · spark 115,2 MiB (boşta)
+         12  mongosh örnekleri (README §9)   ✅ getCollectionNames, kritik stok, mağaza cirosu, en çok satan 10 (10 belge), saatlik ciro (5 belge)
+         13  analiz/satis_analiz.py          ✅ 6 / 6 kontrol eşleşti
+         14  analiz/veri_kalitesi.py         ✅ kanit/veri_kalitesi_sayim.txt yazıldı
+         15  ./calistir.sh kontrol           ✅ 588 sayı; bulunamayan 0; resim 8 yol, eksik 0
+         16  ./calistir.sh durdur            ✅ bütün test kapsayıcıları durdu
+
+TEST EDİLMEDİ
+- calistir.ps1 ve Windows adımları (.wslconfig, core.autocrlf): Windows bilgisayar yok
+- GitHub'dan gerçek git clone, imajların sıfırdan indirilmesi, araclar imajının derlenmesi
+- ./calistir.sh pano-canli, ./calistir.sh durum, --onbellek kapali, --bekle, --cikti delta
+- analiz/grafikler.py ve analiz/z10_grafikler.py (bilgisayarın kendi Python'u gerekir)
+
+SONRASI
+- Test kapsayıcıları "docker compose -p bsm461temiz … down" ile kaldırıldı (-v YOK). Kalan test birimleri
+  (silmek Omer'in onayına bağlı):
+    bsm461temiz_spark-ivy   700,7 MB
+    bsm461temiz_mongo-veri  315,7 MB
+    bsm461temiz_s3-veri     248,2 MB
+    bsm461temiz_es-veri       4,1 MB
+    bsm461temiz_kafka-veri    0,4 MB
+- Asıl yığın "docker compose --profile servis up -d" ile geri açıldı; dogrula.py ✅
+  (kanit/dogrula_2026-12-07_test_sonrasi.txt). Veri yerinde: Kafka satislar ofsetleri testten önceki ile aynı
+  (0:7274 1:15995 2:5023 3:9483 4:12759 5:19206), MongoDB bsm461.stok 500, bsm461_canli.stok_canli 500 belge.

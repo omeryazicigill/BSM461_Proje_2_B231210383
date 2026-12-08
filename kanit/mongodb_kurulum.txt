@@ -1,0 +1,37 @@
+# MongoDB servis profili · 2026-11-19T12:29:41Z
+## docker compose --profile servis up -d
+ Image mongo:7.0 Pulling 
+ Image mongo:7.0 Pulled 
+ Container bsm461-s3 Running 
+ Container bsm461-araclar Running 
+ Container bsm461-kafka Running 
+ Container bsm461-spark Running 
+ Volume bsm461_mongo-veri Creating 
+ Volume bsm461_mongo-veri Creating 
+ Volume bsm461_mongo-veri Created 
+ Volume bsm461_mongo-veri Created 
+ Container bsm461-mongo Creating 
+ Container bsm461-mongo Created 
+ Container bsm461-mongo Starting 
+ Container bsm461-kafka Healthy 
+ Container bsm461-s3 Healthy 
+ Container bsm461-s3-kur Starting 
+ Container bsm461-mongo Started 
+ Container bsm461-s3-kur Started 
+## docker compose --profile servis ps
+SERVICE   IMAGE                                                STATUS
+araclar   bsm461-araclar:2                                     Up 3 hours
+kafka     apache/kafka:4.0.0                                   Up 32 minutes (healthy)
+mongo     mongo:7.0                                            Up 5 seconds
+s3        chrislusf/seaweedfs:4.48                             Up 3 hours (healthy)
+spark     apache/spark:3.5.3-scala2.12-java17-python3-ubuntu   Up 3 hours
+## bağlantı testi (araclar → mongodb://mongo:27017)
+adres mongodb://mongo:27017 · ping {'ok': 1.0} · sürüm 7.0.48 · ping süresi 1.40 ms
+storageEngine wiredTiger
+replica set: yok → not running with --replSet, full error: {'ok': 0.0, 'errmsg': 'not running with 
+## dogrula.py
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
+  ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
+  ✅  MongoDB (yalnızca --profile servis ile)        MongoDB 7.0.48
+  🎉 Çekirdek kit çalışıyor.

@@ -1,0 +1,5 @@
+deney-wm-05: 14997 siparis_id · deney-yb: 17994 siparis_id · ortak 14997
+ortak siparis_id'lerde olay_zamani dışındaki alanları AYNI olan: 14997 · olay_zamani da aynı olan: 0
+örnek S000000001:
+  {"olay_zamani": "2026-11-20T08:09:26.663Z", "siparis_id": "S000000001", "magaza_id": 16, "urun_id": 132, "adet": 5, "birim_fiyat": 446.15, "tur": "satis"}
+  {"olay_zamani": "2026-11-20T08:36:45.539Z", "siparis_id": "S000000001", "magaza_id": 16, "urun_id": 132, "adet": 5, "birim_fiyat": 446.15, "tur": "satis"}

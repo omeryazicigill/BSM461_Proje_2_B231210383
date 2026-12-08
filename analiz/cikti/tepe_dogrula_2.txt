@@ -1,0 +1,4 @@
+DEFTER s3a://tablolar/deney/tepe/stok_hareketleri: satır 57545 · farklı olay_id 57545 · defterde iki kez olan 0 · Kafka'da olup defterde olmayan (kayıp) 0 · defterde olup Kafka'da olmayan 0
+STOK (hareketi olan 500 ürün): doğru≠defter 0 ürün · doğru≠akış 0 ürün · toplam stok doğru 288601 / defterden 288601 / akış çıktısı 288601
+KARANTİNA: satır 55 · farklı olay_id 55 (Kafka'da kurala uymayan mesaj 55)
+DEFTER GEÇMİŞİ (sürüm, zaman, işlem, eklenen satır, MERGE kaynağındaki satır):

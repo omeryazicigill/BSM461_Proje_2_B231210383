@@ -1,0 +1,76 @@
+KAFKA KONU TASARIMI — Z8 (grup B231210383, şablon satis) · 2026-11-20
+Bütün sayılar bu bilgisayardaki gerçek çalıştırmalardan. Ham çıktılar:
+  kanit/kafka_olcum_p3.txt            3 bölümlü konu, 320 ve 640 olay/sn, tüketici gecikmesi, okuma hızı
+  kanit/kafka_bolum_benzetim_p3.txt   3 bölümde gerçek dağılım + N = 1…16 için benzetim
+  kanit/kafka_olcum_p3_tekrar.txt     aynı ölçüm ikinci kez (yanlışlıkla aynı 3 bölümlü konuya; tekrarlanabilirlik kanıtı)
+  kanit/kafka_satislar_describe_p6.txt  yeniden oluşturulan konu (6 bölüm)
+  kanit/kafka_olcum_p6.txt / kanit/kafka_bolum_benzetim_p6.txt   6 bölümde aynı ölçüm
+Betikler: analiz/kafka_konu_olcum.sh, analiz/kafka_bolum_benzetim.py
+
+1. Ölçüm (üretici: araclar/uretici.py --grup B231210383 --sablon satis --sure 60, acks=all, idempotent açık)
+   Kart: ortalama 40 olay/sn, tepe 8 kat = 320 olay/sn.
+
+   | hız (olay/sn) | süre (sn, duvar saati) | üretici 'toplam' | Kafka'ya giren mesaj | fazladan kopya | tüketici gecikmesi (lag) bitişte |
+   | 320 (tepe)    | 59,6                   | 19.200           | 19.238               | 38             | 0 (tüm bölümler)                |
+   | 640 (2× tepe) | 59,9                   | 38.400           | 38.476               | 76             | 0 (tüm bölümler)                |
+   (Mesaj = bölüm başına son offset farkı, kafka-get-offsets.sh. Fazladan kopya: üreticinin bilerek gönderdiği
+    tekrarlar; üretici bunları 'toplam'a saymıyor, uretici.py satır 296–298.)
+
+   Tüketici en yüksek okuma hızı (kafka-consumer-perf-test, tek tüketici, konunun tamamı baştan):
+     3 bölüm: 57.714 mesaj, 17.946 mesaj/sn (2,65 MB/sn) — süre içinde 3,1 sn grup katılımı (rebalance) var
+     6 bölüm: 57.714 mesaj, 18.024 mesaj/sn (2,66 MB/sn)
+   Tek bir tüketici bile tepe hızın (320/sn) ~56 katını okuyor. YANİ BÖLÜM SAYISINI İŞLEM HACMİ BELİRLEMİYOR:
+   formül "bölüm ≥ tepe hız / bölüm başına hız" = 320 / 17.946 → 1 bölüm yeterdi.
+
+2. Anahtar ve çarpıklık
+   Anahtar = urun_id (kitin seçimi, ortak.py SABLONLAR). Üretici librdkafka kullanıyor; varsayılan bölümleyici
+   "consistent_random": bölüm = CRC32(anahtar) mod N, anahtar boşsa rastgele. Benzetim bu kuralla yapıldı ve
+   gerçek bölüm sayılarıyla tuttu (N=3: [13.852, 23.783, 20.080] benzetim / [13.851, 23.786, 20.077] gerçek;
+   N=6: [6.000, 13.215, 4.158, 7.851, 10.567, 15.921] / [6.001, 13.214, 4.159, 7.852, 10.566, 15.922]).
+   urun_id 1 tek başına mesajların %20,17'si → hangi N seçilirse seçilsin bir bölüm en az %20 yük alır.
+
+   | N  | en dolu bölüm payı | en dolu ÷ ortalama | tepe 320/sn'de en dolu bölüm |
+   | 1  | %100,00            | 1,00               | 320,0 olay/sn                |
+   | 2  | %64,09             | 1,28               | 205,1                        |
+   | 3  | %41,21             | 1,24               | 131,9                        |
+   | 4  | %40,40             | 1,62               | 129,3                        |
+   | 6  | %27,59             | 1,66               |  88,3                        |
+   | 8  | %26,39             | 2,11               |  84,4                        |
+   | 10 | %23,98             | 2,40               |  76,7                        |
+   | 12 | %25,14             | 3,02               |  80,4                        |
+   | 16 | %24,41             | 3,91               |  78,1                        |
+
+3. Karar: satislar = 6 bölüm, anahtar urun_id, RF = 1 (kit tek broker; üretimde RF 3, min.insync 2 — garanti_tablosu.md)
+   Gerekçe:
+   a) Hacim: 1 bölüm yeterli (madde 1). Bölüm sayısını paralellik ve çarpıklık belirliyor.
+   b) Paralellik: Spark Kafka kaynağı bölüm başına bir görev açar. Spark local, 10 çekirdek (docker info).
+      6 bölüm → okuma 6 görev; kalan çekirdekler karıştırma (shuffle, spark.sql.shuffle.partitions = 8) ve diğer
+      sorgular için kalır. 10'dan fazla bölüm tek makinede ek paralellik getirmez.
+   c) Çarpıklık: 3 → 6 bölümde en dolu bölümün payı %41,2 → %27,6 düşüyor. 6'dan sonra pay %24–26'da kalıyor
+      (taban %20, ürün 1), ama "en dolu ÷ ortalama" büyüyor (bölümlerin çoğu boşa yakın). 6 en iyi denge.
+   d) Büyüme payı: Bölüm sayısı sonradan artırılabilir ama CRC32 mod N değişir → aynı ürünün eski ve yeni
+      olayları farklı bölümlere düşer, ürün içi sıra geçiş anında bozulur. Bu yüzden baştan pay bırakıldı:
+      10× yükte (3.200 olay/sn) en dolu bölüm ~883 olay/sn, ölçülen okuma hızının çok altında.
+   e) Anahtar urun_id KALIYOR:
+      • Aynı ürünün olayları aynı bölümde ve sıralı (stok bir ürünün hareketlerinin toplamı).
+      • Üreticinin tekrar kopyası aynı anahtarla gönderiliyor → aynı bölüme, hemen ardına düşüyor; tekrar
+        ayıklama aynı mikro-yığında ve aynı görevde yakalayabiliyor.
+      • Sıcak nokta (ürün 1) bilinçli kabul: 6 bölümde tepe yükte ~88 olay/sn, ölçülen kapasitenin çok altında.
+        Tuzlama (Z3'te ölçüldü) yükü eşitler ama aynı ürünün olaylarını bölümlere dağıtır ve ürün içi sırayı
+        bozar; bu yükte gerekmiyor.
+   f) Saklama: konuyu yeniden oluştururken retention değiştirilmedi (Kafka varsayılanı 7 gün). Stok hesabı
+      "açılış stoğu + konudaki tüm hareketler" olduğundan saklama süresi dönem uzunluğunu kapsamalı ya da
+      açılış stoğu toplu hattın dönem sonu stoğundan alınmalı (docs/akis_hatti.md §5).
+
+4. Uygulama (konuda yalnızca test verisi vardı):
+   kafka-topics.sh --delete --topic satislar
+   kafka-topics.sh --create --topic satislar --partitions 6 --replication-factor 1
+   → PartitionCount: 6, ReplicationFactor: 1 (kanit/kafka_satislar_describe_p6.txt)
+   Deneyler ayrı konularda (deney-duman, deney-wm-05, deney-wm-30, deney-yb), hepsi 6 bölümlü; asıl konu karışmasın.
+
+5. Bulgu (tekrarlanabilirlik): Üretici rastgeleliği grup kodundan tohumlanıyor (uretici.py, random.Random(tohum)).
+   Aynı komut iki kez çalıştırılınca AYNI olaylar üretiliyor: 3 bölümde 320/sn turu 1. seferde 4.608 / 7.900 /
+   6.730, 2. seferde 4.608 / 7.901 / 6.729 mesaj. Küçük fark, anahtarı boş (urun_id eksik) kayıtların rastgele
+   bölüme gitmesinden. İki turun toplamında 115.428 mesaj, 115.200 farklı değer (kanit/kafka_bolum_benzetim_p3_iki_tur.txt):
+   alanlar aynı, değerleri ayıran tek şey olay_zamani (milisaniye).
+   Bu, tekrar ayıklama anahtarı seçiminde önemli (docs/akis_hatti.md §3).

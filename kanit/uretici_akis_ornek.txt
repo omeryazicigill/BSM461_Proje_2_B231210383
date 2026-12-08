@@ -1,0 +1,4 @@
+%4|1795082615.195|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'satislar' · acks=all · idempotent=açık
+→ Kafka 'satislar' konusuna saniyede ~5 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+✓ toplam 50 olay

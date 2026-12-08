@@ -1,0 +1,38 @@
+Delta tablosunun S3 konumu: s3a://tablolar/satis_z7   (s3://tablolar/satis_z7/ — _delta_log/ + tarih=…/ Parquet dosyaları)
+sürüm 0 yazıldı: 2,991,041 satır
+sürüm 1 (append, tarih = 2026-11-18 bir kez daha): 182,409 satır eklendi → toplam 3,173,450
+
+DESCRIBE HISTORY:
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|version|          timestamp|operation|                          operationParameters|                                                      operationMetrics|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+|      1|2026-11-19 12:36:43|    WRITE|          {mode -> Append, partitionBy -> []}|   {numFiles -> 8, numOutputRows -> 182409, numOutputBytes -> 3218705}|
+|      0|2026-11-19 12:36:40|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 38, numOutputRows -> 2991041, numOutputBytes -> 50548035}|
++-------+-------------------+---------+---------------------------------------------+----------------------------------------------------------------------+
+
+
+versionAsOf 0: 2,991,041 satır · versionAsOf 1: 3,173,450 satır · fark +182,409
+s1.exceptAll(s0): 182,409 satır · hepsinin tarihi: ['2026-11-18']
+sürüm 1'de son gün için satır sayısı (sürüm 0 → 1): 182409 → 364818
+örnek fark satırları:
++-------+-----------------------+----------+---------+----+-----------+-----+----------+
+|urun_id|olay_zamani            |siparis_id|magaza_id|adet|birim_fiyat|tur  |tarih     |
++-------+-----------------------+----------+---------+----+-----------+-----+----------+
+|458    |2026-11-18 06:00:00.702|S002979799|6        |5   |1559.81    |satis|2026-11-18|
+|1      |2026-11-18 06:00:01.4  |S002874801|8        |2   |1041.81    |satis|2026-11-18|
+|1      |2026-11-18 06:00:02.204|S002963684|19       |4   |1041.81    |satis|2026-11-18|
++-------+-----------------------+----------+---------+----+-----------+-----+----------+
+only showing top 3 rows
+
+RESTORE TO VERSION AS OF 0 → güncel sürüm 2,991,041 satır (sürüm 0 ile aynı mı: EVET)
+
+DESCRIBE HISTORY (RESTORE sonrası):
++-------+-------------------+---------+---------------------------------------------+------------------------------------------------------------------------------------------+
+|version|          timestamp|operation|                          operationParameters|                                                                          operationMetrics|
++-------+-------------------+---------+---------------------------------------------+------------------------------------------------------------------------------------------+
+|      2|2026-11-19 12:36:56|  RESTORE|            {version -> 0, timestamp -> NULL}|{numRestoredFiles -> 0, removedFilesSize -> 3218705, numRemovedFiles -> 8, restoredFile...|
+|      1|2026-11-19 12:36:43|    WRITE|          {mode -> Append, partitionBy -> []}|                       {numFiles -> 8, numOutputRows -> 182409, numOutputBytes -> 3218705}|
+|      0|2026-11-19 12:36:40|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|                    {numFiles -> 38, numOutputRows -> 2991041, numOutputBytes -> 50548035}|
++-------+-------------------+---------+---------------------------------------------+------------------------------------------------------------------------------------------+
+
+_delta_log commit dosyaları: ['/00000000000000000000.json', '/00000000000000000001.json', '/00000000000000000002.json']

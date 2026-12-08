@@ -1,0 +1,18 @@
+### 1. çalıştırma — docker compose exec araclar python analiz/es_aktar.py
+  indeks oluşturuldu: satis_magaza_ozet
+  indeks oluşturuldu: satis_magaza_saatlik
+  indeks oluşturuldu: satis_stok
+  indeks oluşturuldu: satis_urun_ozet
+[2026-11-20T09:33:11.251752Z] toplu: 4940 belge yazıldı, hata 0
+[2026-11-20T09:33:11.269267Z] akış: 489 belge yazıldı, hata 0 · 0.4 sn · indeks başına belge (kaynak): {'satis_stok': {'toplu': 500, 'akis': 449}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis': 40}, 'satis_urun_ozet': {'toplu': 500}, 'satis_magaza_ozet': {'toplu': 20}}
+
+### 2. çalıştırma (aynı komut; idempotentlik: belge sayıları değişmemeli)
+[2026-11-20T09:33:12.384949Z] toplu: 4940 belge yazıldı, hata 0
+[2026-11-20T09:33:12.401930Z] akış: 489 belge yazıldı, hata 0 · 0.3 sn · indeks başına belge (kaynak): {'satis_stok': {'toplu': 500, 'akis': 449}, 'satis_magaza_saatlik': {'toplu': 3920, 'akis': 40}, 'satis_urun_ozet': {'toplu': 500}, 'satis_magaza_ozet': {'toplu': 20}}
+
+### curl localhost:9200/_cat/indices/satis_*?v
+index                health pri rep docs.count store.size
+satis_magaza_ozet    green    1   0         20     30.6kb
+satis_magaza_saatlik green    1   0       3960      1.2mb
+satis_stok           green    1   0        949    181.5kb
+satis_urun_ozet      green    1   0        500    140.8kb

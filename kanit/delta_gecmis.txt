@@ -1,0 +1,27 @@
+── Ana tablo s3a://tablolar/satis (is/toplu_is.py her çalıştırmada overwrite ile yeni sürüm yazar)
++-------+-------------------+---------+---------------------------------------------+-----------------------------------------------------------------------+
+|version|          timestamp|operation|                          operationParameters|                                                       operationMetrics|
++-------+-------------------+---------+---------------------------------------------+-----------------------------------------------------------------------+
+|      8|2026-11-19 12:25:10|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52759786}|
+|      7|2026-11-19 12:24:20|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52759786}|
+|      6|2026-11-19 12:23:46|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52759786}|
+|      5|2026-11-19 12:23:16|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52759786}|
+|      4|2026-11-19 12:21:45|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52114909}|
+|      3|2026-11-19 12:20:02|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52114909}|
+|      2|2026-11-19 12:18:20|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52114909}|
+|      1|2026-11-19 12:17:17|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2991041, numOutputBytes -> 52759786}|
+|      0|2026-11-19 12:03:05|    WRITE|{mode -> Overwrite, partitionBy -> ["tarih"]}|{numFiles -> 112, numOutputRows -> 2994123, numOutputBytes -> 51834063}|
++-------+-------------------+---------+---------------------------------------------+-----------------------------------------------------------------------+
+
+  güncel satır sayısı: 2,991,041
+
+── VACUUM DRY RUN s3a://tablolar/satis_kesme: silinebilecek (hiçbir sürümün kullanmadığı) dosya sayısı 38
++---------------------------------------------------------------------------------------------------------------+
+|path                                                                                                           |
++---------------------------------------------------------------------------------------------------------------+
+|s3a://tablolar/satis_kesme/tarih=2026-11-05/part-00000-df7a2eb5-1e0e-437d-946c-7a150d60ec41.c000.snappy.parquet|
+|s3a://tablolar/satis_kesme/tarih=2026-11-05/part-00002-3f34e899-2c12-429c-be48-127d5894ed26.c000.snappy.parquet|
+|s3a://tablolar/satis_kesme/tarih=2026-11-05/part-00003-fa02e886-481d-4abf-bf71-a5b5b000be7e.c000.snappy.parquet|
++---------------------------------------------------------------------------------------------------------------+
+only showing top 3 rows
+

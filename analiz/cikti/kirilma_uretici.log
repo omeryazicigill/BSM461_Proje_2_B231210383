@@ -1,0 +1,32 @@
+%6|1795177137.814|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 61960ms in state UP)
+%3|1795177137.933|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.5:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795177138.134|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.5:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1795177139.265|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 126ms in state CONNECT)
+%3|1795177169.568|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 4ms in state CONNECT, 5 identical error(s) suppressed)
+%3|1795177205.666|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.4:29092 failed: Connection refused (after 0ms in state CONNECT)
+→ Kafka 'deney-kirilma' · acks=all · idempotent=açık
+→ Kafka 'deney-kirilma' konusuna saniyede ~40 olay · geç oranı 0.05 (en fazla 30 dk) · Ctrl+C ile dur
+  400 olay gönderildi
+  800 olay gönderildi
+  1.200 olay gönderildi
+  1.600 olay gönderildi
+  2.000 olay gönderildi
+  2.400 olay gönderildi
+  2.800 olay gönderildi
+  3.200 olay gönderildi
+  3.600 olay gönderildi
+  4.000 olay gönderildi
+  4.400 olay gönderildi
+  4.800 olay gönderildi
+  5.200 olay gönderildi
+  5.600 olay gönderildi
+  6.000 olay gönderildi
+  6.400 olay gönderildi
+  6.800 olay gönderildi
+  7.200 olay gönderildi
+  7.600 olay gönderildi
+  8.000 olay gönderildi
+  8.400 olay gönderildi
+  8.800 olay gönderildi
+  9.200 olay gönderildi
+✓ toplam 9.600 olay

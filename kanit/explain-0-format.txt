@@ -1,0 +1,150 @@
+=== S1 · Parquet zstd ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [magaza_id#628L, adet#630L, birim_fiyat#631, tur#632, tarih#633]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/kodek/zstd]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,satis)]
+ReadSchema: struct<magaza_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(2) Filter
+Input [5]: [magaza_id#628L, adet#630L, birim_fiyat#631, tur#632, tarih#633]
+Condition : (isnotnull(tur#632) AND (tur#632 = satis))
+
+(3) Project
+Output [3]: [magaza_id#628L, adet#630L, birim_fiyat#631]
+Input [5]: [magaza_id#628L, adet#630L, birim_fiyat#631, tur#632, tarih#633]
+
+(4) HashAggregate
+Input [3]: [magaza_id#628L, adet#630L, birim_fiyat#631]
+Keys [1]: [magaza_id#628L]
+Functions [1]: [partial_sum((cast(adet#630L as double) * birim_fiyat#631))]
+Aggregate Attributes [1]: [sum#655]
+Results [2]: [magaza_id#628L, sum#656]
+
+(5) Exchange
+Input [2]: [magaza_id#628L, sum#656]
+Arguments: hashpartitioning(magaza_id#628L, 8), ENSURE_REQUIREMENTS, [plan_id=2033]
+
+(6) HashAggregate
+Input [2]: [magaza_id#628L, sum#656]
+Keys [1]: [magaza_id#628L]
+Functions [1]: [sum((cast(adet#630L as double) * birim_fiyat#631))]
+Aggregate Attributes [1]: [sum((cast(adet#630L as double) * birim_fiyat#631))#651]
+Results [2]: [magaza_id#628L, sum((cast(adet#630L as double) * birim_fiyat#631))#651 AS sum((adet * birim_fiyat))#652]
+
+(7) AdaptiveSparkPlan
+Output [2]: [magaza_id#628L, sum((adet * birim_fiyat))#652]
+Arguments: isFinalPlan=false
+
+
+
+=== S2 · Parquet zstd ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [magaza_id#628L, adet#630L, birim_fiyat#631, tur#632, tarih#633]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/kodek/zstd]
+PartitionFilters: [isnotnull(tarih#633), (tarih#633 = 2026-11-12)]
+PushedFilters: [IsNotNull(magaza_id), IsNotNull(tur), EqualTo(magaza_id,10), EqualTo(tur,satis)]
+ReadSchema: struct<magaza_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(2) Filter
+Input [5]: [magaza_id#628L, adet#630L, birim_fiyat#631, tur#632, tarih#633]
+Condition : (((isnotnull(magaza_id#628L) AND isnotnull(tur#632)) AND (magaza_id#628L = 10)) AND (tur#632 = satis))
+
+(3) Project
+Output [2]: [adet#630L, birim_fiyat#631]
+Input [5]: [magaza_id#628L, adet#630L, birim_fiyat#631, tur#632, tarih#633]
+
+(4) HashAggregate
+Input [2]: [adet#630L, birim_fiyat#631]
+Keys: []
+Functions [1]: [partial_sum((cast(adet#630L as double) * birim_fiyat#631))]
+Aggregate Attributes [1]: [sum#668]
+Results [1]: [sum#669]
+
+(5) Exchange
+Input [1]: [sum#669]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2050]
+
+(6) HashAggregate
+Input [1]: [sum#669]
+Keys: []
+Functions [1]: [sum((cast(adet#630L as double) * birim_fiyat#631))]
+Aggregate Attributes [1]: [sum((cast(adet#630L as double) * birim_fiyat#631))#657]
+Results [1]: [sum((cast(adet#630L as double) * birim_fiyat#631))#657 AS sum((adet * birim_fiyat))#666]
+
+(7) AdaptiveSparkPlan
+Output [1]: [sum((adet * birim_fiyat))#666]
+Arguments: isFinalPlan=false
+
+
+
+=== S1 · JSON (elle şema) ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan json  (1)
+
+
+(1) Scan json 
+Output [5]: [magaza_id#672L, adet#674L, birim_fiyat#675, tur#676, tarih#677]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/satis/tarih=2026-11-05, ... 13 entries]
+PushedFilters: [IsNotNull(tur), EqualTo(tur,satis)]
+ReadSchema: struct<magaza_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(2) Filter
+Input [5]: [magaza_id#672L, adet#674L, birim_fiyat#675, tur#676, tarih#677]
+Condition : (isnotnull(tur#676) AND (tur#676 = satis))
+
+(3) Project
+Output [3]: [magaza_id#672L, adet#674L, birim_fiyat#675]
+Input [5]: [magaza_id#672L, adet#674L, birim_fiyat#675, tur#676, tarih#677]
+
+(4) HashAggregate
+Input [3]: [magaza_id#672L, adet#674L, birim_fiyat#675]
+Keys [1]: [magaza_id#672L]
+Functions [1]: [partial_sum((cast(adet#674L as double) * birim_fiyat#675))]
+Aggregate Attributes [1]: [sum#699]
+Results [2]: [magaza_id#672L, sum#700]
+
+(5) Exchange
+Input [2]: [magaza_id#672L, sum#700]
+Arguments: hashpartitioning(magaza_id#672L, 8), ENSURE_REQUIREMENTS, [plan_id=2067]
+
+(6) HashAggregate
+Input [2]: [magaza_id#672L, sum#700]
+Keys [1]: [magaza_id#672L]
+Functions [1]: [sum((cast(adet#674L as double) * birim_fiyat#675))]
+Aggregate Attributes [1]: [sum((cast(adet#674L as double) * birim_fiyat#675))#695]
+Results [2]: [magaza_id#672L, sum((cast(adet#674L as double) * birim_fiyat#675))#695 AS sum((adet * birim_fiyat))#696]
+
+(7) AdaptiveSparkPlan
+Output [2]: [magaza_id#672L, sum((adet * birim_fiyat))#696]
+Arguments: isFinalPlan=false
+
+

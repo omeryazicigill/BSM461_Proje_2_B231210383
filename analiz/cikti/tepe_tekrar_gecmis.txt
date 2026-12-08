@@ -1,0 +1,9 @@
+s3a://tablolar/deney/tepe/stok_hareketleri: satır 57545
+  v6 2026-11-20 08:53:36 MERGE {'numOutputRows': '9593', 'numTargetRowsInserted': '9593', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '0', 'numSourceRows': '9593'}
+  v7 2026-11-20 08:54:04 MERGE {'numOutputRows': '6714', 'numTargetRowsInserted': '6714', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '0', 'numSourceRows': '6714'}
+s3a://tablolar/deney/tepe/stok_canli: satır 500
+  v6 2026-11-20 08:54:04 MERGE {'numOutputRows': '500', 'numTargetRowsInserted': '0', 'numTargetRowsCopied': '42', 'numTargetRowsUpdated': '458', 'numSourceRows': '458'}
+  v7 2026-11-20 08:57:19 MERGE {'numOutputRows': '500', 'numTargetRowsInserted': '0', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '500', 'numSourceRows': '500'}
+s3a://tablolar/deney/tepe/akis_karantina: satır 55
+  v6 2026-11-20 08:53:35 MERGE {'numOutputRows': '7', 'numTargetRowsInserted': '7', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '0', 'numSourceRows': '7'}
+  v7 2026-11-20 08:54:01 MERGE {'numOutputRows': '6', 'numTargetRowsInserted': '6', 'numTargetRowsCopied': '0', 'numTargetRowsUpdated': '0', 'numSourceRows': '6'}

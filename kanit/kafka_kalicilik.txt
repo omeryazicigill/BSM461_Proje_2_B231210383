@@ -1,0 +1,56 @@
+# Kafka kalıcılık düzeltmesi · 2026-11-19T11:57:54Z
+## Önce: kafka-log-dirs logDir
+"logDir":"/tmp/kafka-logs"
+## docker compose up -d kafka
+ Container bsm461-kafka Recreate 
+ Container bsm461-kafka Recreated 
+ Container bsm461-kafka Starting 
+ Container bsm461-kafka Started 
+## docker compose ps (yeniden oluşturma sonrası)
+SERVICE   STATUS
+araclar   Up 2 hours
+kafka     Up 11 seconds (healthy)
+s3        Up 2 hours (healthy)
+spark     Up 2 hours
+## Sonra: kafka-log-dirs logDir
+"logDir":"/var/lib/kafka/data"
+## ls /var/lib/kafka/data
+__cluster_metadata-0
+bootstrap.checkpoint
+cleaner-offset-checkpoint
+log-start-offset-checkpoint
+meta.properties
+recovery-point-offset-checkpoint
+replication-offset-checkpoint
+## Kalıcılık testi: konu oluştur + 1 mesaj
+Created topic kalicilik-testi.
+kalicilik-mesaji-1795089489
+[2026-11-19 11:58:24,976] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)
+Processed a total of 1 messages
+(Yukarıdaki ERROR satırı tüketicinin --timeout-ms 10000 süresi dolunca kapanmasıdır; 1 mesaj okundu.)
+## docker compose up -d --force-recreate kafka
+ Container bsm461-kafka Recreate 
+ Container bsm461-kafka Recreated 
+ Container bsm461-kafka Starting 
+ Container bsm461-kafka Started 
+## Yeniden oluşturma sonrası durum
+SERVICE   STATUS
+kafka     Up 25 seconds (healthy)
+## Konu hâlâ var mı?
+__consumer_offsets
+kalicilik-testi
+## Mesaj hâlâ var mı?
+kalicilik-mesaji-1795089489
+Processed a total of 1 messages
+## Test konusunu sil
+__consumer_offsets
+## dogrula.py
+
+  ✅  Kafka  · yaz → oku                             yazılan mesaj geri okundu
+  ✅  S3     · kovalar ve yaz → oku                  kovalar: ham, islenmis, tablolar · yaz/oku çalışıyor
+  ✅  DuckDB · s3:// üzerinden Parquet               DuckDB s3:// üzerinden Parquet yazdı ve okudu (1 satır)
+  ➖  Elasticsearch (yalnızca --profile arama ile)   kapalı — açmak için: docker compose --profile arama up -d
+  ➖  MongoDB (yalnızca --profile servis ile)        kapalı — açmak için: docker compose --profile servis up -d
+
+  🎉 Çekirdek kit çalışıyor.
+exit=0

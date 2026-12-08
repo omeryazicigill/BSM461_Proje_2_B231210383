@@ -1,0 +1,24 @@
+2026-11-19T12:01:40Z
+  s3://ham/satis/ altındaki eski 2 dosya silindi (üstüne eklemek için: --ekle)
+  s3://ham/satis_baslangic_stok.csv  (500 ürünün başlangıç stoğu)
+  s3://ham/boyut/satis/urunler.csv  (500 satır · boyut tablosu)
+  s3://ham/boyut/satis/magazalar.csv  (20 satır · boyut tablosu)
+  s3://ham/satis/tarih=2026-11-05/parca-4e8eb0cd.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-06/parca-fe5bbd96.jsonl  (310.975 olay)
+  s3://ham/satis/tarih=2026-11-07/parca-7677a0f4.jsonl  (274.390 olay)
+  s3://ham/satis/tarih=2026-11-08/parca-f38ac16e.jsonl  (201.219 olay)
+  s3://ham/satis/tarih=2026-11-09/parca-1f763a6d.jsonl  (164.634 olay)
+  s3://ham/satis/tarih=2026-11-10/parca-b309c294.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-11/parca-2a1cfa32.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-12/parca-f71bbc77.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-13/parca-cb5a8c75.jsonl  (310.975 olay)
+  s3://ham/satis/tarih=2026-11-14/parca-4cc27b29.jsonl  (274.390 olay)
+  s3://ham/satis/tarih=2026-11-15/parca-09ca8b09.jsonl  (201.219 olay)
+  s3://ham/satis/tarih=2026-11-16/parca-c412125a.jsonl  (164.634 olay)
+  s3://ham/satis/tarih=2026-11-17/parca-51632dac.jsonl  (182.926 olay)
+  s3://ham/satis/tarih=2026-11-18/parca-e7e89299.jsonl  (182.934 olay)
+✓ toplam 3.000.000 satır S3'e yazıldı (içinde 5.877 tekrar) · grup B231210383
+real 17.65
+user 0.05
+sys 0.04
+exit=0

@@ -1,0 +1,6 @@
+bsm461_deney.stok_canli: 449 belge · içerik özeti 611cea52d5c25355 · toplam guncel_stok 80548
+bsm461_deney.kritik_stok: 1 belge · içerik özeti aae9a4fbfafc63c4 · kritik=true 1
+bsm461_deney.magaza_saatlik_ciro: 40 belge · içerik özeti 94eff8a5ddcf9977 · toplam brut_ciro 19252774.45
+KARŞILAŞTIRMA stok_canli: önce 449 / sonra 449 belge · değeri farklı belge 0
+KARŞILAŞTIRMA kritik_stok: önce 1 / sonra 1 belge · değeri farklı belge 0
+KARŞILAŞTIRMA magaza_saatlik_ciro: önce 40 / sonra 40 belge · değeri farklı belge 0

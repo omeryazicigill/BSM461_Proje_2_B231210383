@@ -1,0 +1,814 @@
+### toplu_is.py --onbellek acik · 2026-11-19T12:25:15+00:00
+
+=== A5 kategori bazlı satış (filter + join urunler + groupBy + orderBy) ===
+== Physical Plan ==
+AdaptiveSparkPlan (67)
++- == Final Plan ==
+   * Sort (55)
+   +- AQEShuffleRead (54)
+      +- ShuffleQueryStage (53), Statistics(sizeInBytes=400.0 B, rowCount=8)
+         +- Exchange (52)
+            +- * HashAggregate (51)
+               +- AQEShuffleRead (50)
+                  +- ShuffleQueryStage (49), Statistics(sizeInBytes=3.1 KiB, rowCount=64)
+                     +- Exchange (48)
+                        +- * HashAggregate (47)
+                           +- * Project (46)
+                              +- * BroadcastHashJoin Inner BuildRight (45)
+                                 :- * Project (40)
+                                 :  +- * Filter (39)
+                                 :     +- TableCacheQueryStage (38), Statistics(sizeInBytes=194.9 MiB, rowCount=2.99E+6)
+                                 :        +- InMemoryTableScan (1)
+                                 :              +- InMemoryRelation (2)
+                                 :                    +- AdaptiveSparkPlan (37)
+                                                      +- == Final Plan ==
+                                                         * Project (22)
+                                                         +- * BroadcastHashJoin LeftOuter BuildRight (21)
+                                                            :- * HashAggregate (10)
+                                                            :  +- ShuffleQueryStage (9), Statistics(sizeInBytes=275.2 MiB, rowCount=2.99E+6)
+                                                            :     +- Exchange (8)
+                                                            :        +- * HashAggregate (7)
+                                                            :           +- * Project (6)
+                                                            :              +- * Project (5)
+                                                            :                 +- * Filter (4)
+                                                            :                    +- Scan json  (3)
+                                                            +- BroadcastQueryStage (20), Statistics(sizeInBytes=1027.9 KiB, rowCount=500)
+                                                               +- BroadcastExchange (19)
+                                                                  +- * HashAggregate (18)
+                                                                     +- AQEShuffleRead (17)
+                                                                        +- ShuffleQueryStage (16), Statistics(sizeInBytes=164.1 KiB, rowCount=7.00E+3)
+                                                                           +- Exchange (15)
+                                                                              +- * HashAggregate (14)
+                                                                                 +- * Project (13)
+                                                                                    +- * Filter (12)
+                                                                                       +- Scan json  (11)
+                                                      +- == Initial Plan ==
+                                                         Project (36)
+                                                         +- BroadcastHashJoin LeftOuter BuildRight (35)
+                                                            :- HashAggregate (28)
+                                                            :  +- Exchange (27)
+                                                            :     +- HashAggregate (26)
+                                                            :        +- Project (25)
+                                                            :           +- Project (24)
+                                                            :              +- Filter (23)
+                                                            :                 +- Scan json  (3)
+                                                            +- BroadcastExchange (34)
+                                                               +- HashAggregate (33)
+                                                                  +- Exchange (32)
+                                                                     +- HashAggregate (31)
+                                                                        +- Project (30)
+                                                                           +- Filter (29)
+                                                                              +- Scan json  (11)
+                                 +- BroadcastQueryStage (44), Statistics(sizeInBytes=1027.9 KiB, rowCount=500)
+                                    +- BroadcastExchange (43)
+                                       +- * Filter (42)
+                                          +- Scan csv  (41)
++- == Initial Plan ==
+   Sort (66)
+   +- Exchange (65)
+      +- HashAggregate (64)
+         +- Exchange (63)
+            +- HashAggregate (62)
+               +- Project (61)
+                  +- BroadcastHashJoin Inner BuildRight (60)
+                     :- Project (57)
+                     :  +- Filter (56)
+                     :     +- InMemoryTableScan (1)
+                     :           +- InMemoryRelation (2)
+                     :                 +- AdaptiveSparkPlan (37)
+                                       +- == Final Plan ==
+                                          * Project (22)
+                                          +- * BroadcastHashJoin LeftOuter BuildRight (21)
+                                             :- * HashAggregate (10)
+                                             :  +- ShuffleQueryStage (9), Statistics(sizeInBytes=275.2 MiB, rowCount=2.99E+6)
+                                             :     +- Exchange (8)
+                                             :        +- * HashAggregate (7)
+                                             :           +- * Project (6)
+                                             :              +- * Project (5)
+                                             :                 +- * Filter (4)
+                                             :                    +- Scan json  (3)
+                                             +- BroadcastQueryStage (20), Statistics(sizeInBytes=1027.9 KiB, rowCount=500)
+                                                +- BroadcastExchange (19)
+                                                   +- * HashAggregate (18)
+                                                      +- AQEShuffleRead (17)
+                                                         +- ShuffleQueryStage (16), Statistics(sizeInBytes=164.1 KiB, rowCount=7.00E+3)
+                                                            +- Exchange (15)
+                                                               +- * HashAggregate (14)
+                                                                  +- * Project (13)
+                                                                     +- * Filter (12)
+                                                                        +- Scan json  (11)
+                                       +- == Initial Plan ==
+                                          Project (36)
+                                          +- BroadcastHashJoin LeftOuter BuildRight (35)
+                                             :- HashAggregate (28)
+                                             :  +- Exchange (27)
+                                             :     +- HashAggregate (26)
+                                             :        +- Project (25)
+                                             :           +- Project (24)
+                                             :              +- Filter (23)
+                                             :                 +- Scan json  (3)
+                                             +- BroadcastExchange (34)
+                                                +- HashAggregate (33)
+                                                   +- Exchange (32)
+                                                      +- HashAggregate (31)
+                                                         +- Project (30)
+                                                            +- Filter (29)
+                                                               +- Scan json  (11)
+                     +- BroadcastExchange (59)
+                        +- Filter (58)
+                           +- Scan csv  (41)
+
+
+(1) InMemoryTableScan
+Output [4]: [adet#4L, birim_fiyat#90, tur#6, urun_id#3L]
+Arguments: [adet#4L, birim_fiyat#90, tur#6, urun_id#3L], [isnotnull(tur#6), (tur#6 = satis), isnotnull(urun_id#3L)]
+
+(2) InMemoryRelation
+Arguments: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, birim_fiyat#90, tur#6, tarih#26, fiyat_dolduruldu#79], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@33a49c6c,StorageLevel(disk, memory, deserialized, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(4) Project [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+   +- *(4) BroadcastHashJoin [urun_id#3L], [urun_id#64L], LeftOuter, BuildRight, false
+      :- *(4) HashAggregate(keys=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26])
+      :  +- ShuffleQueryStage 0
+      :     +- Exchange hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=329]
+      :        +- *(1) HashAggregate(keys=[knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6])
+      :           +- *(1) Project [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+      :              +- *(1) Project [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+      :                 +- *(1) Filter (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+      :                    +- FileScan json [olay_zamani#0,siparis_id#1,magaza_id#2L,urun_id#3L,adet#4L,birim_fiyat#5,tur#6,tarih#7] Batched: false, DataFilters: [isnotnull(olay_zamani#0), isnotnull(cast(olay_zamani#0 as timestamp)), isnotnull(urun_id#3L), is..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,siparis_id:string,magaza_id:bigint,urun_id:bigint,adet:bigint,birim_fiy...
+      +- BroadcastQueryStage 2
+         +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=410]
+            +- *(3) HashAggregate(keys=[urun_id#64L], functions=[max(birim_fiyat#66)], output=[urun_id#64L, urun_fiyati#58])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 1
+                     +- Exchange hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=361]
+                        +- *(2) HashAggregate(keys=[urun_id#64L], functions=[partial_max(birim_fiyat#66)], output=[urun_id#64L, max#111])
+                           +- *(2) Project [urun_id#64L, birim_fiyat#66]
+                              +- *(2) Filter ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+                                 +- FileScan json [olay_zamani#61,urun_id#64L,adet#65L,birim_fiyat#66,tur#67,tarih#68] Batched: false, DataFilters: [isnotnull(olay_zamani#61), isnotnull(cast(olay_zamani#61 as timestamp)), isnotnull(urun_id#64L),..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
++- == Initial Plan ==
+   Project [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+   +- BroadcastHashJoin [urun_id#3L], [urun_id#64L], LeftOuter, BuildRight, false
+      :- HashAggregate(keys=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26])
+      :  +- Exchange hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+      :     +- HashAggregate(keys=[knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6])
+      :        +- Project [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+      :           +- Project [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+      :              +- Filter (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+      :                 +- FileScan json [olay_zamani#0,siparis_id#1,magaza_id#2L,urun_id#3L,adet#4L,birim_fiyat#5,tur#6,tarih#7] Batched: false, DataFilters: [isnotnull(olay_zamani#0), isnotnull(cast(olay_zamani#0 as timestamp)), isnotnull(urun_id#3L), is..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,siparis_id:string,magaza_id:bigint,urun_id:bigint,adet:bigint,birim_fiy...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=84]
+         +- HashAggregate(keys=[urun_id#64L], functions=[max(birim_fiyat#66)], output=[urun_id#64L, urun_fiyati#58])
+            +- Exchange hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=81]
+               +- HashAggregate(keys=[urun_id#64L], functions=[partial_max(birim_fiyat#66)], output=[urun_id#64L, max#111])
+                  +- Project [urun_id#64L, birim_fiyat#66]
+                     +- Filter ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+                        +- FileScan json [olay_zamani#61,urun_id#64L,adet#65L,birim_fiyat#66,tur#67,tarih#68] Batched: false, DataFilters: [isnotnull(olay_zamani#61), isnotnull(cast(olay_zamani#61 as timestamp)), isnotnull(urun_id#64L),..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+,None)
+
+(3) Scan json 
+Output [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/satis]
+PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis,stok_girisi])]
+ReadSchema: struct<olay_zamani:string,siparis_id:string,magaza_id:bigint,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(4) Filter [codegen id : 1]
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+Condition : (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+
+(5) Project [codegen id : 1]
+Output [7]: [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+
+(6) Project [codegen id : 1]
+Output [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+Input [7]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+
+(7) HashAggregate [codegen id : 1]
+Input [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+Keys [8]: [knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+
+(8) Exchange
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Arguments: hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=329]
+
+(9) ShuffleQueryStage
+Output [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Arguments: 0
+
+(10) HashAggregate [codegen id : 4]
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Keys [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+
+(11) Scan json 
+Output [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/satis]
+PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis,stok_girisi]), IsNotNull(birim_fiyat)]
+ReadSchema: struct<olay_zamani:string,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(12) Filter [codegen id : 2]
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+Condition : ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+
+(13) Project [codegen id : 2]
+Output [2]: [urun_id#64L, birim_fiyat#66]
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+
+(14) HashAggregate [codegen id : 2]
+Input [2]: [urun_id#64L, birim_fiyat#66]
+Keys [1]: [urun_id#64L]
+Functions [1]: [partial_max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max#110]
+Results [2]: [urun_id#64L, max#111]
+
+(15) Exchange
+Input [2]: [urun_id#64L, max#111]
+Arguments: hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=361]
+
+(16) ShuffleQueryStage
+Output [2]: [urun_id#64L, max#111]
+Arguments: 1
+
+(17) AQEShuffleRead
+Input [2]: [urun_id#64L, max#111]
+Arguments: coalesced
+
+(18) HashAggregate [codegen id : 3]
+Input [2]: [urun_id#64L, max#111]
+Keys [1]: [urun_id#64L]
+Functions [1]: [max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max(birim_fiyat#66)#57]
+Results [2]: [urun_id#64L, max(birim_fiyat#66)#57 AS urun_fiyati#58]
+
+(19) BroadcastExchange
+Input [2]: [urun_id#64L, urun_fiyati#58]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=410]
+
+(20) BroadcastQueryStage
+Output [2]: [urun_id#64L, urun_fiyati#58]
+Arguments: 2
+
+(21) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [urun_id#3L]
+Right keys [1]: [urun_id#64L]
+Join type: LeftOuter
+Join condition: None
+
+(22) Project [codegen id : 4]
+Output [9]: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+Input [10]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26, urun_id#64L, urun_fiyati#58]
+
+(23) Filter
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+Condition : (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+
+(24) Project
+Output [7]: [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+
+(25) Project
+Output [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+Input [7]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+
+(26) HashAggregate
+Input [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+Keys [8]: [knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+
+(27) Exchange
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Arguments: hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+
+(28) HashAggregate
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Keys [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+
+(29) Filter
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+Condition : ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+
+(30) Project
+Output [2]: [urun_id#64L, birim_fiyat#66]
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+
+(31) HashAggregate
+Input [2]: [urun_id#64L, birim_fiyat#66]
+Keys [1]: [urun_id#64L]
+Functions [1]: [partial_max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max#110]
+Results [2]: [urun_id#64L, max#111]
+
+(32) Exchange
+Input [2]: [urun_id#64L, max#111]
+Arguments: hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=81]
+
+(33) HashAggregate
+Input [2]: [urun_id#64L, max#111]
+Keys [1]: [urun_id#64L]
+Functions [1]: [max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max(birim_fiyat#66)#57]
+Results [2]: [urun_id#64L, max(birim_fiyat#66)#57 AS urun_fiyati#58]
+
+(34) BroadcastExchange
+Input [2]: [urun_id#64L, urun_fiyati#58]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=84]
+
+(35) BroadcastHashJoin
+Left keys [1]: [urun_id#3L]
+Right keys [1]: [urun_id#64L]
+Join type: LeftOuter
+Join condition: None
+
+(36) Project
+Output [9]: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+Input [10]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26, urun_id#64L, urun_fiyati#58]
+
+(37) AdaptiveSparkPlan
+Output [9]: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, birim_fiyat#90, tur#6, tarih#26, fiyat_dolduruldu#79]
+Arguments: isFinalPlan=true
+
+(38) TableCacheQueryStage
+Output [4]: [adet#4L, birim_fiyat#90, tur#6, urun_id#3L]
+Arguments: 0
+
+(39) Filter [codegen id : 2]
+Input [4]: [adet#4L, birim_fiyat#90, tur#6, urun_id#3L]
+Condition : ((isnotnull(tur#6) AND (tur#6 = satis)) AND isnotnull(urun_id#3L))
+
+(40) Project [codegen id : 2]
+Output [3]: [urun_id#3L, adet#4L, birim_fiyat#90]
+Input [4]: [adet#4L, birim_fiyat#90, tur#6, urun_id#3L]
+
+(41) Scan csv 
+Output [3]: [urun_id#2792L, kategori#2793, birim_maliyet#2795]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/urunler.csv]
+PushedFilters: [IsNotNull(urun_id)]
+ReadSchema: struct<urun_id:bigint,kategori:string,birim_maliyet:double>
+
+(42) Filter [codegen id : 1]
+Input [3]: [urun_id#2792L, kategori#2793, birim_maliyet#2795]
+Condition : isnotnull(urun_id#2792L)
+
+(43) BroadcastExchange
+Input [3]: [urun_id#2792L, kategori#2793, birim_maliyet#2795]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=2951]
+
+(44) BroadcastQueryStage
+Output [3]: [urun_id#2792L, kategori#2793, birim_maliyet#2795]
+Arguments: 1
+
+(45) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [urun_id#3L]
+Right keys [1]: [urun_id#2792L]
+Join type: Inner
+Join condition: None
+
+(46) Project [codegen id : 2]
+Output [4]: [adet#4L, birim_fiyat#90, kategori#2793, birim_maliyet#2795]
+Input [6]: [urun_id#3L, adet#4L, birim_fiyat#90, urun_id#2792L, kategori#2793, birim_maliyet#2795]
+
+(47) HashAggregate [codegen id : 2]
+Input [4]: [adet#4L, birim_fiyat#90, kategori#2793, birim_maliyet#2795]
+Keys [1]: [kategori#2793]
+Functions [3]: [partial_sum(adet#4L), partial_sum((cast(adet#4L as double) * birim_fiyat#90)), partial_sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))]
+Aggregate Attributes [3]: [sum#5634L, sum#5635, sum#5636]
+Results [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+
+(48) Exchange
+Input [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+Arguments: hashpartitioning(kategori#2793, 8), ENSURE_REQUIREMENTS, [plan_id=3033]
+
+(49) ShuffleQueryStage
+Output [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+Arguments: 2
+
+(50) AQEShuffleRead
+Input [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+Arguments: coalesced
+
+(51) HashAggregate [codegen id : 3]
+Input [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+Keys [1]: [kategori#2793]
+Functions [3]: [sum(adet#4L), sum((cast(adet#4L as double) * birim_fiyat#90)), sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))]
+Aggregate Attributes [3]: [sum(adet#4L)#5489L, sum((cast(adet#4L as double) * birim_fiyat#90))#5491, sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))#5493]
+Results [4]: [kategori#2793, sum(adet#4L)#5489L AS satilan_adet#5490L, round(sum((cast(adet#4L as double) * birim_fiyat#90))#5491, 2) AS ciro#5492, round(sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))#5493, 2) AS brut_kar#5494]
+
+(52) Exchange
+Input [4]: [kategori#2793, satilan_adet#5490L, ciro#5492, brut_kar#5494]
+Arguments: rangepartitioning(ciro#5492 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3068]
+
+(53) ShuffleQueryStage
+Output [4]: [kategori#2793, satilan_adet#5490L, ciro#5492, brut_kar#5494]
+Arguments: 3
+
+(54) AQEShuffleRead
+Input [4]: [kategori#2793, satilan_adet#5490L, ciro#5492, brut_kar#5494]
+Arguments: coalesced
+
+(55) Sort [codegen id : 4]
+Input [4]: [kategori#2793, satilan_adet#5490L, ciro#5492, brut_kar#5494]
+Arguments: [ciro#5492 DESC NULLS LAST], true, 0
+
+(56) Filter
+Input [4]: [adet#4L, birim_fiyat#90, tur#6, urun_id#3L]
+Condition : ((isnotnull(tur#6) AND (tur#6 = satis)) AND isnotnull(urun_id#3L))
+
+(57) Project
+Output [3]: [urun_id#3L, adet#4L, birim_fiyat#90]
+Input [4]: [adet#4L, birim_fiyat#90, tur#6, urun_id#3L]
+
+(58) Filter
+Input [3]: [urun_id#2792L, kategori#2793, birim_maliyet#2795]
+Condition : isnotnull(urun_id#2792L)
+
+(59) BroadcastExchange
+Input [3]: [urun_id#2792L, kategori#2793, birim_maliyet#2795]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=2914]
+
+(60) BroadcastHashJoin
+Left keys [1]: [urun_id#3L]
+Right keys [1]: [urun_id#2792L]
+Join type: Inner
+Join condition: None
+
+(61) Project
+Output [4]: [adet#4L, birim_fiyat#90, kategori#2793, birim_maliyet#2795]
+Input [6]: [urun_id#3L, adet#4L, birim_fiyat#90, urun_id#2792L, kategori#2793, birim_maliyet#2795]
+
+(62) HashAggregate
+Input [4]: [adet#4L, birim_fiyat#90, kategori#2793, birim_maliyet#2795]
+Keys [1]: [kategori#2793]
+Functions [3]: [partial_sum(adet#4L), partial_sum((cast(adet#4L as double) * birim_fiyat#90)), partial_sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))]
+Aggregate Attributes [3]: [sum#5634L, sum#5635, sum#5636]
+Results [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+
+(63) Exchange
+Input [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+Arguments: hashpartitioning(kategori#2793, 8), ENSURE_REQUIREMENTS, [plan_id=2919]
+
+(64) HashAggregate
+Input [4]: [kategori#2793, sum#5637L, sum#5638, sum#5639]
+Keys [1]: [kategori#2793]
+Functions [3]: [sum(adet#4L), sum((cast(adet#4L as double) * birim_fiyat#90)), sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))]
+Aggregate Attributes [3]: [sum(adet#4L)#5489L, sum((cast(adet#4L as double) * birim_fiyat#90))#5491, sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))#5493]
+Results [4]: [kategori#2793, sum(adet#4L)#5489L AS satilan_adet#5490L, round(sum((cast(adet#4L as double) * birim_fiyat#90))#5491, 2) AS ciro#5492, round(sum(((cast(adet#4L as double) * birim_fiyat#90) - (cast(adet#4L as double) * birim_maliyet#2795)))#5493, 2) AS brut_kar#5494]
+
+(65) Exchange
+Input [4]: [kategori#2793, satilan_adet#5490L, ciro#5492, brut_kar#5494]
+Arguments: rangepartitioning(ciro#5492 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2922]
+
+(66) Sort
+Input [4]: [kategori#2793, satilan_adet#5490L, ciro#5492, brut_kar#5494]
+Arguments: [ciro#5492 DESC NULLS LAST], true, 0
+
+(67) AdaptiveSparkPlan
+Output [4]: [kategori#2793, satilan_adet#5490L, ciro#5492, brut_kar#5494]
+Arguments: isFinalPlan=true
+
+
+
+=== A3/A4 mağaza ciro + iade oranı (groupBy + join magazalar) ===
+== Physical Plan ==
+AdaptiveSparkPlan (48)
++- Project (47)
+   +- BroadcastHashJoin LeftOuter BuildRight (46)
+      :- Project (42)
+      :  +- HashAggregate (41)
+      :     +- Exchange (40)
+      :        +- HashAggregate (39)
+      :           +- Filter (38)
+      :              +- InMemoryTableScan (1)
+      :                    +- InMemoryRelation (2)
+      :                          +- AdaptiveSparkPlan (37)
+                                    +- == Final Plan ==
+                                       * Project (22)
+                                       +- * BroadcastHashJoin LeftOuter BuildRight (21)
+                                          :- * HashAggregate (10)
+                                          :  +- ShuffleQueryStage (9), Statistics(sizeInBytes=275.2 MiB, rowCount=2.99E+6)
+                                          :     +- Exchange (8)
+                                          :        +- * HashAggregate (7)
+                                          :           +- * Project (6)
+                                          :              +- * Project (5)
+                                          :                 +- * Filter (4)
+                                          :                    +- Scan json  (3)
+                                          +- BroadcastQueryStage (20), Statistics(sizeInBytes=1027.9 KiB, rowCount=500)
+                                             +- BroadcastExchange (19)
+                                                +- * HashAggregate (18)
+                                                   +- AQEShuffleRead (17)
+                                                      +- ShuffleQueryStage (16), Statistics(sizeInBytes=164.1 KiB, rowCount=7.00E+3)
+                                                         +- Exchange (15)
+                                                            +- * HashAggregate (14)
+                                                               +- * Project (13)
+                                                                  +- * Filter (12)
+                                                                     +- Scan json  (11)
+                                    +- == Initial Plan ==
+                                       Project (36)
+                                       +- BroadcastHashJoin LeftOuter BuildRight (35)
+                                          :- HashAggregate (28)
+                                          :  +- Exchange (27)
+                                          :     +- HashAggregate (26)
+                                          :        +- Project (25)
+                                          :           +- Project (24)
+                                          :              +- Filter (23)
+                                          :                 +- Scan json  (3)
+                                          +- BroadcastExchange (34)
+                                             +- HashAggregate (33)
+                                                +- Exchange (32)
+                                                   +- HashAggregate (31)
+                                                      +- Project (30)
+                                                         +- Filter (29)
+                                                            +- Scan json  (11)
+      +- BroadcastExchange (45)
+         +- Filter (44)
+            +- Scan csv  (43)
+
+
+(1) InMemoryTableScan
+Output [4]: [magaza_id#2L, adet#4L, birim_fiyat#90, tur#6]
+Arguments: [magaza_id#2L, adet#4L, birim_fiyat#90, tur#6], [isnotnull(magaza_id#2L)]
+
+(2) InMemoryRelation
+Arguments: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, birim_fiyat#90, tur#6, tarih#26, fiyat_dolduruldu#79], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@33a49c6c,StorageLevel(disk, memory, deserialized, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(4) Project [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+   +- *(4) BroadcastHashJoin [urun_id#3L], [urun_id#64L], LeftOuter, BuildRight, false
+      :- *(4) HashAggregate(keys=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26])
+      :  +- ShuffleQueryStage 0
+      :     +- Exchange hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=329]
+      :        +- *(1) HashAggregate(keys=[knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6])
+      :           +- *(1) Project [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+      :              +- *(1) Project [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+      :                 +- *(1) Filter (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+      :                    +- FileScan json [olay_zamani#0,siparis_id#1,magaza_id#2L,urun_id#3L,adet#4L,birim_fiyat#5,tur#6,tarih#7] Batched: false, DataFilters: [isnotnull(olay_zamani#0), isnotnull(cast(olay_zamani#0 as timestamp)), isnotnull(urun_id#3L), is..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,siparis_id:string,magaza_id:bigint,urun_id:bigint,adet:bigint,birim_fiy...
+      +- BroadcastQueryStage 2
+         +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=410]
+            +- *(3) HashAggregate(keys=[urun_id#64L], functions=[max(birim_fiyat#66)], output=[urun_id#64L, urun_fiyati#58])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 1
+                     +- Exchange hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=361]
+                        +- *(2) HashAggregate(keys=[urun_id#64L], functions=[partial_max(birim_fiyat#66)], output=[urun_id#64L, max#111])
+                           +- *(2) Project [urun_id#64L, birim_fiyat#66]
+                              +- *(2) Filter ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+                                 +- FileScan json [olay_zamani#61,urun_id#64L,adet#65L,birim_fiyat#66,tur#67,tarih#68] Batched: false, DataFilters: [isnotnull(olay_zamani#61), isnotnull(cast(olay_zamani#61 as timestamp)), isnotnull(urun_id#64L),..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
++- == Initial Plan ==
+   Project [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+   +- BroadcastHashJoin [urun_id#3L], [urun_id#64L], LeftOuter, BuildRight, false
+      :- HashAggregate(keys=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26])
+      :  +- Exchange hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+      :     +- HashAggregate(keys=[knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6], functions=[], output=[birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6])
+      :        +- Project [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+      :           +- Project [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+      :              +- Filter (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+      :                 +- FileScan json [olay_zamani#0,siparis_id#1,magaza_id#2L,urun_id#3L,adet#4L,birim_fiyat#5,tur#6,tarih#7] Batched: false, DataFilters: [isnotnull(olay_zamani#0), isnotnull(cast(olay_zamani#0 as timestamp)), isnotnull(urun_id#3L), is..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,siparis_id:string,magaza_id:bigint,urun_id:bigint,adet:bigint,birim_fiy...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=84]
+         +- HashAggregate(keys=[urun_id#64L], functions=[max(birim_fiyat#66)], output=[urun_id#64L, urun_fiyati#58])
+            +- Exchange hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=81]
+               +- HashAggregate(keys=[urun_id#64L], functions=[partial_max(birim_fiyat#66)], output=[urun_id#64L, max#111])
+                  +- Project [urun_id#64L, birim_fiyat#66]
+                     +- Filter ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+                        +- FileScan json [olay_zamani#61,urun_id#64L,adet#65L,birim_fiyat#66,tur#67,tarih#68] Batched: false, DataFilters: [isnotnull(olay_zamani#61), isnotnull(cast(olay_zamani#61 as timestamp)), isnotnull(urun_id#64L),..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/satis], PartitionFilters: [], PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis..., ReadSchema: struct<olay_zamani:string,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+,None)
+
+(3) Scan json 
+Output [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/satis]
+PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis,stok_girisi])]
+ReadSchema: struct<olay_zamani:string,siparis_id:string,magaza_id:bigint,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(4) Filter [codegen id : 1]
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+Condition : (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+
+(5) Project [codegen id : 1]
+Output [7]: [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+
+(6) Project [codegen id : 1]
+Output [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+Input [7]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+
+(7) HashAggregate [codegen id : 1]
+Input [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+Keys [8]: [knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+
+(8) Exchange
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Arguments: hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=329]
+
+(9) ShuffleQueryStage
+Output [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Arguments: 0
+
+(10) HashAggregate [codegen id : 4]
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Keys [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+
+(11) Scan json 
+Output [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/satis]
+PushedFilters: [IsNotNull(olay_zamani), IsNotNull(urun_id), IsNotNull(tur), IsNotNull(adet), In(tur, [iade,satis,stok_girisi]), IsNotNull(birim_fiyat)]
+ReadSchema: struct<olay_zamani:string,urun_id:bigint,adet:bigint,birim_fiyat:double,tur:string>
+
+(12) Filter [codegen id : 2]
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+Condition : ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+
+(13) Project [codegen id : 2]
+Output [2]: [urun_id#64L, birim_fiyat#66]
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+
+(14) HashAggregate [codegen id : 2]
+Input [2]: [urun_id#64L, birim_fiyat#66]
+Keys [1]: [urun_id#64L]
+Functions [1]: [partial_max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max#110]
+Results [2]: [urun_id#64L, max#111]
+
+(15) Exchange
+Input [2]: [urun_id#64L, max#111]
+Arguments: hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=361]
+
+(16) ShuffleQueryStage
+Output [2]: [urun_id#64L, max#111]
+Arguments: 1
+
+(17) AQEShuffleRead
+Input [2]: [urun_id#64L, max#111]
+Arguments: coalesced
+
+(18) HashAggregate [codegen id : 3]
+Input [2]: [urun_id#64L, max#111]
+Keys [1]: [urun_id#64L]
+Functions [1]: [max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max(birim_fiyat#66)#57]
+Results [2]: [urun_id#64L, max(birim_fiyat#66)#57 AS urun_fiyati#58]
+
+(19) BroadcastExchange
+Input [2]: [urun_id#64L, urun_fiyati#58]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=410]
+
+(20) BroadcastQueryStage
+Output [2]: [urun_id#64L, urun_fiyati#58]
+Arguments: 2
+
+(21) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [urun_id#3L]
+Right keys [1]: [urun_id#64L]
+Join type: LeftOuter
+Join condition: None
+
+(22) Project [codegen id : 4]
+Output [9]: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+Input [10]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26, urun_id#64L, urun_fiyati#58]
+
+(23) Filter
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+Condition : (((((isnotnull(olay_zamani#0) AND isnotnull(cast(olay_zamani#0 as timestamp))) AND isnotnull(urun_id#3L)) AND isnotnull(tur#6)) AND isnotnull(adet#4L)) AND tur#6 IN (satis,iade,stok_girisi))
+
+(24) Project
+Output [7]: [cast(olay_zamani#0 as timestamp) AS olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+Input [8]: [olay_zamani#0, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#7]
+
+(25) Project
+Output [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, cast(olay_zamani#16 as date) AS tarih#26]
+Input [7]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6]
+
+(26) HashAggregate
+Input [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+Keys [8]: [knownfloatingpointnormalized(normalizenanandzero(birim_fiyat#5)) AS birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+
+(27) Exchange
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Arguments: hashpartitioning(birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+
+(28) HashAggregate
+Input [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Keys [8]: [birim_fiyat#5, magaza_id#2L, urun_id#3L, tarih#26, olay_zamani#16, adet#4L, siparis_id#1, tur#6]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26]
+
+(29) Filter
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+Condition : ((((((isnotnull(olay_zamani#61) AND isnotnull(cast(olay_zamani#61 as timestamp))) AND isnotnull(urun_id#64L)) AND isnotnull(tur#67)) AND isnotnull(adet#65L)) AND tur#67 IN (satis,iade,stok_girisi)) AND isnotnull(birim_fiyat#66))
+
+(30) Project
+Output [2]: [urun_id#64L, birim_fiyat#66]
+Input [6]: [olay_zamani#61, urun_id#64L, adet#65L, birim_fiyat#66, tur#67, tarih#68]
+
+(31) HashAggregate
+Input [2]: [urun_id#64L, birim_fiyat#66]
+Keys [1]: [urun_id#64L]
+Functions [1]: [partial_max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max#110]
+Results [2]: [urun_id#64L, max#111]
+
+(32) Exchange
+Input [2]: [urun_id#64L, max#111]
+Arguments: hashpartitioning(urun_id#64L, 8), ENSURE_REQUIREMENTS, [plan_id=81]
+
+(33) HashAggregate
+Input [2]: [urun_id#64L, max#111]
+Keys [1]: [urun_id#64L]
+Functions [1]: [max(birim_fiyat#66)]
+Aggregate Attributes [1]: [max(birim_fiyat#66)#57]
+Results [2]: [urun_id#64L, max(birim_fiyat#66)#57 AS urun_fiyati#58]
+
+(34) BroadcastExchange
+Input [2]: [urun_id#64L, urun_fiyati#58]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=84]
+
+(35) BroadcastHashJoin
+Left keys [1]: [urun_id#3L]
+Right keys [1]: [urun_id#64L]
+Join type: LeftOuter
+Join condition: None
+
+(36) Project
+Output [9]: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, coalesce(birim_fiyat#5, urun_fiyati#58) AS birim_fiyat#90, tur#6, tarih#26, isnull(birim_fiyat#5) AS fiyat_dolduruldu#79]
+Input [10]: [olay_zamani#16, siparis_id#1, magaza_id#2L, urun_id#3L, adet#4L, birim_fiyat#5, tur#6, tarih#26, urun_id#64L, urun_fiyati#58]
+
+(37) AdaptiveSparkPlan
+Output [9]: [urun_id#3L, olay_zamani#16, siparis_id#1, magaza_id#2L, adet#4L, birim_fiyat#90, tur#6, tarih#26, fiyat_dolduruldu#79]
+Arguments: isFinalPlan=true
+
+(38) Filter
+Input [4]: [magaza_id#2L, adet#4L, birim_fiyat#90, tur#6]
+Condition : isnotnull(magaza_id#2L)
+
+(39) HashAggregate
+Input [4]: [magaza_id#2L, adet#4L, birim_fiyat#90, tur#6]
+Keys [1]: [magaza_id#2L]
+Functions [4]: [partial_sum(CASE WHEN (tur#6 = satis) THEN (cast(adet#4L as double) * birim_fiyat#90) END), partial_sum(CASE WHEN (tur#6 = iade) THEN (cast(adet#4L as double) * birim_fiyat#90) END), partial_sum(CASE WHEN (tur#6 = satis) THEN adet#4L END), partial_sum(CASE WHEN (tur#6 = iade) THEN adet#4L END)]
+Aggregate Attributes [4]: [sum#4567, sum#4568, sum#4569L, sum#4570L]
+Results [5]: [magaza_id#2L, sum#4571, sum#4572, sum#4573L, sum#4574L]
+
+(40) Exchange
+Input [5]: [magaza_id#2L, sum#4571, sum#4572, sum#4573L, sum#4574L]
+Arguments: hashpartitioning(magaza_id#2L, 8), ENSURE_REQUIREMENTS, [plan_id=4567]
+
+(41) HashAggregate
+Input [5]: [magaza_id#2L, sum#4571, sum#4572, sum#4573L, sum#4574L]
+Keys [1]: [magaza_id#2L]
+Functions [4]: [sum(CASE WHEN (tur#6 = satis) THEN (cast(adet#4L as double) * birim_fiyat#90) END), sum(CASE WHEN (tur#6 = iade) THEN (cast(adet#4L as double) * birim_fiyat#90) END), sum(CASE WHEN (tur#6 = satis) THEN adet#4L END), sum(CASE WHEN (tur#6 = iade) THEN adet#4L END)]
+Aggregate Attributes [4]: [sum(CASE WHEN (tur#6 = satis) THEN (cast(adet#4L as double) * birim_fiyat#90) END)#4383, sum(CASE WHEN (tur#6 = iade) THEN (cast(adet#4L as double) * birim_fiyat#90) END)#4385, sum(CASE WHEN (tur#6 = satis) THEN adet#4L END)#4387L, sum(CASE WHEN (tur#6 = iade) THEN adet#4L END)#4389L]
+Results [5]: [magaza_id#2L, round(sum(CASE WHEN (tur#6 = satis) THEN (cast(adet#4L as double) * birim_fiyat#90) END)#4383, 2) AS brut_ciro#4384, round(sum(CASE WHEN (tur#6 = iade) THEN (cast(adet#4L as double) * birim_fiyat#90) END)#4385, 2) AS iade_tutari#4386, sum(CASE WHEN (tur#6 = satis) THEN adet#4L END)#4387L AS satilan_adet#4388L, sum(CASE WHEN (tur#6 = iade) THEN adet#4L END)#4389L AS iade_adet#4390L]
+
+(42) Project
+Output [7]: [magaza_id#2L, brut_ciro#4384, iade_tutari#4386, satilan_adet#4388L, iade_adet#4390L, round((brut_ciro#4384 - coalesce(iade_tutari#4386, 0.0)), 2) AS net_ciro#4396, round((cast(iade_adet#4390L as double) / cast(satilan_adet#4388L as double)), 4) AS iade_orani#4403]
+Input [5]: [magaza_id#2L, brut_ciro#4384, iade_tutari#4386, satilan_adet#4388L, iade_adet#4390L]
+
+(43) Scan csv 
+Output [3]: [magaza_id#2803L, sehir#2804, metrekare#2805L]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/satis/magazalar.csv]
+PushedFilters: [IsNotNull(magaza_id)]
+ReadSchema: struct<magaza_id:bigint,sehir:string,metrekare:bigint>
+
+(44) Filter
+Input [3]: [magaza_id#2803L, sehir#2804, metrekare#2805L]
+Condition : isnotnull(magaza_id#2803L)
+
+(45) BroadcastExchange
+Input [3]: [magaza_id#2803L, sehir#2804, metrekare#2805L]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=4571]
+
+(46) BroadcastHashJoin
+Left keys [1]: [magaza_id#2L]
+Right keys [1]: [magaza_id#2803L]
+Join type: LeftOuter
+Join condition: None
+
+(47) Project
+Output [10]: [magaza_id#2L, brut_ciro#4384, iade_tutari#4386, satilan_adet#4388L, iade_adet#4390L, net_ciro#4396, iade_orani#4403, sehir#2804, metrekare#2805L, round((net_ciro#4396 / cast(metrekare#2805L as double)), 2) AS net_ciro_m2#4421]
+Input [10]: [magaza_id#2L, brut_ciro#4384, iade_tutari#4386, satilan_adet#4388L, iade_adet#4390L, net_ciro#4396, iade_orani#4403, magaza_id#2803L, sehir#2804, metrekare#2805L]
+
+(48) AdaptiveSparkPlan
+Output [10]: [magaza_id#2L, brut_ciro#4384, iade_tutari#4386, satilan_adet#4388L, iade_adet#4390L, net_ciro#4396, iade_orani#4403, sehir#2804, metrekare#2805L, net_ciro_m2#4421]
+Arguments: isFinalPlan=false
+
+

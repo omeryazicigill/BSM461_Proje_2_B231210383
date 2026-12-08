@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+.DS_Store
+spark-warehouse/
+
+# Proje eklemeleri
+.ipynb_checkpoints/
+*.log
+.env
+/tmp/
+
+# Kanıt olarak raporda geçen iş günlükleri (toplam ~0,3 MB) depoda kalsın
+!analiz/cikti/*.log
+
+# Büyük veri ve önbellekler GitHub'a girmez. Ham ve işlenmiş veri Docker birimlerinde
+# (bsm461_s3-veri, bsm461_kafka-veri, ...) durur; README "Geçmiş veriyi üret" adımıyla yeniden üretilir.
+*.parquet
+*.crc
+_delta_log/
+_checkpoint/
+checkpoint/
+metastore_db/
+derby.log
+ivy/
+.ivy2/
+*.zip
+*.tar
+*.tar.gz
+veri/
+data/
+
+# Taslak PDF ve sunum çıktıları (depoya girmez; teslim PDF'leri ayrı yüklenir)
+teslim_taslak/

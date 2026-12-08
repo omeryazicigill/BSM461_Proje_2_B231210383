@@ -1,0 +1,60 @@
+%% BSM461_Proje_2_B231210383 — mimari (Z0), SON HÂLİ (2026-11-25, rapor taslağı)
+%% Oklar O1…O18: docs/rapor.md Tablo 3.2 (garanti tablosu). Her kutuda sürüm var, açık karar ("?") yok.
+%% PNG çizimi: analiz/mimari_sekil.py → kanit/mimari.png (Mermaid çizici kurulu olmadığı için matplotlib ile)
+flowchart LR
+  subgraph KAYNAK["Olay kaynağı + Toplama"]
+    U["Veri kaynağı<br/>araclar/uretici.py<br/>Python 3.12 · confluent-kafka 2.6.1<br/>--grup B231210383 --sablon satis"]
+  end
+
+  subgraph KUYRUK["Günlük / Kuyruk"]
+    K[("Kafka 4.0.0 (KRaft, tek düğüm)<br/>konu: satislar · 6 bölüm · RF 1<br/>anahtar urun_id")]
+  end
+
+  subgraph HAM["Nesne deposu — S3 (SeaweedFS 4.48)"]
+    H[("s3://ham/satis/tarih=…/*.jsonl<br/>ham olaylar")]
+    B[("s3://ham/ başlangıç stoku +<br/>boyut/satis/urunler.csv · magazalar.csv")]
+    P[("s3://islenmis/satis/<br/>Parquet zstd, tarih'e bölümlü<br/>+ satis_karantina")]
+    D[("s3a://tablolar/ — Delta Lake 3.2.1<br/>satis · stok_hareketleri · stok_canli<br/>magaza_saatlik_ciro(_gecici) · akis_karantina")]
+    C[("s3a://islenmis/_checkpoint/<br/>akış offset + durum")]
+  end
+
+  subgraph AKIS["Akış işleme"]
+    SS["Spark 3.5.3 Structured Streaming<br/>is/akis_iskelet.py + is/stok_guncelle.py<br/>tetik 30 sn · W = 25 dk"]
+  end
+
+  subgraph TOPLU["Toplu işleme"]
+    SB["Spark 3.5.3 toplu iş<br/>is/toplu_is.py<br/>temizleme · A1–A7"]
+  end
+
+  subgraph SERVIS["Servis deposu"]
+    M[("MongoDB 7.0.48<br/>stok · stok_canli · kritik_stok<br/>magaza_saatlik_ciro · özetler")]
+  end
+
+  subgraph ESITLEME["Eşitleme"]
+    X["analiz/es_aktar.py<br/>pymongo 4.10.1 · DuckDB 1.1.3<br/>elasticsearch-py 8.15.1 · 30 sn"]
+  end
+
+  subgraph SUNUM["Sunum"]
+    E[("Elasticsearch 8.15.3<br/>4 indeks")]
+    KB["Kibana 8.15.3<br/>Satış ve Stok Takibi"]
+    Q["Servis sorgusu (pymongo 4.10.1)<br/>p99 ≤ 200 ms"]
+  end
+
+  U -- "O1 akış: JSON, acks=all, idempotent, lz4" --> K
+  U -- "O2 toplu: JSONL, gün başına 1 nesne" --> H
+  U -- "O3 toplu: stok + boyut CSV" --> B
+  K -- "O4 okuma, offset checkpoint'te" --> SS
+  B -- "O5 başlangıç stoku (statik)" --> SS
+  SS -- "O6 offset + durum" --> C
+  SS -- "O7 foreachBatch: Delta MERGE" --> D
+  SS -- "O8 foreachBatch: mongo-spark-connector 10.4.1, replace _id" --> M
+  M -- "O9 okuma (akış + toplu belgeler)" --> X
+  H -- "O10 ham JSON, elle şema" --> SB
+  B -- "O11 join (broadcast)" --> SB
+  SB -- "O12 Parquet zstd + karantina (overwrite)" --> P
+  SB -- "O13 Delta overwrite = yeni sürüm" --> D
+  P -- "O14 is/mongodb_yukle.py: ReplaceOne upsert" --> M
+  P -- "O15 DuckDB: mağaza × saat" --> X
+  X -- "O16 bulk index, _id = kaynak|anahtar" --> E
+  E -- "O17 okuma (30 sn yenileme)" --> KB
+  M -- "O18 okuma" --> Q

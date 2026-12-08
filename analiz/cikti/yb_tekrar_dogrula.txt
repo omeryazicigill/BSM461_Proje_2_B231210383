@@ -1,0 +1,16 @@
+KAFKA 'deney-yb': mesaj 18036 · farklı olay_id 18000 · fazladan kopya 36 · geçerli tekil olay 17982 · kurala uymayan mesaj 18
+TEKRAR ETKİSİ: ayıklanmasaydı 21 üründe stok farklı olurdu · toplam fark 175 adet · mutlak fark toplamı 343 adet
+DEFTER s3a://tablolar/deney/yb/stok_hareketleri: satır 17982 · farklı olay_id 17982 · defterde iki kez olan 0 · Kafka'da olup defterde olmayan (kayıp) 0 · defterde olup Kafka'da olmayan 0
+STOK (hareketi olan 497 ürün): doğru≠defter 0 ürün · doğru≠akış 0 ürün · toplam stok doğru 132621 / defterden 132621 / akış çıktısı 132621
+KARANTİNA: satır 36 · farklı olay_id 18 (Kafka'da kurala uymayan mesaj 18)
++-----------+-----+
+|neden      |count|
++-----------+-----+
+|adet boş   |16   |
+|tur boş    |10   |
+|urun_id boş|10   |
++-----------+-----+
+
+DEFTER GEÇMİŞİ (sürüm, zaman, işlem, eklenen satır, MERGE kaynağındaki satır):
+  v0   2026-11-20 08:36:45  WRITE  eklenen     0  kaynak None
+defterde yığın başına satır: {1: 250, 2: 496, 3: 500, 4: 499, 5: 500, 6: 500, 7: 500, 8: 500, 9: 498, 10: 499, 11: 498, 12: 500, 13: 500, 14: 500, 15: 499, 16: 2549, 17: 400, 18: 500, 19: 500, 20: 500, 21: 499, 22: 499, 23: 499, 24: 500, 25: 500, 26: 499, 27: 500, 28: 499, 29: 500, 30: 500, 31: 500, 32: 499, 33: 300}

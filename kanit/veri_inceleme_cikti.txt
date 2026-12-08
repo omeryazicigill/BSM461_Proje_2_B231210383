@@ -1,0 +1,162 @@
+
+── Toplu örnek (S3) ────────────────────────────────────────────
+dosya sayısı: 2 · satır sayısı: 20000
+  s3://ham/satis/tarih=2026-11-17/parca-9528e520.jsonl
+  s3://ham/satis/tarih=2026-11-18/parca-e734a90c.jsonl
+
+── (a) Alanlar ve DuckDB'nin çıkardığı tipler ──────────────────
+  olay_zamani  VARCHAR
+  siparis_id   VARCHAR
+  magaza_id    BIGINT
+  urun_id      BIGINT
+  adet         BIGINT
+  birim_fiyat  DOUBLE
+  tur          VARCHAR
+  tarih        DATE
+
+── (b) tur değerleri (toplu örnek) ─────────────────────────────
+  satis          17969  (%89.84)
+  stok_girisi     1269  (%6.34)
+  iade             758  (%3.79)
+  None               4  (%0.02)
+
+── (c) Sayısal alanların aralığı ───────────────────────────────
+  adet (iade): 1 … 5
+  adet (satis): 1 … 5
+  adet (stok_girisi): 20 … 200
+  birim_fiyat : 20.21 … 2492.44
+  magaza_id   : 1 … 20  (20 farklı mağaza)
+  urun_id     : 1 … 500  (499 farklı ürün)
+  olay_zamani : 2026-11-17T06:00:20.984Z … 2026-11-18T19:59:43.175Z
+  birden çok birim_fiyat'ı olan ürün sayısı: 0
+
+── (d) Çarpık anahtar — urun_id (Kafka anahtarı) ───────────────
+  urun_id    1:   4016 olay  (%20.08)
+  urun_id    2:   1829 olay  (%9.14)
+  urun_id    3:   1215 olay  (%6.08)
+  urun_id    4:    866 olay  (%4.33)
+  urun_id    5:    668 olay  (%3.34)
+  urun_id    6:    599 olay  (%3.00)
+  urun_id    7:    475 olay  (%2.38)
+  urun_id    8:    385 olay  (%1.93)
+  urun_id    9:    349 olay  (%1.75)
+  urun_id   10:    301 olay  (%1.50)
+  ilk 10 ürünün payı: %53.52  (500 ürün eşit olsaydı: %2.00)
+  en az olaylı ürünün olay sayısı: 1
+
+── (d) Çarpıklık — magaza_id ───────────────────────────────────
+  magaza_id   10:   2184 olay  (%10.92)
+  magaza_id   13:   2102 olay  (%10.51)
+  magaza_id   19:   1455 olay  (%7.28)
+  magaza_id   12:   1415 olay  (%7.08)
+  magaza_id    6:   1376 olay  (%6.88)
+  magaza_id   20:   1372 olay  (%6.86)
+  magaza_id    8:    752 olay  (%3.76)
+  magaza_id   16:    746 olay  (%3.73)
+  magaza_id    2:    744 olay  (%3.72)
+  magaza_id   15:    744 olay  (%3.72)
+  magaza_id    4:    734 olay  (%3.67)
+  magaza_id   18:    730 olay  (%3.65)
+  magaza_id   11:    721 olay  (%3.60)
+  magaza_id    1:    716 olay  (%3.58)
+  magaza_id    3:    716 olay  (%3.58)
+  magaza_id   14:    714 olay  (%3.57)
+  magaza_id    7:    708 olay  (%3.54)
+  magaza_id    9:    696 olay  (%3.48)
+  magaza_id   17:    683 olay  (%3.42)
+  magaza_id    5:    681 olay  (%3.40)
+  magaza_id None:     11 olay  (%0.06)
+
+── (d) Akış örneği — Kafka bölüm dağılımı (konu satislar) ──────
+  akış örneğindeki mesaj sayısı: 50
+  bölüm 0: 17 mesaj
+  bölüm 1: 19 mesaj
+  bölüm 2: 14 mesaj
+
+── (e) Tekrarlanan olaylar ─────────────────────────────────────
+  toplu: birebir aynı JSON satırı >1 kez geçen olay: 41 (fazladan satır: 41)
+  akış: birebir aynı mesaj >1 kez geçen olay: 0
+  toplu: aynı siparis_id'li ama içeriği farklı satır grubu: 0
+  akış ve toplu örnekte ortak siparis_id sayısı: 50
+    S000000001  akış → urun 132, magaza 16, 2026-11-19T10:03:35.191Z
+    S000000001  toplu → urun 3, magaza 13, 2026-11-17T11:51:43.016Z
+    S000000002  akış → urun 1, magaza 17, 2026-11-19T10:03:35.191Z
+    S000000002  toplu → urun 91, magaza 9, 2026-11-17T08:47:11.162Z
+
+── (f) Kirli kayıtlar (eksik alan ya da null) ──────────────────
+  toplu: kirli satır sayısı: 47 / 20000  (%0.23)
+  alan          eksik   null
+  olay_zamani       0      0
+  siparis_id        5      1
+  magaza_id         7      4
+  urun_id           7      4
+  adet              1      3
+  birim_fiyat       6      5
+  tur               2      2
+  akış: kirli mesaj sayısı: 0 / 50
+
+── (g) Akıştaki geç olaylar (Kafka zamanı − olay_zamani) ───────
+  30 sn'den geç gelen mesaj: 3 / 50
+      1215.0 sn (20.3 dk) geç · bölüm 2 · S000000049
+      1122.2 sn (18.7 dk) geç · bölüm 0 · S000000010
+       224.0 sn (3.7 dk) geç · bölüm 0 · S000000013
+
+── (h) Başlangıç stoku ve boyut tabloları ──────────────────────
+
+  s3://ham/satis_baslangic_stok.csv
+  satır sayısı: 500
+    urun_id          BIGINT
+    baslangic_stok   BIGINT
+  ilk 5 satır:
+    1, 87
+    2, 124
+    3, 161
+    4, 198
+    5, 75
+
+  s3://ham/boyut/satis/urunler.csv
+  satır sayısı: 500
+    urun_id          BIGINT
+    kategori         VARCHAR
+    marka            VARCHAR
+    birim_maliyet    DOUBLE
+  ilk 5 satır:
+    1, elektronik, marka-02, 739.72
+    2, ev, marka-01, 668.07
+    3, elektronik, marka-28, 99.84
+    4, elektronik, marka-40, 969.14
+    5, ev, marka-34, 283.98
+
+  s3://ham/boyut/satis/magazalar.csv
+  satır sayısı: 20
+    magaza_id        BIGINT
+    sehir            VARCHAR
+    metrekare        BIGINT
+  ilk 5 satır:
+    1, Antalya, 583
+    2, Eskişehir, 414
+    3, İzmir, 455
+    4, Kocaeli, 595
+    5, Konya, 423
+
+  baslangic_stok: en az 50 · en çok 209 · ortalama 129.4 · medyan 129.0
+  urunler.csv kategori dağılımı:
+    gıda         75
+    kozmetik     66
+    kırtasiye    65
+    giyim        65
+    ev           60
+    elektronik   59
+    spor         56
+    oyuncak      54
+  magazalar.csv şehir dağılımı:
+    Kocaeli      4
+    Antalya      4
+    Eskişehir    3
+    İzmir        2
+    Ankara       2
+    Konya        2
+    Adana        2
+    İstanbul     1
+
+✓ kusur örnekleri yazıldı: kanit/kusur_ornekleri.txt

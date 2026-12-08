@@ -1,0 +1,243 @@
+tarih,bilesen,ne_olculdu,deger,birim,kac_kez,veri_boyutu,kaynak_dosya,not
+2026-11-19,ham JSONL (S3),olay JSON boyutu ortalama (tüm satırlar),153.33,bayt,1,20000 satır,kanit/olay_boyutu.txt,satır sonu hariç
+2026-11-19,ham JSONL (S3),olay JSON boyutu medyan / p95 / max,153.0 / 160 / 163,bayt,1,20000 satır,kanit/olay_boyutu.txt,
+2026-11-19,ham JSONL (S3),olay JSON boyutu ortalama (temiz satırlar),153.36,bayt,1,19953 satır,kanit/olay_boyutu.txt,eksik/null alanı olmayanlar
+2026-11-19,ham JSONL (S3),olay JSON boyutu ortalama (tur=iade),151.89,bayt,1,758 satır,kanit/olay_boyutu.txt,
+2026-11-19,ham JSONL (S3),olay JSON boyutu ortalama (tur=satis),152.89,bayt,1,17969 satır,kanit/olay_boyutu.txt,
+2026-11-19,ham JSONL (S3),olay JSON boyutu ortalama (tur=stok_girisi),160.43,bayt,1,1269 satır,kanit/olay_boyutu.txt,
+2026-11-19,ham JSONL (S3),dosya boyutu / satır (satır sonu dahil),154.33,bayt,1,3086592 bayt / 20000 satır,kanit/olay_boyutu.txt,Hesaplarda kullanılan değer
+2026-11-19,Kafka satislar,mesaj değeri ortalama,153.40,bayt,1,50 mesaj,kanit/olay_boyutu.txt,akış örneği
+2026-11-19,Kafka satislar,mesaj anahtarı ortalama,1.76,bayt,1,50 mesaj,kanit/olay_boyutu.txt,urun_id metni
+2026-11-19,uretici.py (toplu),3.000.000 olay / 14 gün üretme süresi (real),17.65,s,1,3000000 satır (içinde 5877 tekrar),kanit/uretici_toplu_3m.txt,time -p
+2026-11-19,ham JSONL (S3),toplam boyut,462961210,bayt,1,"3000000 satır, 14 dosya",kanit/depolama_olcum.txt,
+2026-11-19,Parquet snappy,yazma süresi (JSON'dan),5.6,s,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet snappy,toplam boyut,55434184,bayt,1,"3000000 satır, 14 dosya",kanit/depolama_olcum.txt,
+2026-11-19,Parquet snappy,olay başına boyut,18.48,bayt,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet snappy,sıkıştırma oranı (JSON bayt / Parquet bayt),8.35,kat,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet zstd,yazma süresi (JSON'dan),2.4,s,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet zstd,toplam boyut,29785987,bayt,1,"3000000 satır, 14 dosya",kanit/depolama_olcum.txt,
+2026-11-19,Parquet zstd,olay başına boyut,9.93,bayt,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet zstd,sıkıştırma oranı (JSON bayt / Parquet bayt),15.54,kat,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet gzip,yazma süresi (JSON'dan),2.8,s,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet gzip,toplam boyut,34078357,bayt,1,"3000000 satır, 14 dosya",kanit/depolama_olcum.txt,
+2026-11-19,Parquet gzip,olay başına boyut,11.36,bayt,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,Parquet gzip,sıkıştırma oranı (JSON bayt / Parquet bayt),13.59,kat,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,JSON,S1 sorgu süresi (ortalama),0.79,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.94 / 0.73 / 0.70
+2026-11-19,JSON,S2 sorgu süresi (ortalama),0.10,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.12 / 0.09 / 0.09
+2026-11-19,Parquet snappy,S1 sorgu süresi (ortalama),0.26,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.47 / 0.15 / 0.16
+2026-11-19,Parquet snappy,S2 sorgu süresi (ortalama),0.06,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.06 / 0.05 / 0.05
+2026-11-19,Parquet zstd,S1 sorgu süresi (ortalama),0.14,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.14 / 0.14 / 0.14
+2026-11-19,Parquet zstd,S2 sorgu süresi (ortalama),0.04,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.05 / 0.04 / 0.04
+2026-11-19,Parquet gzip,S1 sorgu süresi (ortalama),0.17,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.15 / 0.18 / 0.18
+2026-11-19,Parquet gzip,S2 sorgu süresi (ortalama),0.06,s,3,3000000 satır,kanit/depolama_olcum.txt,tüm süreler: 0.06 / 0.06 / 0.06
+2026-11-19,JSON (şema çıkarımı),şema çıkarımı süresi,1.05,s,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,JSON (şema çıkarımı),çıkarım + S1 toplam süre,1.81,s,1,3000000 satır,kanit/depolama_olcum.txt,
+2026-11-19,bölümleme adayı tarih,farklı anahtar sayısı,14,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,
+2026-11-19,bölümleme adayı tarih,en büyük anahtarın payı,10.37,%,1,3000000 satır,kanit/bolumleme_olcum.txt,anahtar = 2026-11-13
+2026-11-19,bölümleme adayı tarih,8 kovada en dolu ÷ ortalama,3.02,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,"pmod(hash,8)"
+2026-11-19,bölümleme adayı magaza_id,farklı anahtar sayısı,21,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,
+2026-11-19,bölümleme adayı magaza_id,en büyük anahtarın payı,10.73,%,1,3000000 satır,kanit/bolumleme_olcum.txt,anahtar = 13
+2026-11-19,bölümleme adayı magaza_id,8 kovada en dolu ÷ ortalama,1.72,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,"pmod(hash,8)"
+2026-11-19,bölümleme adayı urun_id,farklı anahtar sayısı,501,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,
+2026-11-19,bölümleme adayı urun_id,en büyük anahtarın payı,20.11,%,1,3000000 satır,kanit/bolumleme_olcum.txt,anahtar = 1
+2026-11-19,bölümleme adayı urun_id,8 kovada en dolu ÷ ortalama,2.16,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,"pmod(hash,8)"
+2026-11-19,bölümleme adayı tur,farklı anahtar sayısı,4,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,
+2026-11-19,bölümleme adayı tur,en büyük anahtarın payı,89.95,%,1,3000000 satır,kanit/bolumleme_olcum.txt,anahtar = satis
+2026-11-19,bölümleme adayı tur,8 kovada en dolu ÷ ortalama,7.52,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,"pmod(hash,8)"
+2026-11-19,"bölümleme adayı (magaza_id, urun_id)",farklı anahtar sayısı,10245,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,
+2026-11-19,"bölümleme adayı (magaza_id, urun_id)",en büyük anahtarın payı,2.16,%,1,3000000 satır,kanit/bolumleme_olcum.txt,"anahtar = 13, 1"
+2026-11-19,"bölümleme adayı (magaza_id, urun_id)",8 kovada en dolu ÷ ortalama,1.38,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,"pmod(hash,8)"
+2026-11-19,"bölümleme adayı (tarih, magaza_id)",farklı anahtar sayısı,294,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,
+2026-11-19,"bölümleme adayı (tarih, magaza_id)",en büyük anahtarın payı,1.12,%,1,3000000 satır,kanit/bolumleme_olcum.txt,"anahtar = 2026-11-13, 13"
+2026-11-19,"bölümleme adayı (tarih, magaza_id)",8 kovada en dolu ÷ ortalama,1.15,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,"pmod(hash,8)"
+2026-11-19,Kafka benzetimi urun_id,8 bölümde en dolu ÷ ortalama,2.10,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,crc32 mod 8
+2026-11-19,Kafka benzetimi urun_id,urun_id 1'in toplamdaki payı,20.11,%,1,3000000 satır,kanit/bolumleme_olcum.txt,bölüm 7
+2026-11-19,tuzlama urun_id N=4,8 kovada en dolu ÷ ortalama,1.15,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,crc32(urun_id_tuz) mod 8
+2026-11-19,tuzlama urun_id N=8,8 kovada en dolu ÷ ortalama,1.00,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,crc32(urun_id_tuz) mod 8
+2026-11-19,seçici tuzlama urun_id 1-3 N=8,8 kovada en dolu ÷ ortalama,1.18,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,
+2026-11-19,"bileşik anahtar (urun_id, magaza_id)",8 kovada en dolu ÷ ortalama,1.15,kat,1,3000000 satır,kanit/bolumleme_olcum.txt,crc32 mod 8
+2026-11-19,groupBy urun_id düz,süre,0.35,s,1,3000000 satır,kanit/bolumleme_olcum.txt,"önbellekteki veri, 1 kez"
+2026-11-19,groupBy urun_id tuzlu iki aşamalı,süre,0.40,s,1,3000000 satır,kanit/bolumleme_olcum.txt,"önbellekteki veri, 1 kez"
+2026-11-19,S3 düzeni tarih,dosya sayısı,14,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni tarih,ortalama dosya boyutu,2178379,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni tarih,toplam boyut,30497305,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni tarih,yazma süresi,4.5,s,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni magaza_id,dosya sayısı,294,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni magaza_id,ortalama dosya boyutu,125631,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni magaza_id,toplam boyut,36935439,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni magaza_id,yazma süresi,8.6,s,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id,dosya sayısı,7014,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id,ortalama dosya boyutu,7089,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id,toplam boyut,49724654,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id,yazma süresi,68.7,s,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id + repartition,dosya sayısı,501,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id + repartition,ortalama dosya boyutu,70598,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id + repartition,toplam boyut,35369421,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,S3 düzeni urun_id + repartition,yazma süresi,7.5,s,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,"S3 düzeni tarih, magaza_id",dosya sayısı,294,adet,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,"S3 düzeni tarih, magaza_id",ortalama dosya boyutu,124981,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,"S3 düzeni tarih, magaza_id",toplam boyut,36744403,bayt,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,"S3 düzeni tarih, magaza_id",yazma süresi,5.3,s,1,3000000 satır,kanit/bolumleme_olcum.txt,Parquet zstd
+2026-11-19,ham JSONL (S3),birebir tekrar eden olay,5877,adet,1,3000000 satır,kanit/kirli_tekrar_sayim.txt,
+2026-11-19,ham JSONL (S3),fazladan (tekrar) satır,5877,adet,1,3000000 satır,kanit/kirli_tekrar_sayim.txt,üretici: içinde 5.877 tekrar
+2026-11-19,ham JSONL (S3),tekrar oranı,0.196,%,1,3000000 satır,kanit/kirli_tekrar_sayim.txt,
+2026-11-19,ham JSONL (S3),kirli satır (en az bir alan eksik/null),6205,adet,1,3000000 satır,kanit/kirli_tekrar_sayim.txt,
+2026-11-19,ham JSONL (S3),kirli satır oranı,0.207,%,1,3000000 satır,kanit/kirli_tekrar_sayim.txt,
+2026-11-19,ham JSONL (S3),eksik alan (anahtar yok) toplamı,3155,adet,1,3000000 satır,kanit/kirli_tekrar_sayim.txt,
+2026-11-19,ham JSONL (S3),null değer toplamı,3050,adet,1,3000000 satır,kanit/kirli_tekrar_sayim.txt,
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek acik,işin toplam süresi (SparkSession dahil),32.9,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.1,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is,Parquet zstd yazma süresi,4.4,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek kapali,işin toplam süresi (SparkSession dahil),102.7,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.1,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek kapali
+2026-11-19,toplu_is,Parquet zstd yazma süresi,9.0,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek kapali
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek kapali,işin toplam süresi (SparkSession dahil),101.2,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.1,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek kapali
+2026-11-19,toplu_is,Parquet zstd yazma süresi,8.9,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek kapali
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek kapali,işin toplam süresi (SparkSession dahil),96.5,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.1,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek kapali
+2026-11-19,toplu_is,Parquet zstd yazma süresi,8.3,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek kapali
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek acik,işin toplam süresi (SparkSession dahil),29.0,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.0,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is,Parquet zstd yazma süresi,4.4,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek acik,işin toplam süresi (SparkSession dahil),28.8,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.0,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is,Parquet zstd yazma süresi,5.3,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek acik,işin toplam süresi (SparkSession dahil),33.0,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.0,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is,Parquet zstd yazma süresi,7.5,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is --onbellek kapali,işin toplam süresi ortalaması,100.1,s,3,3000000 ham satır,kanit/performans.txt,102.7 / 101.2 / 96.5
+2026-11-19,toplu_is --onbellek acik,işin toplam süresi ortalaması,30.3,s,3,3000000 ham satır,kanit/performans.txt,29.0 / 28.8 / 33.0 · 3.31 kat hızlı
+2026-11-19,toplu_is temizleme,atılan tekrar satır,5877,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,karantinaya ayrılan satır,3082,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,birim_fiyat doldurulan satır,1015,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,magaza_id'siz tutulan satır,1061,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is temizleme,temiz satır,2991041,adet,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is çarpıklık,en büyük anahtarın payı (urun_id=1),20.11,%,1,2991041 temiz satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is --onbellek acik,işin toplam süresi (SparkSession dahil),31.3,s,1,3000000 ham satır,kanit/toplu_is_calisma.txt,
+2026-11-19,toplu_is,ham okuma + sayım süresi,2.1,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,toplu_is,Parquet zstd yazma süresi,5.0,s,1,3000000 satır,kanit/toplu_is_calisma.txt,--onbellek acik
+2026-11-19,MongoDB (a) kritik stok,yanıt süresi p50,0.082,ms,1000,"stok 500 belge, eşik 20",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (a) kritik stok,yanıt süresi p95,0.109,ms,1000,"stok 500 belge, eşik 20",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (a) kritik stok,yanıt süresi p99,0.158,ms,1000,"stok 500 belge, eşik 20",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (a) kritik stok,yanıt süresi en büyük,0.445,ms,1000,"stok 500 belge, eşik 20",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (a') kritik stok, dönem başı (indekssiz)",yanıt süresi p50,0.126,ms,1000,"stok 500 belge, indekssiz alan",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (a') kritik stok, dönem başı (indekssiz)",yanıt süresi p95,0.145,ms,1000,"stok 500 belge, indekssiz alan",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (a') kritik stok, dönem başı (indekssiz)",yanıt süresi p99,0.154,ms,1000,"stok 500 belge, indekssiz alan",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (a') kritik stok, dönem başı (indekssiz)",yanıt süresi en büyük,0.170,ms,1000,"stok 500 belge, indekssiz alan",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (b) tek ürün stoğu,yanıt süresi p50,0.074,ms,1000,"stok 500 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (b) tek ürün stoğu,yanıt süresi p95,0.089,ms,1000,"stok 500 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (b) tek ürün stoğu,yanıt süresi p99,0.105,ms,1000,"stok 500 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (b) tek ürün stoğu,yanıt süresi en büyük,0.166,ms,1000,"stok 500 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (c) mağaza cirosu, 20 mağaza sıralı",yanıt süresi p50,0.097,ms,1000,magaza_satis 20 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (c) mağaza cirosu, 20 mağaza sıralı",yanıt süresi p95,0.110,ms,1000,magaza_satis 20 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (c) mağaza cirosu, 20 mağaza sıralı",yanıt süresi p99,0.117,ms,1000,magaza_satis 20 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (c) mağaza cirosu, 20 mağaza sıralı",yanıt süresi en büyük,0.142,ms,1000,magaza_satis 20 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (c') tek mağaza cirosu,yanıt süresi p50,0.074,ms,1000,"magaza_satis 20 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (c') tek mağaza cirosu,yanıt süresi p95,0.086,ms,1000,"magaza_satis 20 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (c') tek mağaza cirosu,yanıt süresi p99,0.097,ms,1000,"magaza_satis 20 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (c') tek mağaza cirosu,yanıt süresi en büyük,0.108,ms,1000,"magaza_satis 20 belge, _id ile",kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (d) en çok satan 10 ürün,yanıt süresi p50,0.086,ms,1000,urun_satis 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (d) en çok satan 10 ürün,yanıt süresi p95,0.099,ms,1000,urun_satis 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (d) en çok satan 10 ürün,yanıt süresi p99,0.107,ms,1000,urun_satis 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB (d) en çok satan 10 ürün,yanıt süresi en büyük,0.124,ms,1000,urun_satis 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e1) stok + kategori, gömülü",yanıt süresi p50,0.074,ms,1000,stok 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e1) stok + kategori, gömülü",yanıt süresi p95,0.086,ms,1000,stok 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e1) stok + kategori, gömülü",yanıt süresi p99,0.095,ms,1000,stok 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e1) stok + kategori, gömülü",yanıt süresi en büyük,0.108,ms,1000,stok 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e2) stok + kategori, $lookup",yanıt süresi p50,0.093,ms,1000,stok 500 + urunler 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e2) stok + kategori, $lookup",yanıt süresi p95,0.108,ms,1000,stok 500 + urunler 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e2) stok + kategori, $lookup",yanıt süresi p99,0.121,ms,1000,stok 500 + urunler 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,"MongoDB (e2) stok + kategori, $lookup",yanıt süresi en büyük,0.146,ms,1000,stok 500 + urunler 500 belge,kanit/mongodb_sorgular.txt,"araclar kapsayıcısından, aynı bilgisayar"
+2026-11-19,MongoDB 7.0.48,bağlantı ping süresi (araclar → mongo),1.40,ms,1,—,kanit/mongodb_kurulum.txt,ilk bağlantı testi
+2026-11-19,Delta satis_z7_gun,sürüm 0 satır (son gün hariç),2808632,adet,1,2991041 temiz satır,kanit/delta_yeni_gun.txt,
+2026-11-19,Delta satis_z7_gun,sürüm 1 satır (son gün append),2991041,adet,1,2991041 temiz satır,kanit/delta_yeni_gun.txt,fark 182409 = kaynaktaki 2026-11-18 satırı
+2026-11-19,Delta satis_z7,hatalı append sonrası satır (sürüm 1),3173450,adet,1,2991041 temiz satır,kanit/delta_surumler.txt,RESTORE ile sürüm 2 = 2991041
+2026-11-19,kesme deneyi Delta,kill -9 sonrası okunan satır,2991041,adet,1,6 × temiz veri üzerine yazma kesildi,kanit/kesme_deneyi_delta.txt,sürüm 0 aynen okundu; yeni commit yok
+2026-11-19,kesme deneyi Delta,kill -9 sonrası yetim (commit edilmemiş) dosya,38,adet,1,76 dosyanın 38'i,kanit/kesme_deneyi_delta.txt,VACUUM DRY RUN da 38 listeledi
+2026-11-19,kesme deneyi Parquet,kill -9 sonrası kalıcı .parquet dosyası,0,adet,1,önceki 38 dosya silinmiş; 103 dosya _temporary altında,kanit/kesme_deneyi_parquet.txt,okuma HATA: UNABLE_TO_INFER_SCHEMA
+2026-11-19,kesme deneyi,başlatma → kill süresi (Delta / Parquet),13 / 12,s,1,—,kanit/kesme_deneyi_*.txt,12:38:15→12:38:28 · 12:38:29→12:38:41
+2026-11-20,Kafka satislar (3 bölüm),üretici 320 olay/sn × 60 sn: gönderilen / Kafka mesajı,19200 / 19238,olay / mesaj,1,60 sn,kanit/kafka_olcum_p3.txt,fazladan 38 = üreticinin bilerek gönderdiği tekrar; duvar saati 59.6 sn
+2026-11-20,Kafka satislar (3 bölüm),üretici 640 olay/sn × 60 sn: gönderilen / Kafka mesajı,38400 / 38476,olay / mesaj,1,60 sn,kanit/kafka_olcum_p3.txt,fazladan 76; duvar saati 59.9 sn
+2026-11-20,Kafka satislar (3 bölüm),tüketici grubu gecikmesi (lag) üretim bitince (320 ve 640 olay/sn),0,mesaj,2,her bölümde,kanit/kafka_olcum_p3.txt,kafka-consumer-groups --describe
+2026-11-20,Kafka satislar (3 bölüm),tek tüketici en yüksek okuma hızı,17945.9,mesaj/sn,1,57714 mesaj,kanit/kafka_olcum_p3.txt,kafka-consumer-perf-test; 2.65 MB/sn; 3.1 sn rebalance dahil
+2026-11-20,Kafka satislar (6 bölüm),tek tüketici en yüksek okuma hızı,18024.4,mesaj/sn,1,57714 mesaj,kanit/kafka_olcum_p6.txt,kafka-consumer-perf-test; 2.66 MB/sn
+2026-11-20,Kafka satislar (6 bölüm),tüketici grubu gecikmesi (lag) üretim bitince (320 ve 640 olay/sn),0,mesaj,2,her bölümde,kanit/kafka_olcum_p6.txt,
+2026-11-20,Kafka satislar,en dolu bölüm payı 3 bölüm / 6 bölüm (gerçek),41.21 / 27.59,%,1,57714 mesaj,kanit/kafka_bolum_benzetim_p6.txt,urun_id 1 = %20.17 (taban)
+2026-11-20,Kafka satislar,en dolu ÷ ortalama 3 bölüm / 6 bölüm (gerçek),1.24 / 1.66,kat,1,57714 mesaj,kanit/kafka_bolum_benzetim_p6.txt,crc32(anahtar) mod N benzetimi gerçekle tuttu
+2026-11-20,Spark akış watermark deneyi %5 geç,ciro W=25 dk watermark dışı atılan,85 (%0.60),olay,1,14109 ciroya uygun tekil olay,kanit/watermark-deneyi.csv,gecikmesi > 25 dk olan olay 108; kart sınırı %1
+2026-11-20,Spark akış watermark deneyi %5 geç,ciro W=2 dk watermark dışı atılan,590 (%4.18),olay,1,14109 ciroya uygun tekil olay,kanit/watermark-deneyi.csv,gecikmesi > 2 dk olan olay 676
+2026-11-20,Spark akış watermark deneyi %30 geç,ciro W=25 dk watermark dışı atılan,517 (%3.67),olay,1,14087 ciroya uygun tekil olay,kanit/watermark-deneyi.csv,gecikmesi > 25 dk olan olay 703
+2026-11-20,Spark akış watermark deneyi %30 geç,ciro W=2 dk watermark dışı atılan,3475 (%24.67),olay,1,14087 ciroya uygun tekil olay,kanit/watermark-deneyi.csv,gecikmesi > 2 dk olan olay 4035
+2026-11-20,Spark akış stok tekrar ayıklaması,tekrar ayıklanan kopya (%5 / %30 geç deneyi),32 / 27,mesaj,2,15032 / 15027 Kafka mesajı,kanit/watermark_wm05_ozet.txt,Kafka'daki fazladan kopya sayısıyla birebir; watermark dışı 0
+2026-11-20,Spark akış yeniden başlatma (kill -9),kayıp / iki kez yazılan olay (defter),0 / 0,olay,1,18036 Kafka mesajı / 17982 geçerli tekil,kanit/yeniden-baslatma-deneyi.txt,yarıda kalan yığın: defter 15 ve stok 13; stok doğru = defter = akış = 132621
+2026-11-20,Spark akış yeniden işletme (yeni checkpoint),Delta append karantina satırı önce / sonra,18 / 36,satır,1,18036 Kafka mesajı,kanit/yeniden-baslatma-deneyi.txt,düzeltildi: MERGE ile 55 / 55 (deney-tepe)
+2026-11-20,Spark akış tepe yük 320 olay/sn,stok sorgusu yığın süresi medyan / en çok,13.8 / 17.7,s,7,57706 mesaj (en büyük yığın 9619),analiz/cikti/tepe_ilerleme.jsonl,tetik 30 sn; 5 sorgu aynı uygulamada
+2026-11-20,Spark akış tepe yük 320 olay/sn,stok uyarı gecikmesi (son olayın Kafka zamanı → stok_canli yazımı) medyan / p95 / p99 / en çok,10.8 / 26.3 / 32.3 / 37.0,s,1,3252 (ürün; yığın) güncellemesi,analiz/cikti/tepe_gecikme.txt,yığının ilk olayı için +tetik (30 sn); kart sınırı 120 sn
+2026-11-20,Spark akış tepe yük 320 olay/sn,kayıp / iki kez (defter) ve stok farkı,0 / 0 / 0 ürün,olay,1,57545 geçerli tekil olay,analiz/cikti/tepe_dogrula_1.txt,toplam stok 288601
+2026-11-20,tekrar etkisi (deney-tepe),tekrar ayıklanmasaydı stoğu farklı ürün / toplam fark / mutlak fark,51 / 631 / 1091,ürün / adet / adet,1,57706 mesaj (106 kopya),kanit/tekrar-etkisi.txt,en büyük fark ürün 5: +194
+2026-11-20,uretici.py tekrarlanabilirlik,iki ayrı çalıştırmada aynı siparis_id'li olaylardan olay_zamani dışı alanları aynı olan,14997 / 14997,olay,1,deney-wm-05 ↔ deney-yb,kanit/uretici_tekrarlanabilirlik.txt,olay_zamani aynı olan 0
+2026-11-20,MongoDB stok_canli (akış),yeniden işletme (yeni checkpoint) sonrası değeri değişen belge,0 / 449,belge,1,6014 Kafka mesajı (deney-mongo),kanit/yeniden-baslatma-deneyi.txt,kritik_stok 0/1 · magaza_saatlik_ciro 0/40 değişti
+2026-11-20,MongoDB stok_canli (akış),Kafka'dan hesaplanan doğru stoktan farklı ürün,0 / 449,ürün,2,6014 Kafka mesajı,analiz/cikti/mongo_dogrula_2.txt,toplam stok 80548 (iki çalıştırmadan sonra da)
+2026-11-20,ham JSONL (S3) · Z10,"eksik kayıt (anahtar yok), toplam",3155,satır,1,3.000.000 satır,kanit/veri_kalitesi_sayim.txt,alan başına: siparis_id 510 · magaza_id 568 · urun_id 539 · adet 496 · birim_fiyat 502 · tur 540 · olay_zamani 0
+2026-11-20,ham JSONL (S3) · Z10,"boş alan (null), toplam",3050,satır,1,3.000.000 satır,kanit/veri_kalitesi_sayim.txt,alan başına: siparis_id 526 · magaza_id 497 · urun_id 485 · adet 499 · birim_fiyat 513 · tur 530 · olay_zamani 0
+2026-11-20,ham JSONL (S3) · Z10,birebir tekrar (fazladan kopya),5877,satır,2,3.000.000 satır,kanit/veri_kalitesi_sayim.txt,"%0,196 · 2026-11-19 sayımıyla (kanit/kirli_tekrar_sayim.txt) aynı"
+2026-11-20,toplu_is.py temizleme · Z10,akıbet: temiz / tekrar silindi / karantina,2991041 / 5877 / 3082,satır,1,3.000.000 satır,kanit/veri_kalitesi_sayim.txt,betikle yeniden uygulandı; islenmis/satis ve satis_karantina DuckDB sayımıyla AYNI
+2026-11-20,toplu_is.py temizleme · Z10,düzeltilen birim_fiyat / tutulan magaza_id boş / tutulan siparis_id boş,1015 / 1061 / 1035,satır,1,2.991.041 temiz satır,kanit/veri_kalitesi_sayim.txt,
+2026-11-20,ham JSONL (S3) · Z10,aynı içerik farklı siparis_id (meşru ayrı satış),4,grup,1,2.991.041 temiz satır,kanit/veri_kalitesi_sayim.txt,içerikle ayıklama bunları silerdi
+2026-11-20,Kafka satislar · Z10,mesaj / fazladan kopya / kirli / karantina kuralına takılan,69740 / 140 / 122 / 69,mesaj,1,69.740 mesaj (2026-11-20 12:15 UTC),kanit/veri_kalitesi_sayim.txt,
+2026-11-20,Kafka satislar · Z10,aynı siparis_id farklı içerik / aynı içerik farklı siparis_id,19174 / 1066,siparis_id / grup,1,69.740 mesaj,kanit/veri_kalitesi_sayim.txt,siparis_id her üretici çalıştırmasında sıfırlanıyor
+2026-11-20,akış stoğu (MongoDB bsm461_canli) · Z10,negatif stoklu / kritik ürün · en düşük stok,31 / 53 · -199,ürün,1,500 ürün,docs/veri_kalitesi.md §4,Z9 canlı demodan sonra
+2026-11-20,Kafka kesintisi · Z11-A,kesinti süresi (stop → sağlıklı),84,sn,1,"deney-kirilma, 40 olay/sn",kanit/kirilma-deneyi-kafka.txt,12:18:57–12:20:22 UTC
+2026-11-20,Kafka kesintisi · Z11-A,Kafka yokken başlayan mikro-yığının süresi,78.3,sn,1,tetik 10 sn,kanit/kirilma-deneyi-kafka.txt,normal 2–8 sn; iş çökmedi
+2026-11-20,Kafka kesintisi · Z11-A,kesinti sonrası ilk yığındaki birikmiş satır,3246,satır,1,,kanit/kirilma-deneyi-kafka.txt,"4,0 sn'de işlendi"
+2026-11-20,Kafka kesintisi · Z11-A,üretici gönderilen / Kafka mesaj / defter (geçerli tekil),9600 / 9619 / 9588,olay,1,,kanit/kirilma-deneyi-kafka.txt,kayıp 0 · iki kez 0 · stok ve MongoDB farkı 0 ürün
+2026-11-20,S3 kesintisi · Z11-B,S3 yokken Spark okuma turunun süresi,103.0,sn,1,3.000.000 satır ham JSON,kanit/kirilma-deneyi-s3.txt,"hata vermedi, S3 dönünce başarılı bitti; normal tur 0,8–1,0 sn"
+2026-11-20,S3 kesintisi · Z11-B,S3 yokken DuckDB okumasının hata vermesi,0.1,sn,1,islenmis/satis,kanit/kirilma-deneyi-s3.txt,IOException: Could not establish connection
+2026-11-20,S3 kesintisi · Z11-B,kesinti süresi (stop → sağlıklı),86,sn,1,,kanit/kirilma-deneyi-s3.txt,
+2026-11-20,olay hızı · Z11-C,üreticinin gerçek hızı (istenen 3000/sn),2748,olay/sn,2,360.000 olay / 131 sn,kanit/kirilma-deneyi-hiz.txt,tek Python süreci darboğaz
+2026-11-20,olay hızı · Z11-C,en uzun mikro-yığın / en yüksek işleme hızı,"6,8 sn / 25211",sn / olay/sn,1,"yığın başına ≤ 87.180 satır, tetik 30 sn",kanit/kirilma-deneyi-hiz.csv,"tetik hiç aşılmadı; kayıp 0, iki kez 0"
+2026-11-20,olay hızı · Z11-C,spark kapsayıcısı bellek (en yüksek örnek),1.947,GiB,6,2.750 olay/sn,kanit/kirilma-deneyi-hiz.txt,"docker stats, 20 sn'de bir"
+2026-11-20,olay hızı · Z11-C,konu yokken başlayan akış işi,çöktü 1 sn'de,—,1,deney-hiz,kanit/kirilma-deneyi-hiz-deneme1.txt,UnknownTopicOrPartition → 3 sorgu terminated

@@ -1,0 +1,86 @@
+YENİDEN BAŞLATMA DENEYİ — Z8 (grup B231210383, şablon satis) · 2026-11-20 (saatler UTC)
+Betik: analiz/yeniden_baslatma_deneyi.sh · Doğrulama: is/akis_dogrula.py (Kafka'yı TOPLU okuyup "doğru cevabı" hesaplar)
+Ham çıktılar: analiz/cikti/yb_deney.log, yb_is_1.log, yb_is_2.log, yb_ilerleme_1/2.jsonl, yb_dogrula.txt,
+              yb_tekrar_dogrula.txt, yb_tekrar_gecmis.txt, tepe_dogrula_1/2.txt, tepe_tekrar_gecmis.txt
+
+A) KILL -9 VE CHECKPOINT'TEN DEVAM (konu deney-yb, 6 bölüm; çıktı: Delta; tetik 10 sn)
+[08:36:39] akış işi 1 başladı (--cikti delta, etiket yb)
+[08:36:45] üretici başladı: 50 olay/sn, 360 sn
+[08:39:15] akış işi kill -9 ile öldürüldü (SparkSubmit JVM 13945 + Python 14012; zarif kapanış yok)
+           Checkpoint durumu öldürüldükten hemen sonra (offsets/ = planlanan yığın, commits/ = biten yığın):
+             karantina    son offsets 15 · son commits 15
+             defter       son offsets 15 · son commits 14  ← YARIDA KALAN YIĞIN
+             stok         son offsets 13 · son commits 12  ← YARIDA KALAN YIĞIN
+             ciro_gecici  son offsets 15 · son commits 14  ← YARIDA KALAN YIĞIN
+             ciro_kesin   son offsets 15 · son commits 14  ← YARIDA KALAN YIĞIN
+[08:39:48] akış işi 2 AYNI checkpoint'le başladı (üretici bu sırada çalışmaya devam ediyordu, 33 sn kesinti)
+           İlk yığınlar: defter 15 (502 satır), stok 13 (451 satır) → yarıda kalan yığınlar AYNI offset aralığıyla
+           yeniden çalıştı (Spark, offsets/ günlüğündeki aralığı yeniden kullanır).
+[08:42:45] üretici bitti: "✓ toplam 18.000 olay"
+[08:45:26] akış işi 2 durdu (--sure 330). Son: tüm sorgularda offsets = commits (defter 34/34, stok 30/30).
+
+Sonuç (is/akis_dogrula.py --konu deney-yb --etiket yb):
+  Kafka              : mesaj 18.036 · farklı olay_id 18.000 · fazladan kopya 36 · geçerli tekil olay 17.982 · kurala uymayan 18
+  Defter (Delta)     : satır 17.982 · farklı olay_id 17.982 · iki kez olan 0 · KAYIP 0 · fazladan 0
+  Stok, 497 ürün     : toplam stok doğru 132.621 / defterden yeniden hesaplanan 132.621 / akışın yazdığı (stok_canli) 132.621
+                       doğru ≠ defter: 0 ürün · doğru ≠ akış: 0 ürün
+  Karantina          : 18 satır = Kafka'daki kurala uymayan 18 mesaj
+  Defterin Delta geçmişi: yığın 14 → v14 (08:39:08, 500 satır). Yığın 15'in MERGE'ü öldürülmeden önce commit
+                       OLMAMIŞ; yeniden başlayınca v15 (08:40:01, 499 satır) olarak bir kez yazıldı.
+  → Kayıp 0, tekrar 0. Stok = açılış + defter toplamı = akış çıktısı, ürün ürün aynı.
+
+B) AYNI VERİYİ BAŞTAN YENİDEN İŞLETME (idempotent yazma testi)
+   Checkpoint "kaybolmuş" gibi: aynı tablolar, YENİ checkpoint (--checkpoint-etiket yb_tekrar), startingOffsets earliest.
+   Bu, en kötü durum: Spark'ın kendi "hangi yığını yazdım" bilgisi yok, bütün konu (18.036 mesaj) yeniden geliyor.
+   [08:46:24–08:49:02] yeniden işletme: tek yığında 18.036 satır, tekrar ayıklama 36 kopya attı.
+   Defter (MERGE olay_id)       : satır 17.982 → 17.982. Delta'da yeni sürüm YOK (son sürüm v33; eklenecek satır olmadığı için commit edilmedi)
+   stok_canli (MERGE urun_id)   : v30 MERGE, 497 satır güncellendi, AYNI değerlerle → doğru ≠ akış 0 ürün, toplam 132.621
+   ciro_gecici (MERGE _id)      : v34 MERGE, 20 satır güncellendi, satır sayısı 20 kaldı
+   akis_karantina (o sürümde düz Delta append): satır 18 → 36 (v35 STREAMING UPDATE, 18 satır eklendi), farklı olay_id hâlâ 18
+   → BULGU: Delta'nın akış append çıktısı tekrarı yalnızca checkpoint ile (yığın numarası) önlüyor. Checkpoint yenilenince
+     aynı satırları ikinci kez ekledi. MERGE ile yazan çıktılar etkilenmedi.
+   → DÜZELTME: karantina ve ciro_kesin de "yoksa ekle" MERGE'üne çevrildi (is/stok_guncelle.py, _delta_ekle_yoksa).
+
+C) DÜZELTMEDEN SONRA TEPE YÜKTE TEKRAR (konu deney-tepe, 320 olay/sn × 180 sn, tetik 30 sn)
+   Kafka: mesaj 57.706 · farklı 57.600 · fazladan kopya 106 · geçerli tekil 57.545 · kurala uymayan 55
+   1. çalıştırma : defter 57.545 (kayıp 0, iki kez 0) · stok doğru = defter = akış = 288.601 (500 ürün, fark 0) · karantina 55
+   Yeniden işletme (yeni checkpoint tepe_tekrar, earliest):
+     defter 57.545 (yeni Delta sürümü yok) · stok_canli v7: 500 satır aynı değerlerle güncellendi, fark 0 ·
+     karantina 55 → 55 (yeni sürüm yok)
+   → Bütün Delta çıktıları artık checkpoint'ten bağımsız olarak idempotent.
+
+D) NE KANITLANMADI / SINIRLAR
+   • A–C deneylerinde MongoDB yoktu (bağlayıcı o sırada indirilmemişti). MongoDB ayrıca F'de sınandı.
+   • ciro_kesin (1 saatlik pencere, W = 25 dk) deneyler sırasında hiç satır üretmedi: pencere ancak bitişinden 25 dk
+     sonra kapanıyor; deneyler 6–9 dk sürdü. Mekanizma ayrıca KÜÇÜLTÜLMÜŞ ayarla gösterildi (E).
+
+E) KESİN CİRO SATIRLARI (mekanizma gösterimi; --ciro-pencere "1 minute" --ciro-watermark "1 minute", etiket kesin_demo)
+   deney-tepe konusu baştan işlendi (75 sn). analiz/ciro_karsilastir.py → analiz/cikti/kesin_demo_karsilastir.txt:
+     kesin tablo (magaza_saatlik_ciro): 594 satır, 594 farklı (magaza_id, pencere), pencereler 08:21–08:51
+     geçici tablo: 634 satır (henüz kapanmamış 08:52–08:53 pencereleri de var)
+     kesin ≠ geçici: 0 pencere · olay sayısı kesin 22.410 = Kafka'daki doğru 22.410
+   Uyarı: bütün konu TEK yığında geldiği için bu çalıştırmada hiçbir olay watermark'a takılmadı (watermark ilk yığından
+   sonra ilerler). Geç olayların atılması watermark deneyinde ölçüldü (kanit/watermark-deneyi.csv).
+   • Kafka tek broker, RF = 1: broker diski kaybolursa hiçbir checkpoint veriyi geri getiremez (kit sadeleştirmesi).
+
+F) MONGODB: YENİDEN İŞLETMEDE STOK DEĞİŞMİYOR MU? (konu deney-mongo, 6 bölüm; Omer'in onayıyla bağlayıcı indirildi:
+   mongo-spark-connector_2.12 10.4.1 + mongodb-driver-sync/core, bson 5.1.4; --cikti tam, db bsm461_deney)
+   Veri: üretici 100 olay/sn × 60 sn → "✓ toplam 6.000 olay"; Kafka 6.014 mesaj (14 kopya), geçerli tekil 5.990, kurala uymayan 10.
+   1. çalıştırma (checkpoint mongo, 90 sn) → is/akis_dogrula.py:
+      defter 5.990 (kayıp 0, iki kez 0) · stok doğru = defter = Delta = 80.548 (449 ürün, fark 0)
+      MONGODB bsm461_deney.stok_canli: 449 ürün · doğru ≠ mongo 0 ürün · toplam stok 80.548
+      Anlık görüntü (analiz/mongo_anlik.py, belgelerin değerlerinin SHA-256 özeti):
+        stok_canli 449 belge (özet 611cea52d5c25355, toplam guncel_stok 80.548)
+        kritik_stok 1 belge (ürün 23 = −1, kritik=true)
+        magaza_saatlik_ciro 40 belge (20 mağaza × 2 saat; toplam brut_ciro 19.252.774,45)
+   2. çalıştırma: AYNI veri, YENİ checkpoint (mongo_tekrar), earliest → bütün 6.014 mesaj ikinci kez işlendi ve
+      MongoDB'ye ikinci kez yazıldı.
+      KARŞILAŞTIRMA stok_canli: önce 449 / sonra 449 belge · değeri farklı belge 0 (özet yine 611cea52d5c25355)
+      KARŞILAŞTIRMA kritik_stok: önce 1 / sonra 1 · değeri farklı 0
+      KARŞILAŞTIRMA magaza_saatlik_ciro: önce 40 / sonra 40 · değeri farklı 0
+      Doğrulama tekrar: doğru ≠ mongo 0 ürün, toplam 80.548; defter 5.990 (değişmedi).
+   → Aynı olaylar ikinci kez işlendiğinde MongoDB'deki stok DEĞİŞMEDİ. Nedeni: belgeye "stok −= adet" (artırımlı) değil,
+     mutlak guncel_stok yazılıyor ve _id = urun_id ile bütünüyle değiştiriliyor (replace + upsert).
+   Not: Artırımlı ($inc) yazılsaydı her yeniden işletme ürünün net hareketini bir kez daha eklerdi. Bu bir hesaptır,
+   artırımlı yazma denenmedi.
+   Ham çıktılar: analiz/cikti/mongo_is_1.log, mongo_is_2.log, mongo_dogrula_1/2.txt, mongo_once.txt, mongo_sonra.txt

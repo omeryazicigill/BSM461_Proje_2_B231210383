@@ -1,0 +1,13 @@
+# Performans: --onbellek kapali × 3, sonra acik × 3 · aynı veri (3.000.000 ham satır) · 2026-11-19T12:17:45Z
+kapali çalışma 1: TOPLAM İŞ SÜRESİ (--onbellek kapali): 102.7 s · duvar saati (spark-submit dahil) 105 s · exit=0
+kapali çalışma 2: TOPLAM İŞ SÜRESİ (--onbellek kapali): 101.2 s · duvar saati (spark-submit dahil) 102 s · exit=0
+kapali çalışma 3: TOPLAM İŞ SÜRESİ (--onbellek kapali): 96.5 s · duvar saati (spark-submit dahil) 98 s · exit=0
+acik çalışma 1: TOPLAM İŞ SÜRESİ (--onbellek acik): 29.0 s · duvar saati (spark-submit dahil) 31 s · exit=0
+acik çalışma 2: TOPLAM İŞ SÜRESİ (--onbellek acik): 28.8 s · duvar saati (spark-submit dahil) 30 s · exit=0
+acik çalışma 3: TOPLAM İŞ SÜRESİ (--onbellek acik): 33.0 s · duvar saati (spark-submit dahil) 35 s · exit=0
+
+ÖZET (aynı veri, aynı bayraklar, yalnız --onbellek farklı):
+  kapali ortalama: (102.7 + 101.2 + 96.5) / 3 = 100.1 s
+  acik   ortalama: (29.0 + 28.8 + 33.0) / 3 = 30.3 s
+  hızlanma: 100.1 / 30.3 = 3.31 kat · süre %69.7 azaldı
+  6 çalışmanın hepsinde temizleme sayıları ve sonuçlar aynı (ham 3.000.000 = temiz 2.991.041 + tekrar 5.877 + karantina 3.082)

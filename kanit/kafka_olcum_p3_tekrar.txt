@@ -1,0 +1,38 @@
+════ hız 320 olay/sn · 60 sn · tüketici grubu olcum-p6-320 ════
+-- önce (bölüm:son_offset)
+satislar:0:13851
+satislar:1:23786
+satislar:2:20077
+  16.000 olay gönderildi
+✓ toplam 19.200 olay
+-- üretici duvar saati süresi: 59.6 sn
+-- sonra (bölüm:son_offset)
+satislar:0:18459
+satislar:1:31687
+satislar:2:26806
+-- tüketici grubu gecikmesi (üretim bittikten ~3 sn sonra)
+    
+satislar 0 18459 18459 0
+satislar 1 31687 31687 0
+satislar 2 26806 26806 0
+════ hız 640 olay/sn · 60 sn · tüketici grubu olcum-p6-640 ════
+-- önce (bölüm:son_offset)
+satislar:0:18459
+satislar:1:31687
+satislar:2:26806
+  32.000 olay gönderildi
+✓ toplam 38.400 olay
+-- üretici duvar saati süresi: 59.8 sn
+-- sonra (bölüm:son_offset)
+satislar:0:27706
+satislar:1:47566
+satislar:2:40156
+-- tüketici grubu gecikmesi (üretim bittikten ~3 sn sonra)
+    
+satislar 0 27706 27706 0
+satislar 1 47566 47566 0
+satislar 2 40156 40156 0
+════ tüketici en yüksek okuma hızı (konunun tamamı, baştan) ════
+konudaki toplam mesaj: 115428
+start.time, end.time, data.consumed.in.MB, MB.sec, data.consumed.in.nMsg, nMsg.sec, rebalance.time.ms, fetch.time.ms, fetch.MB.sec, fetch.nMsg.sec
+2026-11-20 07:57:33:747, 2026-11-20 07:57:36:992, 17.0582, 5.2568, 115428, 35571.0324, 3125, 120, 142.1518, 961900.0000
