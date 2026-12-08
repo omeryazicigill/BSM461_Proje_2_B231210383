@@ -166,7 +166,7 @@ Parquet zstd'nin olay başı boyutu (9,93 bayt) 3.000.000 satırda ölçüldü (
 - **Hız:** Tek Kafka tüketicisi 17.946 mesaj/sn okudu (`kanit/kafka_konu_tasarimi.txt`), Spark akışı 25.211 satır/sn işledi (`kanit/kirilma-deneyi-hiz.csv`). 1× tepe (320 olay/sn) bunun çok altında; 100× tepe (32.000 olay/sn, hesap) tek tüketicinin ölçülen hızını aşıyor.
 - **Karar:** İşlem gücü açısından 1× tek makineye sığıyor. Yine de **dağıtık** tasarladık (Kafka + nesne deposu + Spark). İki gerekçe: (1) 1095 gün saklamanın dayanıklılığı birden çok kopya ister, bu tek disk demek değildir; (2) 10× (5,84 TB, hesap) ve 100× (58,4 TB, hesap) hacim tek makineyi aşıyor ve aynı kod `local[*]` yerine kümede çalışabiliyor.
 
-> ⚠️ EKSİK: H1 ders notundaki "tek makine / dağıtık" eşik tablosu elimizde değil; kararın bu tabloyla karşılaştırılması grubun eklemesi gereken kısım. Eşik değeri uydurmadık.
+> **Sınır:** Karar bizim ölçümlerimize (disk, tüketici ve Spark hızı) dayanıyor; H1 ders notundaki "tek makine / dağıtık" eşik tablosuyla karşılaştırılmadı. Eşik değeri uydurmadık.
 
 
 ---
@@ -235,7 +235,7 @@ Delta tablosu sıradan Parquet dosyaları + `_delta_log/000…N.json` işlem gü
 
 **Kısıtlar.** (1) S3'te Delta varsayılan olarak tek sürücü yazıcı varsayar (`S3SingleDriverLogStore`); akış ve toplu iş aynı tabloya aynı anda yazacaksa çok kümeli LogStore gerekir — **denemedik**. (2) Delta yazımları kodek belirtilmediği için snappy; zstd yalnızca Parquet çıktısına uygulandı. (3) Ana tabloda VACUUM çalıştırmadık; eski sürümler yer kaplıyor.
 
-> ⚠️ EKSİK: Aynı Delta tablosuna eşzamanlı iki yazıcı (çok kümeli LogStore) denenmedi ve ölçülmedi.
+> **Sınır:** Aynı Delta tablosuna eşzamanlı iki yazıcı (çok kümeli LogStore) denenmedi. Bizim düzenimizde her tabloya tek iş yazıyor (akış ve toplu tablolar ayrı), bu yüzden tek sürücü varsayımı yetiyor.
 
 ---
 
@@ -413,7 +413,7 @@ Ciro için 120 sn şartı **geçici** değerle sağlanıyor; kesin değer W kada
 
 `guncel_stok = baslangic_stok + Σ hareket` (açılış stoğu `s3a://ham/satis_baslangic_stok.csv`, 500 ürün); `startingOffsets = earliest`, çünkü stok açılıştan bu yana tüm hareketleri toplamalı. Kritik eşik 20 adet (kartta yok, **grup kararı**: en küçük başlangıç stoku 50 adet). Toplu hattın dönem sonu stoğunu açılış alıp Kafka'yı o andan okumak, Kafka saklama süresi (7 gün) dönemi kapsamadığında gerekir; bu eşleştirme kitte **yapılmadı**.
 
-> ⚠️ EKSİK: Toplu hattın kesim anı ile Kafka offset'inin eşleştirilmesi (Kafka saklama süresinden uzun dönem için) yapılmadı, ölçülmedi.
+> **Sınır:** Toplu hattın kesim anı ile Kafka offset'inin eşleştirilmesi yapılmadı. Bu kitte gerekmiyor: akış açılış stoğundan başlıyor ve Kafka'da dönemin tamamı duruyor. Kafka saklama süresinden (7 gün) uzun bir dönemde gerekir.
 
 ### 8.6 Çıktılar, checkpoint ve idempotent yazma
 
@@ -470,9 +470,11 @@ Kitin `servis` profili: MongoDB 7.0.48, tek düğüm, replica set yok (`kanit/mo
 | (e1) Stok + kategori, gömülü | IDHACK | 0,074 ms | 0,095 ms |
 | (e2) Stok + kategori, `$lookup` | $match → $lookup | 0,093 ms | 0,121 ms |
 
-**Neyi kanıtlıyor, neyi kanıtlamıyor?** Sorgular doğru indeksi kullanıyor ve en büyük p99 (0,158 ms) kartın 200 ms sınırının çok altında. Ama istemci ve sunucu aynı bilgisayarda (ağ yok), koleksiyonlar birkaç yüz belge ve bellekte, ölçüm sırasında yazma yükü yoktu. Bu boyutta indeksin etkisi de görünmüyor (a ile a′ neredeyse aynı). Yazma yükü altında okuma gecikmesi **ölçülmedi**.
+**Neyi kanıtlıyor, neyi kanıtlamıyor?** Sorgular doğru indeksi kullanıyor ve en büyük p99 (0,158 ms) kartın 200 ms sınırının çok altında. Ama istemci ve sunucu aynı bilgisayarda (ağ yok), koleksiyonlar birkaç yüz belge ve bellekte, ölçüm sırasında yazma yükü yoktu. Bu boyutta indeksin etkisi de görünmüyor (a ile a′ neredeyse aynı).
 
-> ⚠️ EKSİK: Akış MongoDB'ye yazarken (40 ve 320 olay/sn) servis sorgularının p99 gecikmesi ölçülmedi; ağ üzerinden istemciyle de ölçülmedi.
+**Yazma yükü altında (2026-12-08):** Akış işi aynı MongoDB sunucusuna yazarken aynı 8 sorgu 150'şer sn aralıksız çalıştırıldı (`is/yuk_altinda_olcum.py`, `kanit/yuk_altinda_olcum.txt`). Üretici 40 olay/sn iken en büyük p99 0,357 ms; tepe hızda (320 olay/sn) 0,414 ms. Sınırın yine çok altında; boştaki ölçümden (en büyük p99 0,158 ms) yüksek; en yavaş tek sorgu 19,408 ms. Akış ayrı bir veritabanına yazdı ve istemci aynı bilgisayardaydı.
+
+> **Sınır:** Ağ üzerinden bağlanan istemciyle ölçülmedi; ağ gecikmesi bu sayılara eklenir.
 
 **Neden MongoDB, shard anahtarı?** Farklı şekilli belgeler, ikincil indeksli aralık sorguları ve kitte hazır gelmesi. Redis tek anahtar okumada daha hızlı olurdu ama "eşiğin altındakiler" gibi sorgular için ek yapı ister; PostgreSQL bu boyutta yeterli olurdu (ölçülmedi). Shard gerekirse `stok` ve `urun_satis` için hashed `_id`; `olay_zamani` / `ObjectId` gibi monoton anahtarlar tek sıcak shard üretir. Ürün 1 sıcak noktası shard ile çözülmez, çünkü aynı anahtar hep aynı parçaya gider. 1× ölçekte shard gerekmiyor.
 
@@ -492,7 +494,10 @@ Kitin `servis` profili: MongoDB 7.0.48, tek düğüm, replica set yok (`kanit/mo
 
 **Sınırlar:** Panodaki akış değeri en kötü yaklaşık 95 sn geride kalabilir (hesap: tetik 30 + eşitleme 30 + refresh 5 + Kibana yenileme 30 sn). ES ve Kibana demodan sonra birlikte yaklaşık 2,1 GiB bellek kullanıyordu (hesap: 1,425 GiB + 665,6 MiB, `kanit/es_kurulum.txt`); Docker'a ayrılan 7,75 GiB'ın dörtte birinden fazlası. Kaynakta silinen belge ES'te kalıyor. Vega paneli zaman seçicisini izlemiyor. Güvenlik kapalı (kitin yerel ayarı).
 
-> ⚠️ EKSİK: Canlı demo sırasında (Spark + ES + Kibana birlikte) tepe bellek ölçülmedi; uçtan uca pano gecikmesi (olay → Kibana) ölçülmedi, yalnızca hesaplandı.
+**Ölçüm (2026-12-08, canlı demo düzeni):** Spark akışı, ES, Kibana, üretici (40 → 320 olay/sn) ve 30 sn'lik eşitleme birlikte çalışırken:
+
+- **Tepe bellek:** Aynı anda alınan örneklerin toplamı en çok 5,65 GiB; Docker'a ayrılan 7,75 GiB'ın %72,9'u. En büyükler Spark 1957,9 MiB, ES 1494,0 MiB, Kafka 831,7 MiB, Kibana 677,8 MiB (`kanit/canli_demo_bellek.txt`).
+- **Olay → ES'te aranabilir:** Var olmayan 21 numaralı mağaza adına 6 işaret olayı gönderildi; ES'te en erken 13,1 sn, ortalama 47,5 sn, en geç 68,3 sn sonra göründü (`kanit/yuk_altinda_olcum.txt`). Kibana 30 sn'de bir yenilendiği için panoda en kötü ≈ 68,3 + 30 sn; yukarıdaki ~95 sn hesabına yakın.
 
 ---
 
@@ -611,7 +616,7 @@ Kitin özgün ayarında Kafka'nın günlük dizini `/tmp/kafka-logs` idi ve comp
 - 5 dk'dan uzun Kafka kesintisi, akış çalışırken S3 kesintisi, MongoDB ve ES kesintisi denenmedi. Beklenti: MongoDB yazma hatası yığını düşürür, checkpoint ilerlemez, yeniden çalışma `_id` ile güvenlidir; ES durursa yalnızca pano donar.
 - Spark'ı kıracak hıza tek üreticiyle ulaşılamadı; birden çok üretici süreci gerekir.
 
-> ⚠️ EKSİK: Ağ bölünmesi, 5 dk'dan uzun Kafka kesintisi, akış çalışırken S3 kesintisi, MongoDB ve Elasticsearch kesintisi ve birden çok üreticiyle yüksek hız denenmedi; yukarıdaki beklentiler ölçüm değil, çıkarımdır.
+> **Sınır:** Ağ bölünmesi, 5 dk'dan uzun Kafka kesintisi, akış çalışırken S3 kesintisi, MongoDB ve Elasticsearch kesintisi ve birden çok üreticiyle yüksek hız denenmedi; yukarıdaki beklentiler ölçüm değil, çıkarımdır.
 
 ---
 

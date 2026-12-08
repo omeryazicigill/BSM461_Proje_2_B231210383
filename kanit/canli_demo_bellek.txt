@@ -1,0 +1,14 @@
+CANLI DEMO TEPE BELLEK — 2026-12-08 11:41–11:53 UTC, analiz/bellek_izle.sh (docker stats ~2 sn'de bir) + analiz/bellek_ozet.py
+Çalışanlar: Kafka, S3, Spark akış işi, MongoDB, araclar (üretici 40 → 320 olay/sn + es_aktar 30 sn döngü), Elasticsearch, Kibana.
+Ayrıntı: kanit/yuk_altinda_olcum.txt. Ham örnekler: kanit/canli_demo_bellek_ham.csv. Docker'a ayrılan bellek 7,75 GiB (7934 MiB).
+
+örnek sayısı 244 · ilk 2026-12-08T11:41:00Z · son 2026-12-08T11:53:28Z
+  bsm461-spark       tepe   1957.9 MiB
+  bsm461-es          tepe   1494.0 MiB
+  bsm461-kafka       tepe    831.7 MiB
+  bsm461-kibana      tepe    677.8 MiB
+  bsm461-s3          tepe    624.2 MiB
+  bsm461-mongo       tepe    272.7 MiB
+  bsm461-araclar     tepe    229.6 MiB
+aynı andaki toplamın tepesi: 5,780.7 MiB = 5.65 GiB (2026-12-08T11:52:52Z) · Docker'a ayrılan 7.75 GiB'ın %72.9'i
+aynı andaki dağılım: bsm461-spark 1948, bsm461-es 1394, bsm461-kafka 817, bsm461-s3 619, bsm461-kibana 594, bsm461-mongo 272, bsm461-araclar 136

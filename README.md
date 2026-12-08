@@ -194,6 +194,17 @@ docker compose exec araclar python is/mongodb_yukle.py
 docker compose exec araclar python is/mongodb_sorgular.py
 ```
 
+Yük altında ölçüm (rapor §9.1 ve §9.2, `kanit/yuk_altinda_olcum.txt`, `kanit/canli_demo_bellek.txt`): akış işi
+(`--konu satislar_yuk --etiket yuk_olcum --mongo-db bsm461_yuk`), üretici (aynı konu, 40 sonra 320 olay/sn) ve
+`analiz/es_aktar.py --yalniz-akis --akis-db bsm461_yuk --dongu 30` çalışırken:
+
+```bash
+analiz/bellek_izle.sh kanit/canli_demo_bellek_ham.csv &      # tepe bellek örnekleri (bitince kill)
+docker compose exec araclar python is/yuk_altinda_olcum.py mongo  --sure 150 --etiket "40 olay/sn"
+docker compose exec araclar python is/yuk_altinda_olcum.py isaret --adet 6 --konu satislar_yuk
+python3 analiz/bellek_ozet.py kanit/canli_demo_bellek_ham.csv 7934
+```
+
 ---
 
 ## 7. Canlı satış üreticisi

@@ -1,0 +1,50 @@
+YÜK ALTINDA ÖLÇÜMLER — 2026-12-08, Claude (Ömer'in onayıyla), betik is/yuk_altinda_olcum.py
+Düzen: asıl stack + Elasticsearch + Kibana (canlı demo düzeni). Asıl veriye dokunmamak için ayrı Kafka konusu
+satislar_yuk (6 bölüm), akış işi --etiket yuk_olcum (ayrı checkpoint ve s3a://tablolar/deney/yuk_olcum/ tabloları),
+--mongo-db bsm461_yuk; ES eşitlemesi es_aktar --yalniz-akis --akis-db bsm461_yuk --dongu 30.
+Sorgular toplu sonuçların veritabanı bsm461'i okur; akış AYNI MongoDB sunucusuna (başka veritabanına) yazar.
+Üretici: 11:41–11:48 40 olay/sn (16.800 olay), 11:48:26–11:52:26 320 olay/sn (240 sn).
+Sonra: satislar_yuk konusu ve bsm461_yuk veritabanı silindi; ES'teki akış belgeleri (583) silinip
+özgün canlı demo kaynağından (bsm461_canli) yeniden yazıldı → satis_stok akis 500, satis_magaza_saatlik akis 62 (testten önceki sayılar).
+İstemci ve sunucu aynı bilgisayarda (ağ yok).
+
+== MONGO YÜK ALTINDA · akış + üretici 40 olay/sn · başlangıç 2026-12-08 11:42:30 UTC · süre 150 sn ==
+bitiş 2026-12-08 11:45:00 UTC
+pencerede MongoDB sayaçları (sunucu geneli): insert +0 · update +1,355 · query +1,219,613
+akışın yazdığı veritabanı bsm461_yuk: kritik_stok 2→8, magaza_saatlik_ciro 20→21, stok_canli 318→473
+sorgu                                 n     p50     p95     p99  en büyük  (ms)
+(a) kritik stok                  174229   0.088   0.124   0.273     5.530
+(a') indekssiz alan              174229   0.139   0.178   0.355     7.048
+(b) tek ürün stoğu               174229   0.080   0.115   0.251     6.271
+(c) mağaza cirosu, 20 sıralı     174229   0.110   0.150   0.320     6.746
+(c') tek mağaza                  174229   0.080   0.113   0.243     6.529
+(d) en çok satan 10              174229   0.094   0.131   0.278    14.071
+(e1) stok + kategori, gömülü     174229   0.082   0.116   0.247     4.553
+(e2) stok + kategori, $lookup    174229   0.108   0.159   0.357     5.794
+en büyük p99 0.357 ms → p99 ≤ 200 ms ✅ sınır içinde
+
+== UÇTAN UCA: olay → ES'te aranabilir · başlangıç 2026-12-08 11:42:31 UTC · konu satislar_yuk · 6 işaret ==
+işaret 1: gönderim 2026-12-08T11:42:31.010Z → ES'te 68.3 sn sonra göründü
+işaret 2: gönderim 2026-12-08T11:43:50.412Z → ES'te 49.7 sn sonra göründü
+işaret 3: gönderim 2026-12-08T11:44:46.431Z → ES'te 53.4 sn sonra göründü
+işaret 4: gönderim 2026-12-08T11:45:57.209Z → ES'te 13.1 sn sonra göründü
+işaret 5: gönderim 2026-12-08T11:46:14.914Z → ES'te 55.1 sn sonra göründü
+işaret 6: gönderim 2026-12-08T11:47:24.763Z → ES'te 45.4 sn sonra göründü
+olay → ES: en küçük 13.1 sn · ortalama 47.5 sn · en büyük 68.3 sn (6/6 işaret)
+Kibana panosu 30 sn'de bir yenilenir (pano ayarı): panoda görünme en kötü ≈ 68.3 + 30 sn
+
+== MONGO YÜK ALTINDA · akış + üretici 320 olay/sn (tepe) · başlangıç 2026-12-08 11:49:06 UTC · süre 150 sn ==
+bitiş 2026-12-08 11:51:36 UTC
+pencerede MongoDB sayaçları (sunucu geneli): insert +0 · update +2,753 · query +1,195,289
+akışın yazdığı veritabanı bsm461_yuk: kritik_stok 19→62, magaza_saatlik_ciro 21→21, stok_canli 496→500
+sorgu                                 n     p50     p95     p99  en büyük  (ms)
+(a) kritik stok                  170754   0.088   0.131   0.312    11.784
+(a') indekssiz alan              170754   0.137   0.181   0.406    10.442
+(b) tek ürün stoğu               170754   0.081   0.121   0.286    19.153
+(c) mağaza cirosu, 20 sıralı     170754   0.110   0.158   0.366     4.448
+(c') tek mağaza                  170754   0.080   0.120   0.274     5.020
+(d) en çok satan 10              170754   0.094   0.138   0.320     5.625
+(e1) stok + kategori, gömülü     170754   0.082   0.122   0.275     5.460
+(e2) stok + kategori, $lookup    170754   0.109   0.171   0.414    19.408
+en büyük p99 0.414 ms → p99 ≤ 200 ms ✅ sınır içinde
+

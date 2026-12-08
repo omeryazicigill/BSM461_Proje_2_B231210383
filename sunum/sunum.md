@@ -219,11 +219,12 @@ Z8 · Z6 · Z9 · Z11
 :::
 ::: {}
 ::: {.s .turuncu}
-[0,158[ms]{.small}]{.n} [MongoDB p99]{.e} [sınır 200 ms]{.k}
+[0,158[ms]{.small}]{.n} [MongoDB p99]{.e} [sınır 200 ms · 320 olay/sn yükte 0,414 ms]{.k}
 :::
 
 - Kibana: **8 görsel**, toplu + akış
-- Pano en kötü **~95 sn** geride (hesap)
+- Olay → ES en geç **68,3 sn** (ölçüm)
+- Tepe bellek **5,65 GiB** / 7,75
 :::
 :::
 
