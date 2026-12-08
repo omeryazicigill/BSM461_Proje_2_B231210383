@@ -112,7 +112,8 @@ Canlı kısım için **iki ayrı terminal** açın (ikisi de proje klasöründe)
 ./calistir.sh uretici 40      # Terminal 2: saniyede 40 satış/iade/stok olayı (Ctrl+C ile durur)
 ```
 
-Bir–iki dakika sonra ikisini Ctrl+C ile durdurup:
+Bir–iki dakika sonra **önce üreticiyi** Ctrl+C ile durdurun, akış işinin son yığını yazması için **~40 sn bekleyin**,
+sonra akış işini de Ctrl+C ile durdurup:
 
 ```bash
 ./calistir.sh akis-dogrula    # kayıp 0, iki kez 0, stok farkı 0 olmalı
@@ -389,7 +390,15 @@ ve `.DS_Store`'u dışarıda bırakır. Depodaki en büyük dosya `kanit/ortam.p
 
 ## 16. Test durumu (Adım 17)
 
-Ödev yönergesi bu adımı **en az kod yazan grup üyesinin** temiz bir klasörde yapmasını istiyor. Bu henüz **yapılmadı**.
+Ödev yönergesi bu adımı **en az kod yazan grup üyesinin** temiz bir klasörde yapmasını istiyor.
+
+**2026-12-08 — GitHub'dan klonlama testi (Ömer):** Ömer kendi terminalinde depoyu GitHub'dan klonladı ve §3'ü baştan sona
+kendisi yazarak çalıştırdı (Claude adımları anlattı). Sonuç ✅: veri 3.000.000 satır, toplu iş 29,2 sn ve ürün 1 payı %20,11,
+MongoDB p99 ≤ 0,223 ms, akış doğrulaması kayıp 0 · iki kez 0 · stok farkı 0 (496 ürün). Dürüst notlar: "en az kod yazan
+üye" şartı karşılanmadı (testi Ömer yaptı); aynı Mac'te yapıldı ve Docker imajları önbellekteydi; ayrı proje adı
+`bsm461adim17` kullanıldı. **Bulunan hata:** uretici ve akis Ctrl+C ile kapsayıcının içinde durmuyordu → `calistir.sh`
+düzeltildi ve düzeltme test edildi; §3'e "üreticiyi durdurduktan sonra ~40 sn bekle" notu eklendi.
+Ayrıntı: [kanit/adim17_omer_test.txt](kanit/adim17_omer_test.txt).
 
 Aşağıdaki tablo, Claude'un (yapay zekâ) 2026-12-07'de yaptığı bir **provadır**: depoya girecek dosyalar boş bir klasöre kopyalandı,
 asıl verilere dokunmamak için ayrı bir Docker proje adıyla (`bsm461temiz`) çalıştırıldı ve yalnızca bu README izlendi.
@@ -416,8 +425,9 @@ Ayrıntı: [kanit/temiz_kurulum_testi.txt](kanit/temiz_kurulum_testi.txt).
 | 17 | §11 Rapor ve sunum PDF'i (2026-12-07, ayrı çalıştırma) | `./calistir.sh pdf` | ✅ rapor 26 sayfa (Kapak–§13: 22), sunum 13 slayt |
 | — | `pano-canli`, `durum`, `--onbellek kapali`, `--bekle`, `--cikti delta` | | **test edilmedi** (bu provada) |
 | — | Windows: `calistir.ps1`, `.wslconfig`, `core.autocrlf` | | **test edilmedi** (Windows bilgisayar yok) |
-| — | GitHub'dan gerçek `git clone`, sıfırdan imaj indirme ve `araclar` imajını derleme | | **test edilmedi** (depoda henüz commit yok; imajlar önbellekteydi) |
+| — | GitHub'dan gerçek `git clone` | | ✅ 2026-12-08, Ömer (yukarıdaki not) |
+| — | Sıfırdan imaj indirme ve `araclar` imajını derleme | | **test edilmedi** (imajlar önbellekteydi) |
 | — | Grafikleri yeniden çizme (`analiz/grafikler.py`, bilgisayarın Python'u) | | **test edilmedi** |
 
-> ⚠️ **Resmî Adım 17 bekliyor:** Kod GitHub'a yüklendikten sonra en az kod yazan grup üyesi depoyu kendi bilgisayarına klonlayıp
-> §3'ü baştan sona çalıştırmalı ve sonucu bu tabloya eklemeli.
+> Yönergenin tam hâli için en az kod yazan üyenin kendi bilgisayarında (imajlar önbellekte olmadan) aynı adımları
+> tekrarlaması daha güçlü bir kanıt olur; bu yapılmadı.

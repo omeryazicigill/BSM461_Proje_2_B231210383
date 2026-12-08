@@ -1,0 +1,50 @@
+ADIM 17 — GITHUB'DAN KLONLAYIP README İLE KURULUM
+Yapan: Ömer Yazıcıgil, kendi terminalinde (komutları kendisi yazdı); Claude bağlı kalıp adımları anlattı ve sonuçları denetledi.
+Tarih: 2026-12-08, saatler UTC (ekran saatinden 3 saat geri). Kanıt: Ömer'in ekran görüntüleri (proje sohbetinde).
+
+DÜRÜST NOTLAR
+- Yönergedeki "en az kod yazan üye" şartı KARŞILANMADI: testi Ömer yaptı.
+- Aynı Mac'te yapıldı; Docker imajları önbellekteydi (ilk imaj indirme ve araclar imajı derlemesi denenmedi).
+  Spark kütüphaneleri ve Mongo bağlayıcısı yeni spark-ivy birimine baştan indi.
+- Asıl verilere dokunmamak için Claude önceden asıl yığının kapsayıcılarını kaldırdı (docker compose down, -v YOK;
+  bsm461_* birimleri öncesinde ve sonrasında yerinde) ve test COMPOSE_PROJECT_NAME=bsm461adim17 ile çalıştı
+  (ayrı birimler bsm461adim17_*). Kit kapsayıcı adlarını sabit verdiği için iki yığın aynı anda açılamıyor.
+
+ADIMLAR (README §3)
+11:0x  git clone https://github.com/omeryazicigill/BSM461_Proje_2_B231210383.git adim17_test
+                                      ✅ 259 nesne, 4,48 MiB; depo dc42d3a
+       export COMPOSE_PROJECT_NAME=bsm461adim17
+       ./calistir.sh baslat           ✅ 4 birim + ağ oluştu, kafka ve s3 healthy, "Created topic satislar."
+       ./calistir.sh dogrula          ✅ Kafka, S3, DuckDB, MongoDB 7.0.48 (ES kapalı, beklenen)
+       ./calistir.sh veri             ✅ 3.000.000 satır, içinde 5.877 tekrar, 14 gün, grup B231210383
+       ./calistir.sh toplu            ✅ 29,2 sn; ürün 1 payı 601.616 / 2.991.041 = %20,11; dönem sonu en düşük stok ürün 427 = 1.181
+       ./calistir.sh mongo            ✅
+       ./calistir.sh sorgu            ✅ 8 sorgunun p99'u 0,094–0,223 ms (sınır 200 ms)
+       ./calistir.sh akis   (Terminal 2) + ./calistir.sh uretici 40 (Terminal 1)
+                                      ✅ akış yığınları ve kritik stok uyarıları göründü
+       ./calistir.sh akis-dogrula     1. ve 2. çalıştırma: "kayıp" 1240 ve 760 — aşağıdaki hata yüzünden veri gelmeye
+                                      devam ederken çalıştı (defterde iki kez 0, defterde olup Kafka'da olmayan 0)
+                                      3. çalıştırma (veri durduktan sonra): "kayıp" 240 — son yığın henüz yazılmamıştı
+11:27  ./calistir.sh akis-dogrula     ✅ Kafka 17.354 mesaj, 17.320 farklı olay_id, 34 kopya ayıklandı, 17.303 geçerli tekil olay,
+                                      kurala uymayan 17 → karantina 17
+                                      defter 17.303 satır: iki kez 0, kayıp 0, fazladan 0
+                                      stok (496 ürün): doğru≠defter 0, doğru≠akış 0; toplam 129.070 = 129.070 = 129.070
+       ./calistir.sh durdur           ✅ 6 kapsayıcı durdu
+
+BULUNAN HATA VE DÜZELTME
+- calistir.sh / calistir.ps1 uzun süren komutları "docker compose exec -T" ile çalıştırıyordu. -T ile Ctrl+C yalnızca
+  bilgisayardaki docker istemcisini kapatıyor; kapsayıcıdaki üretici ve akış işi ÇALIŞMAYA DEVAM ETTİ
+  (Ctrl+C'den sonra Kafka 8.778 → 13.107 → 17.354 mesaja çıktı; akış işi Spark kapsayıcısında hâlâ çalışıyordu).
+  Üretici ancak araclar kapsayıcısı yeniden başlatılınca durdu.
+- Düzeltme (Claude, 2026-12-08): terminalden çalıştırılınca uretici, akis ve pano-canli -T olmadan çalışır; Docker TTY açar
+  ve Ctrl+C içerideki sürece iletilir. calistir.ps1'de bu üç komuttan -T kaldırıldı (Windows'ta test edilmedi).
+- Düzeltmenin testi (Claude, aynı test birimleriyle): ./calistir.sh uretici 40 sözde terminalde başlatıldı, 20 sn sonra Ctrl+C;
+  üretici "✓ toplam 800 olay" yazıp kapandı, Kafka 18.156'da sabit kaldı (Ctrl+C'den 3 sn ve 18 sn sonra aynı),
+  araclar kapsayıcısında uretici süreci yok.
+- README'ye eklendi: üreticiyi durdurduktan sonra akış işinin son yığını yazması için ~40 sn beklenmeli, sonra akış
+  durdurulup akis-dogrula çalıştırılmalı.
+
+SONRA
+- Test yığını "docker compose -p bsm461adim17 down" ile kaldırıldı (-v YOK; bsm461adim17_* birimleri duruyor, silmek için onay bekleniyor).
+- Asıl yığın yeniden başlatıldı (docker compose --profile servis up -d) ve ./calistir.sh dogrula ✅.
+- Klon klasörü ~/Desktop/adim17_test duruyor.

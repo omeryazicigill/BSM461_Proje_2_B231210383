@@ -22,6 +22,13 @@ PAKETLER="org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3,org.apache.hadoop:had
 # Bütün profiller: servis = MongoDB, arama = Elasticsearch, pano = Kibana
 TUM_PROFILLER="--profile servis --profile arama --profile pano"
 
+# Uzun süren komutlar (uretici, akis, pano-canli) Ctrl+C ile durdurulur. "exec -T" ile Ctrl+C yalnızca
+# bilgisayardaki docker istemcisini kapatıyor, kapsayıcının içindeki süreç ÇALIŞMAYA DEVAM EDİYORDU
+# (2026-12-08 Adım 17 testinde bulundu: üretici Ctrl+C'den sonra Kafka'ya yazmayı sürdürdü).
+# Terminalden çalıştırılınca -T verilmez; Docker bir TTY açar ve Ctrl+C içerideki sürece iletilir.
+CTRLC_T="-T"
+if [ -t 0 ] && [ -t 1 ]; then CTRLC_T=""; fi
+
 komut="${1:-yardim}"
 shift || true
 
@@ -72,13 +79,13 @@ case "$komut" in
   uretici)       # Canlı satış üreticisi → Kafka. Seçenek: hız (olay/sn, varsayılan 40) ve süre (sn, 0 = Ctrl+C'ye kadar)
     hiz="${1:-40}"; sure="${2:-0}"
     konu_olustur
-    docker compose exec -T araclar python araclar/uretici.py --grup "$GRUP" --sablon "$SABLON" --hiz "$hiz" --sure "$sure"
+    docker compose exec $CTRLC_T araclar python araclar/uretici.py --grup "$GRUP" --sablon "$SABLON" --hiz "$hiz" --sure "$sure"
     ;;
 
   akis)          # Spark akış işi → Delta + MongoDB. Seçenek: süre (sn, 0 = Ctrl+C'ye kadar)
     sure="${1:-0}"
     konu_olustur
-    docker compose exec -T spark spark-submit --conf spark.jars.packages="$PAKETLER" \
+    docker compose exec $CTRLC_T spark spark-submit --conf spark.jars.packages="$PAKETLER" \
       is/akis_iskelet.py --sablon "$SABLON" --cikti tam --sure "$sure"
     ;;
 
@@ -101,7 +108,7 @@ case "$komut" in
     ;;
 
   pano-canli)    # Akış çalışırken ES'i 30 sn'de bir günceller (Ctrl+C ile durur)
-    docker compose exec -T araclar python analiz/es_aktar.py --yalniz-akis --akis-db bsm461 --dongu 30
+    docker compose exec $CTRLC_T araclar python analiz/es_aktar.py --yalniz-akis --akis-db bsm461 --dongu 30
     ;;
 
   kontrol)       # Rapordaki sayıları kanıt dosyalarıyla karşılaştırır → kanit/rapor_sayi_kontrol.txt

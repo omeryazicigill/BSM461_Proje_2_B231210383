@@ -43,12 +43,12 @@ switch ($Komut) {
         $hiz = if ($Secenek1) { $Secenek1 } else { "40" }
         $sure = if ($Secenek2) { $Secenek2 } else { "0" }
         Konu-Olustur
-        docker compose exec -T araclar python araclar/uretici.py --grup $GRUP --sablon $SABLON --hiz $hiz --sure $sure
+        docker compose exec araclar python araclar/uretici.py --grup $GRUP --sablon $SABLON --hiz $hiz --sure $sure
     }
     "akis" {
         $sure = if ($Secenek1) { $Secenek1 } else { "0" }
         Konu-Olustur
-        docker compose exec -T spark spark-submit --conf "spark.jars.packages=$PAKETLER" `
+        docker compose exec spark spark-submit --conf "spark.jars.packages=$PAKETLER" `
             is/akis_iskelet.py --sablon $SABLON --cikti tam --sure $sure
     }
     "akis-dogrula" { docker compose exec -T spark spark-submit is/akis_dogrula.py --konu $KONU }
@@ -67,7 +67,7 @@ switch ($Komut) {
             -H "kbn-xsrf: true" --form "file=@pano/kibana_pano.ndjson" | Out-Null
         Write-Host "Pano: http://localhost:5601/app/dashboards#/view/satis-ve-stok-takibi"
     }
-    "pano-canli" { docker compose exec -T araclar python analiz/es_aktar.py --yalniz-akis --akis-db bsm461 --dongu 30 }
+    "pano-canli" { docker compose exec araclar python analiz/es_aktar.py --yalniz-akis --akis-db bsm461 --dongu 30 }
     "kontrol" { docker compose exec -T araclar python analiz/rapor_sayi_kontrol.py }
     "durdur" { docker compose @PROFILLER stop }
     "durum" { docker compose @PROFILLER ps; docker stats --no-stream }
