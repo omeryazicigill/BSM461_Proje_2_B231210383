@@ -45,7 +45,7 @@ Kartın notu: kitteki veri, bu sistemin bilgisayara sığacak kadar küçültül
 
 **Ortam** (`kanit/makine_bilgisi.txt`): Apple M5, 10 çekirdek, 24 GB bellek (25.769.803.776 bayt), macOS 27.0.1; Docker'a 10 CPU ve 7,75 GiB bellek ayrıldı. Bütün ölçümler bu tek bilgisayarda, 2026-11-19 / 2026-11-20 tarihlerinde yapıldı.
 
-> **Adım 17 (2026-12-08):** Ömer depoyu GitHub'dan kendi terminalinde klonlayıp `README.md` adımlarıyla baştan kurdu (Claude adımları anlattı): toplu iş 29,2 sn ve ürün 1 payı %20,11, akış doğrulaması kayıp 0 · iki kez 0 · stok farkı 0 (`kanit/adim17_omer_test.txt`). Grup, katkı tablosuna göre en az kod içeren adımları (Z0, Z1, Z12, ortam kurulumu; Tablo 13.1) üstlenen Ömer'i bu test için belirledi. Test aynı Mac'te yapıldı ve imajlar önbellekteydi. Test, Ctrl+C'nin kapsayıcıdaki üreticiyi durdurmadığı bir hata buldu; `calistir.sh` düzeltildi. Önceki prova: `kanit/temiz_kurulum_testi.txt`.
+> **Adım 17 (2026-12-08):** Ömer depoyu GitHub'dan kendi terminalinde klonlayıp `README.md` adımlarıyla baştan kurdu (Claude adımları anlattı): toplu iş 29,2 sn ve ürün 1 payı %20,11, akış doğrulaması kayıp 0 · iki kez 0 · stok farkı 0 (`kanit/adim17_omer_test.txt`). Testi yapan Ömer, katkı tablosuna göre grubun en az kod yazan üyesidir (Z0, Z1, Z12, ortam kurulumu; Tablo 13.1). Test aynı Mac'te yapıldı ve imajlar önbellekteydi. Test, Ctrl+C'nin kapsayıcıdaki üreticiyi durdurmadığı bir hata buldu; `calistir.sh` düzeltildi. Önceki prova: `kanit/temiz_kurulum_testi.txt`.
 
 ---
 

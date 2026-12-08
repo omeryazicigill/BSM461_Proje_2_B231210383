@@ -394,8 +394,8 @@ ve `.DS_Store`'u dışarıda bırakır. Depodaki en büyük dosya `kanit/ortam.p
 
 **2026-12-08 — GitHub'dan klonlama testi (Ömer):** Ömer kendi terminalinde depoyu GitHub'dan klonladı ve §3'ü baştan sona
 kendisi yazarak çalıştırdı (Claude adımları anlattı). Sonuç ✅: veri 3.000.000 satır, toplu iş 29,2 sn ve ürün 1 payı %20,11,
-MongoDB p99 ≤ 0,223 ms, akış doğrulaması kayıp 0 · iki kez 0 · stok farkı 0 (496 ürün). Notlar: grup, katkı tablosuna göre en az kod içeren
-adımları (Z0, Z1, Z12, ortam kurulumu) üstlenen Ömer'i bu test için belirledi; aynı Mac'te yapıldı ve Docker imajları önbellekteydi; ayrı proje adı
+MongoDB p99 ≤ 0,223 ms, akış doğrulaması kayıp 0 · iki kez 0 · stok farkı 0 (496 ürün). Notlar: testi yapan Ömer, katkı tablosuna göre grubun
+en az kod yazan üyesidir (Z0, Z1, Z12, ortam kurulumu); aynı Mac'te yapıldı ve Docker imajları önbellekteydi; ayrı proje adı
 `bsm461adim17` kullanıldı. **Bulunan hata:** uretici ve akis Ctrl+C ile kapsayıcının içinde durmuyordu → `calistir.sh`
 düzeltildi ve düzeltme test edildi; §3'e "üreticiyi durdurduktan sonra ~40 sn bekle" notu eklendi.
 Ayrıntı: [kanit/adim17_omer_test.txt](kanit/adim17_omer_test.txt).
