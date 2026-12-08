@@ -1,146 +1,252 @@
+---
+lang: tr
+---
+
 <!--
-  BSM461_Proje_2_B231210383 — sunum kaynağı (Markdown).
-  Her "## " başlığı bir slayttır. PDF: ./calistir.sh pdf  →  teslim_taslak/BSM461_Proje_2_B231210383_sunum.pdf
-  Bütün sayılar docs/rapor.md'den alındı (rapor sayıları analiz/rapor_sayi_kontrol.py ile denetlendi).
+  BSM461_Proje_2_B231210383 — sunum kaynağı (Markdown + sunum.css).
+  Her "## " başlığı bir slayttır; data-kod sol üstteki etikettir. PDF: ./calistir.sh pdf
+  → teslim_taslak/BSM461_Proje_2_B231210383_sunum.pdf
+  Bütün sayılar docs/rapor.md'de geçer (rapor sayıları analiz/rapor_sayi_kontrol.py ile denetlendi).
   Yönerge Bölüm 5: ilk slayt doldurulmuş omurga şeması.
 -->
 
-## Mimari: satış ve stok takibi {.kapak}
+## Satış ve stok takibi: uçtan uca veri hattı {.kapak data-kod="MİMARİ"}
 
 ![](../kanit/mimari.png)
 
-**BSM461 Büyük Veri · Proje 2** · Grup **B231210383** · Şube 2 · Şablon **satis** (bir mağaza zinciri)
-
-Kadir Duyan · Metehan Köse · Ömer Yazıcıgil
-
-## Senaryo kartı ve dört soru
-
-| Kart koşulu | Değer |
-|---|---|
-| Ortalama hız / tepe | 40 olay/sn · en yoğun saatte 8 kat |
-| Uyarı süresi | akış sorusunun cevabı en geç 120 sn |
-| Geç veri / kayıp sınırı | %5'i en fazla 30 dk geç · atılan ≤ %1 |
-| Saklama / servis | 1095 gün · p99 ≤ 200 ms |
-
-- **Akış-1:** Hangi ürünlerin stoğu kritik eşiğin (20 adet) altında?
-- **Akış-2:** Mağaza başına saatlik ciro (brüt, iade, net)
-- **Toplu-1:** En çok satan ürünler, kategori ve marka kırılımı
-- **Toplu-2:** Ürün ve mağaza başına iade oranı
-
-## Ölçek ve eşik (Z1)
-
-| | 1× | 10× | 100× |
-|---|---|---|---|
-| Tepe hız (hesap) | 320 olay/sn | 3.200 olay/sn | 32.000 olay/sn |
-| 1095 gün ham JSON (hesap) | 0,584 TB | 5,84 TB | 58,4 TB |
-| 1095 gün Parquet zstd (hesap) | 37,6 GB | 376 GB | 3,76 TB |
-
-- Ölçülen olay boyutu **154,33 bayt**; Kafka, akış ve servis **tepeye**, depolama **ortalamaya** göre
-- Tek tüketici 17.946 mesaj/sn, Spark akışı 25.211 satır/sn işledi → 1× tek makineye sığıyor
-- Yine de **dağıtık**: 1095 gün saklama birden çok kopya ister; 10× ve 100× hacim tek makineyi aşıyor
-
-## Depolama: JSON, Parquet, S3, Delta (Z2, Z4, Z7)
-
-| 3.000.000 satır | Boyut | JSON'a göre | Tam tarama |
-|---|---|---|---|
-| JSON (JSONL) | 462.961.210 B | 1× | 0,79 sn |
-| Parquet snappy | 55.434.184 B | 8,35× küçük | 0,26 sn |
-| **Parquet zstd** | **29.785.987 B** | **15,54× küçük** | **0,14 sn** |
-
-- S3 düzeni `tarih=` bölümlü: 14 dosya. `urun_id` ile bölümleyince **7.014** küçük dosya, yazma 4,5 → 68,7 sn
-- **Delta:** `kill -9` ile kesilen overwrite'tan sonra 2.991.041 satır sağlam okundu; düz Parquet okunamaz kaldı, eski veri de kayboldu
-- Zaman yolculuğu: `RESTORE TO VERSION AS OF 0` hatalı yüklemeyi geri aldı (3.173.450 → 2.991.041)
-
-## Bölümleme ve sıcak nokta (Z3)
-
-| Aday (8 kova) | En büyük anahtarın payı | En dolu ÷ ortalama |
-|---|---|---|
-| `urun_id` | **%20,11** (ürün 1) | 2,16 |
-| `tur` | %89,95 | 7,52 |
-| `(tarih, magaza_id)` | %1,12 | **1,15** |
-
-- **Sıcak nokta:** ürün 1 verinin beşte biri; Kafka anahtarı `urun_id` olduğu için hep aynı bölüme gider
-- Kafka **6 bölüm**: en dolu bölümün payı 3 bölümde %41,21, 6 bölümde %27,59
-- Karar: S3/Delta için `tarih`, Kafka için `urun_id` (ürün başına sıra korunur); CAP'te Kafka'da tutarlılık (`min.insync.replicas=2` önerisi)
-
-## Toplu hat: Spark (Z5)
-
-- Ham **3.000.000** → tekrar 5.877 → karantina 3.082 → temiz **2.991.041** satır
-- Sonuçlar DuckDB ile bağımsız kodla yeniden hesaplandı: **6 / 6 kontrol eşleşti**
-- Fiziksel plan: 4 shuffle (Exchange), 2 yayın join'i, SortMergeJoin yok
-- **Önbellek:** temiz veri 7 analizde ve 2 yazmada kullanılıyor; tek değişen `--onbellek` bayrağı
-
-| İşin tamamı | 1. | 2. | 3. | Ortalama |
-|---|---|---|---|---|
-| Önbellek kapalı | 102,7 sn | 101,2 sn | 96,5 sn | **100,1 sn** |
-| Önbellek açık | 29,0 sn | 28,8 sn | 33,0 sn | **30,3 sn** |
-
-**3,31 kat hızlanma** (hesap). Spark UI ekranları: `kanit/spark-ui-*.png`
-
-## Akış hattı: Kafka + Structured Streaming (Z8)
-
-- **Tekrar ayıklama:** `olay_id = SHA-256(mesaj baytları)`; ayıklanan kopya = Kafka'daki fazladan kopya (tepe 106 / 106)
-- **Watermark ciro için W = 25 dk**; stok ayıklaması Kafka zamanında (geç olay atılmaz)
-
-| Geç oranı | W | Atılan | Kart (≤ %1) |
-|---|---|---|---|
-| %5 (kart) | **25 dk** | **%0,60** | ✅ |
-| %5 | 2 dk (kit varsayılanı) | %4,18 | ❌ |
-| %30 | 25 dk | %3,67 | ❌ |
-
-- Stok uyarısı tepe yükte en çok **37,0 sn** (sınır 120 sn)
-- **Yeniden başlatma** (`kill -9`): 18.036 mesaj, kayıp 0, iki kez 0, stok toplamı 132.621 = 132.621
-
-## Servis deposu ve pano (Z6, Z9)
-
-:::::: {.iki}
-![](../kanit/kibana-pano-tam.png){.dik}
-
-::: {.yan}
-- **MongoDB 7.0.48:** en büyük p99 **0,158 ms** (sınır 200 ms)
-- `_id` ile `ReplaceOne` → ikinci yüklemede eklenen 0
-- **Elasticsearch + Kibana 8.15.3:** `es_aktar.py` 30 sn'de bir MongoDB'yi 4 indekse taşıyor
-- Pano: 8 görsel, toplu + akış; kritik ürün akışta 53
-- Panodaki akış değeri en kötü ~95 sn geride (hesap)
+::: {.kunye}
+[[DERS]{.kod}BSM461 · Proje 2]{} [[GRUP]{.kod}B231210383]{} [[ŞUBE]{.kod}2]{} [[ŞABLON]{.kod}satis]{} [[ÜYELER]{.kod}Kadir Duyan · Metehan Köse · Ömer Yazıcıgil]{}
 :::
-::::::
 
-## Veri kalitesi ve KVKK (Z10)
+## Senaryo: bir mağaza zinciri {data-kod="SENARYO KARTI"}
 
-![](../analiz/cikti/grafik_4_saatlik_satis.png){.orta}
+::: {.sayilar}
+::: {.s}
+[40[olay/sn]{.small}]{.n} [ortalama hız]{.e} [tepe: 8 kat → 320]{.k}
+:::
+::: {.s .turuncu}
+[120[sn]{.small}]{.n} [stok uyarısı en geç]{.e}
+:::
+::: {.s}
+[%1]{.n} [en fazla atılan geç veri]{.e}
+:::
+::: {.s}
+[200[ms]{.small}]{.n} [servis sorgusu p99]{.e}
+:::
+:::
 
-- **Bulgu:** en yoğun saat 19:00 (862.078 adet), en sakin 09:00 (197.613); 18:00–20:59 satışların %30,4'ü → akış tepeye göre boyutlanmalı
-- Kirli veri: zorunlu alanı boş 3.082 satır **karantinada**, `birim_fiyat` 1.015 satırda düzeltildi
-- **KVKK:** müşteri kimliği yok; ama mağaza + milisaniyeli zaman dolaylı tanımlamaya açık → küçük grup ≥ 3 mağaza
+::: {.etiketler}
+[[AKIŞ-1]{.kod}Kritik stok]{.etiket} [[AKIŞ-2]{.kod}Saatlik ciro]{.etiket} [[TOPLU-1]{.kod}En çok satan]{.etiket} [[TOPLU-2]{.kod}İade oranı]{.etiket}
+:::
 
-## Bu sistem nerede kırılır? (Z11) {.kirilma}
+## Ne kurduk? {data-kod="VERİ AKIŞI"}
+
+::: {.hat}
+[AKIŞ]{.ad} [Üretici]{.d} [ ]{.o} [Kafka]{.d} [ ]{.o} [Spark Streaming]{.d} [ ]{.o} [MongoDB]{.d} [ ]{.o} [Kibana]{.d}
+:::
+
+::: {.hat}
+[TOPLU]{.ad} [S3 ham]{.d} [ ]{.o} [Spark toplu]{.d} [ ]{.o} [Parquet + Delta]{.d} [ ]{.o} [DuckDB]{.d}
+:::
+
+- Hepsi Docker'da, tek komutla: `./calistir.sh baslat`
+- Aynı olay iki yoldan geçer: **anlık** uyarı ve **geçmiş** analiz
+
+## Ölçek: tek makine yeter mi? {data-kod="Z1 ÖLÇEK"}
+
+::: {.sayilar}
+::: {.s}
+[1×]{.k} [0,584[TB]{.small}]{.n} [tepe 320 olay/sn]{.e}
+:::
+::: {.s}
+[10×]{.k} [5,84[TB]{.small}]{.n} [tepe 3.200 olay/sn]{.e}
+:::
+::: {.s .turuncu}
+[100×]{.k} [58,4[TB]{.small}]{.n} [tepe 32.000 olay/sn]{.e}
+:::
+:::
+
+- 1095 günlük ham JSON (hesap)
+- Bugün tek makine yetiyor: Spark akışı **25.211 satır/sn**
+- Saklama ve büyüme → **dağıtık** mimari
+
+## Yapay zekâ ile nasıl çalıştık? {data-kod="Z12 BEYAN"}
+
+::: {.iki}
+::: {}
+- **Claude Code:** kurulum, kod, deneyler, belgeler
+- İnsan denetimi: her aşama incelendi ve onaylandı
+- Yapay zekâ payı: kod %… · metin %…
+:::
+::: {.s .turuncu .dar style="flex:0 0 4.2in"}
+[588]{.n} [rapordaki sayı kanıt dosyasıyla denetlendi]{.e} [bulunamayan: 0]{.k}
+:::
+:::
+
+## Saklamak ve toplu işlemek {.bolum data-kod="BÖLÜM"}
+
+[02]{.no}
+
+Z2 · Z3 · Z4 · Z5 · Z7 · Z10
+
+## JSON yerine Parquet {data-kod="Z2 BİÇİM"}
+
+[3.000.000 satır, aynı veri]{.k}
+
+::: {.cubuk}
+[JSON]{.ad} [ ]{.c style="width:7.4in"} [463 MB]{.deg}
+:::
+::: {.cubuk}
+[Parquet snappy]{.ad} [ ]{.c style="width:0.89in"} [8,35× küçük]{.deg}
+:::
+::: {.cubuk .t}
+[Parquet zstd]{.ad} [ ]{.c style="width:0.48in"} [15,54× küçük]{.deg}
+:::
+
+- Tam tarama: **0,79 sn → 0,14 sn**
+- Karar: **Parquet + zstd**
+
+## Nereden bölmeli? {data-kod="Z3 Z4 BÖLÜMLEME"}
+
+::: {.sayilar}
+::: {.s .turuncu}
+[%20,11]{.n} [ürün 1'in payı: sıcak nokta]{.e}
+:::
+::: {.s}
+[14 → 7.014]{.n} [dosya: `tarih` yerine `urun_id`]{.e}
+:::
+::: {.s}
+[4,5 → 68,7[sn]{.small}]{.n} [yazma süresi]{.e}
+:::
+:::
+
+::: {.etiketler}
+[[S3 / DELTA]{.kod}`tarih` ile böl]{.etiket} [[KAFKA]{.kod}`urun_id` anahtarı, 6 bölüm]{.etiket} [[EN DOLU BÖLÜM]{.kod}%41,21 → %27,59]{.etiket}
+:::
+
+## Spark toplu iş {data-kod="Z5 TOPLU"}
+
+::: {.sayilar}
+::: {.s}
+[3.000.000]{.n} [ham satır]{.e}
+:::
+::: {.s .turuncu}
+[2.991.041]{.n} [temiz satır]{.e} [tekrar ve kirli kayıt ayıklandı]{.k}
+:::
+:::
+
+::: {.sayilar}
+::: {.s}
+[100,1[sn]{.small}]{.n} [önbellek kapalı]{.e}
+:::
+::: {.s}
+[30,3[sn]{.small}]{.n} [önbellek açık]{.e}
+:::
+::: {.s .turuncu}
+[3,31×]{.n} [hızlanma]{.e} [DuckDB ile 6 / 6 sonuç eşleşti]{.k}
+:::
+:::
+
+## Delta Lake: yarım yazma görünmez {data-kod="Z7 ATOMİK YAZMA"}
+
+[Yazma sırasında `kill -9`]{.k}
+
+::: {.kars}
+::: {}
+[DÜZ PARQUET]{.bas}
+[✗]{.n}
+[Okunamadı, eski veri de kayboldu]{.e}
+:::
+::: {.iyi}
+[DELTA LAKE]{.bas}
+[2.991.041]{.n}
+[satır sağlam okundu]{.e}
+:::
+:::
+
+- Zaman yolculuğu: `RESTORE` hatalı yüklemeyi geri aldı
+
+## Veri kalitesi ve KVKK {data-kod="Z10 KALİTE"}
+
+::: {.iki}
+::: {}
+![](../analiz/cikti/grafik_4_saatlik_satis.png){.grafik}
+:::
+::: {}
+![](../analiz/cikti/grafik_3_kusur_turleri.png){.grafik}
+:::
+:::
+
+::: {.etiketler}
+[[KARANTİNA]{.kod}3.082 satır]{.etiket} [[DÜZELTME]{.kod}1.015 fiyat]{.etiket} [[KVKK]{.kod}küçük grup ≥ 3 mağaza]{.etiket}
+:::
+
+## Akış, servis ve sınırlar {.bolum data-kod="BÖLÜM"}
+
+[03]{.no}
+
+Z8 · Z6 · Z9 · Z11
+
+## Canlı akış: Kafka + Spark {data-kod="Z8 AKIŞ"}
+
+::: {.sayilar}
+::: {.s .turuncu}
+[37,0[sn]{.small}]{.n} [en geç stok uyarısı]{.e} [sınır 120 sn]{.k}
+:::
+::: {.s}
+[0 / 0]{.n} [`kill -9` sonrası kayıp / çift]{.e} [18.036 mesaj]{.k}
+:::
+:::
+
+::: {.kars}
+::: {}
+[WATERMARK 2 DK]{.bas}
+[%4,18]{.n}
+[geç veri atıldı: sınır aşıldı]{.e}
+:::
+::: {.iyi}
+[WATERMARK 25 DK]{.bas}
+[%0,60]{.n}
+[sınırın altında]{.e}
+:::
+:::
+
+## Servis deposu ve pano {data-kod="Z6 Z9 SERVİS"}
+
+::: {.iki}
+::: {.dar}
+![](../kanit/kibana-pano-tam.png){.pano}
+:::
+::: {}
+::: {.s .turuncu}
+[0,158[ms]{.small}]{.n} [MongoDB p99]{.e} [sınır 200 ms]{.k}
+:::
+
+- Kibana: **8 görsel**, toplu + akış
+- Pano en kötü **~95 sn** geride (hesap)
+:::
+:::
+
+## Sistem nerede kırılır? {data-kod="Z11 KIRILMA"}
 
 ![](../kanit/kirilma-deneyi.png){.genis}
 
-| Deney | Ne oldu? |
-|---|---|
-| **A · Kafka 84 sn durdu** | İş çökmedi, yığın 78,3 sn bekledi; kayıp 0, iki kez 0. 5 dk'dan uzun kesintide üretici tamponu sessizce kaybolur |
-| **B · S3 86 sn durdu** | Spark hata vermeden 103,0 sn bekledi; DuckDB 0,1 sn'de hata verdi |
-| **C · ~2.750 olay/sn** | Spark kırılmadı (en uzun yığın 6,8 sn); konu yokken başlayan iş **çöktü** |
+::: {.etiketler}
+[[KAFKA 84 SN DURDU]{.kod}kayıp 0]{.etiket} [[S3 86 SN DURDU]{.kod}Spark 103,0 sn bekledi]{.etiket} [[~2.750 OLAY/SN]{.kod}kırılmadı]{.etiket} [[GEÇ VERİ %30]{.kod}%3,67 kayıp ✗]{.etiket}
+:::
 
-## Kırılmalardan çıkan dersler
+## Üç bulgu {data-kod="ÖZET"}
 
-- **D · Geç veri %30:** kayıp %3,67 → kart sınırı aşıldı. Çözüm: geç olayları ayrı düzeltme akışına yazmak
-- **E · Aynı satış tekrar:** ayıklama her deneyde tam çalıştı; risk meşru, bayt bayt aynı iki satış
-- **F · Kafka verisi `/tmp`'deydi** (kitin özgün ayarı): kapsayıcı yeniden oluşunca konular siliniyordu → düzeltildi
-- Denenmeyenler açıkça yazıldı: ağ bölünmesi, 5 dk'dan uzun Kafka kesintisi, akış sırasında S3 kesintisi
+::: {.sayilar}
+::: {.s .turuncu}
+[01 · WATERMARK]{.k} [25 dk]{.n} [geç veri kaybını sınırın altında tutuyor]{.e}
+:::
+::: {.s}
+[02 · ATOMİK YAZMA]{.k} [Delta]{.n} [yarım kalan yazmayı görünmez yapıyor]{.e}
+:::
+::: {.s}
+[03 · TAM BİR KEZ]{.k} [0 / 0]{.n} [kesinti ve yükte kayıp ve çift yok]{.e}
+:::
+:::
 
-## Yapay zekâ kullanım beyanı (Z12)
-
-- **Claude (Anthropic) — Claude Code:** veri ve kit incelemesi, kurulum, kodlar (`is/`, `analiz/`, `pano/`), deneylerin çalıştırılması, belgeler ve rapor taslağı
-- **İnsan denetimi:** Omer her aşamayı inceledi ve onayladı
-- Yapay zekânın ürettiği her sayı bir kanıt dosyasına bağlı ve `analiz/rapor_sayi_kontrol.py` ile denetlendi: **588 sayı, bulunamayan 0**
-- ⚠️ EKSİK: grubun kullandığı diğer araçlar ve grubun yapay zekâ payı
-
-## Özet: üç bulgu
-
-1. **Watermark kartın kayıp sınırını belirliyor.** W = 2 dk → %4,18 kayıp; W = 25 dk → %0,60 (sınır %1)
-2. **Delta Lake yarıda kalan yazmayı görünmez yapıyor**, düz Parquet yapamıyor: Delta 2.991.041 satırı korudu, Parquet okunamadı
-3. **Uçtan uca "etkin tam bir kez" ölçüldü:** `kill -9`, 84 sn Kafka kesintisi ve ~2.750 olay/sn yükte kayıp 0, iki kez 0, stok farkı 0
-
-Depo: github.com/omeryazicigill/BSM461_Proje_2_B231210383 · Çalıştırma: `./calistir.sh yardim`
+[github.com/omeryazicigill/BSM461_Proje_2_B231210383]{.kod style="margin-top:auto;font-size:20pt"}
