@@ -23,7 +23,7 @@
 | Üyeler | Kadir Duyan · Metehan Köse · Ömer Yazıcıgil |
 | Şablon | `satis` (bir mağaza zinciri: satış, iade, stok girişi) |
 | Depo bağlantısı | https://github.com/omeryazicigill/BSM461_Proje_2_B231210383 (herkese açık) — teslim edilen sürüm `teslim` etiketinde. |
-| Teslim commit kimliği | `teslim` etiketi (kimlik: `git rev-parse teslim`) |
+| Teslim commit kimliği | `d33ab732217deaab7fde03f2b0fdb134c05ad993` (git etiketi `teslim`; bu satır etiketten sonraki commit'te yazıldı, kod ve rapor içeriği aynı) |
 | Rapor tarihi | 2026-12-08 (teslim sürümü) |
 
 **Senaryo kartı** (kitin ürettiği kart, `kanit/senaryo.txt`; aynen):
