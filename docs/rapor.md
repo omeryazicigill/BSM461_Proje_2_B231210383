@@ -22,8 +22,8 @@
 | Şube | 2 |
 | Üyeler | Kadir Duyan · Metehan Köse · Ömer Yazıcıgil |
 | Şablon | `satis` (bir mağaza zinciri: satış, iade, stok girişi) |
-| Depo bağlantısı | https://github.com/omeryazicigill/BSM461_Proje_2_B231210383 (herkese açık) ⚠️ EKSİK: depo şu an boş; kod yüklenince bu not silinecek. |
-| Teslim commit kimliği | ⚠️ EKSİK: teslim commit'i ve etiketi (tag). Depoda henüz commit yok. |
+| Depo bağlantısı | https://github.com/omeryazicigill/BSM461_Proje_2_B231210383 (herkese açık) — kod yüklendi; teslim commit'i en sonda `teslim` etiketiyle sabitlenecek. |
+| Teslim commit kimliği | ⚠️ EKSİK: teslim commit'i en sonda `teslim` etiketiyle sabitlenecek; hash buraya yazılacak. |
 | Rapor tarihi | 2026-12-07 (teslim öncesi sürüm; ⚠️ EKSİK işaretleri kapanınca son hâli) |
 
 **Senaryo kartı** (kitin ürettiği kart, `kanit/senaryo.txt`; aynen):
