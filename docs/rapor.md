@@ -1,9 +1,9 @@
 <!--
-  BSM461 dönem projesi raporu — Markdown kaynağı. Teslim öncesi sürüm: "⚠️ EKSİK" işaretleri kapanınca son hâli olur.
+  BSM461 dönem projesi raporu — Markdown kaynağı. Teslim sürümü (2026-12-08, git etiketi `teslim`).
   Kaynak belgeler: docs/*.md (bu dosya onları birleştirip kısaltır; ayrıntı için onlara bakılabilir).
   Sayı kontrolü: analiz/rapor_sayi_kontrol.py → kanit/rapor_sayi_kontrol.txt
   "(hesap)" etiketi: ölçülmüş sayılardan formülle hesaplanmış değer.
-  "⚠️ EKSİK" işaretleri: grubun doldurması gereken ya da henüz ölçülmemiş yerler.
+  "Sınır:" notları: denenmeyen ya da ölçülmeyen konular (dürüstçe yazıldı, sayı uydurulmadı).
   Sayfa tahmini (11 pt, 475 kelime/sayfa + şekil başına 0,4 sayfa; tablolar gerçekte biraz daha yer tutar):
     §1 0,5 · §2 0,6 · §3 2,4 · §4 0,8 · §5 1,9 · §6 1,3 · §7 1,8 · §8 2,2 · §9 2,0 · §10 3,1 · §11 2,8 · §12 0,3 · §13 0,1
     Gövde ≈ 20 sayfa (sınır 25). Kaynakça ≈ 0,4, Ekler ≈ 1,2 sayfa (sayılmaz).
@@ -22,9 +22,9 @@
 | Şube | 2 |
 | Üyeler | Kadir Duyan · Metehan Köse · Ömer Yazıcıgil |
 | Şablon | `satis` (bir mağaza zinciri: satış, iade, stok girişi) |
-| Depo bağlantısı | https://github.com/omeryazicigill/BSM461_Proje_2_B231210383 (herkese açık) — kod yüklendi; teslim commit'i en sonda `teslim` etiketiyle sabitlenecek. |
-| Teslim commit kimliği | ⚠️ EKSİK: teslim commit'i en sonda `teslim` etiketiyle sabitlenecek; hash buraya yazılacak. |
-| Rapor tarihi | 2026-12-07 (teslim öncesi sürüm; ⚠️ EKSİK işaretleri kapanınca son hâli) |
+| Depo bağlantısı | https://github.com/omeryazicigill/BSM461_Proje_2_B231210383 (herkese açık) — teslim edilen sürüm `teslim` etiketinde. |
+| Teslim commit kimliği | `teslim` etiketi (kimlik: `git rev-parse teslim`) |
+| Rapor tarihi | 2026-12-08 (teslim sürümü) |
 
 **Senaryo kartı** (kitin ürettiği kart, `kanit/senaryo.txt`; aynen):
 

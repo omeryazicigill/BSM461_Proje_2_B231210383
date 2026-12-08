@@ -8,7 +8,7 @@
 | Şablon | `satis` (bir mağaza zinciri: satış, iade, stok girişi) |
 | Üyeler | Kadir Duyan · Metehan Köse · Ömer Yazıcıgil |
 | Depo | https://github.com/omeryazicigill/BSM461_Proje_2_B231210383 |
-| Rapor | [docs/rapor.md](docs/rapor.md) (teslim öncesi sürüm) · Sunum: [sunum/sunum.md](sunum/sunum.md) |
+| Rapor | [docs/rapor.md](docs/rapor.md) (teslim sürümü, git etiketi `teslim`) · Sunum: [sunum/sunum.md](sunum/sunum.md) |
 
 Başlangıç kitinin kendi belgesi değiştirilmeden [KIT_README.md](KIT_README.md) dosyasında duruyor.
 
@@ -319,7 +319,7 @@ Bellek geri gelsin diye iş bitince: `docker compose --profile arama --profile p
 | `kanit/*.png` | Ekran görüntüleri: Spark UI, Kibana panosu, mimari şekli, kırılma deneyleri, ortam |
 | `analiz/cikti/` | Toplu analiz sonuçları (`a1…a7*.csv`), grafikler (`grafik_*.png`), deney günlükleri ve ilerleme kayıtları |
 | [kanit/senaryo.txt](kanit/senaryo.txt) | Grubun senaryo kartı |
-| [docs/rapor.md](docs/rapor.md) | Dönem raporu (teslim öncesi sürüm, Markdown) |
+| [docs/rapor.md](docs/rapor.md) | Dönem raporu (teslim sürümü, Markdown) |
 | [sunum/sunum.md](sunum/sunum.md) | Sunum (13 slayt; her `## ` başlığı bir slayt) |
 | `teslim_taslak/` | `./calistir.sh pdf` ile üretilen rapor ve sunum PDF'leri (depoya girmez) |
 
