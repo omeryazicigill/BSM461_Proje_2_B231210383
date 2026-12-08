@@ -45,6 +45,6 @@ BULUNAN HATA VE DÜZELTME
   durdurulup akis-dogrula çalıştırılmalı.
 
 SONRA
-- Test yığını "docker compose -p bsm461adim17 down" ile kaldırıldı (-v YOK; bsm461adim17_* birimleri duruyor, silmek için onay bekleniyor).
+- Test yığını "docker compose -p bsm461adim17 down" ile kaldırıldı (-v YOK); bsm461adim17_* birimleri Ömer'in onayıyla 2026-12-08'de silindi.
 - Asıl yığın yeniden başlatıldı (docker compose --profile servis up -d) ve ./calistir.sh dogrula ✅.
-- Klon klasörü ~/Desktop/adim17_test duruyor.
+- Klon klasörü ~/Desktop/adim17_test Çöp Kutusu'na taşındı.
