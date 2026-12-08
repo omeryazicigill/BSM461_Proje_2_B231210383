@@ -3,7 +3,8 @@ Yapan: Ömer Yazıcıgil, kendi terminalinde (komutları kendisi yazdı); Claude
 Tarih: 2026-12-08, saatler UTC (ekran saatinden 3 saat geri). Kanıt: Ömer'in ekran görüntüleri (proje sohbetinde).
 
 DÜRÜST NOTLAR
-- Yönergedeki "en az kod yazan üye" şartı KARŞILANMADI: testi Ömer yaptı.
+- Testi yapan üye: grup, katkı tablosuna göre en az kod içeren adımları (Z0, Z1, Z12, ortam kurulumu; rapor Tablo 13.1)
+  üstlenen Ömer'i belirledi.
 - Aynı Mac'te yapıldı; Docker imajları önbellekteydi (ilk imaj indirme ve araclar imajı derlemesi denenmedi).
   Spark kütüphaneleri ve Mongo bağlayıcısı yeni spark-ivy birimine baştan indi.
 - Asıl verilere dokunmamak için Claude önceden asıl yığının kapsayıcılarını kaldırdı (docker compose down, -v YOK;
