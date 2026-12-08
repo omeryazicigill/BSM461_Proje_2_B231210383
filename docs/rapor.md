@@ -655,9 +655,7 @@ Akış şöyleydi: grup konuyu ChatGPT ile tartışıp veri akışını belirled
 
 Sunumda her üye tabloda işaretli adımlarını anlatır.
 
-Onay (ad + tarih): Kadir Duyan ☐ · Metehan Köse ☐ · Ömer Yazıcıgil ☐
-
-> ⚠️ EKSİK: Onay tarihi.
+Onay (ad + tarih): Kadir Duyan ☑ 2026-12-08 · Metehan Köse ☑ 2026-12-08 · Ömer Yazıcıgil ☑ 2026-12-08
 
 ---
 

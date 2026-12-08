@@ -573,54 +573,54 @@ BÜTÜN SAYILAR
   satır  652  15               bulundu: olcumler.csv
   satır  653  16               bulundu: olcumler.csv
   satır  654  17               bulundu: olcumler.csv
-  satır  668  4.0              sürüm (atlandı)
-  satır  670  3.5.3            sürüm (atlandı)
+  satır  667  4.0              sürüm (atlandı)
+  satır  669  3.5.3            sürüm (atlandı)
+  satır  676  7.0              sürüm (atlandı)
   satır  677  7.0              sürüm (atlandı)
   satır  678  7.0              sürüm (atlandı)
-  satır  679  7.0              sürüm (atlandı)
+  satır  679  8.15             sürüm (atlandı)
   satır  680  8.15             sürüm (atlandı)
   satır  681  8.15             sürüm (atlandı)
-  satır  682  8.15             sürüm (atlandı)
-  satır  702  17               bulundu: olcumler.csv
-  satır  714  8601             açıklandı: ISO 8601 tarih standardının adı, ölçüm değil
-  satır  716  20               bulundu: olcumler.csv
-  satır  717  500              bulundu: olcumler.csv
-  satır  718  20               bulundu: olcumler.csv
-  satır  718  200              bulundu: senaryo kartı
-  satır  722  500              bulundu: olcumler.csv
-  satır  722  20               bulundu: olcumler.csv
-  satır  722  500              bulundu: olcumler.csv
-  satır  783  41,21            bulundu: olcumler.csv
-  satır  783  40,40            bulundu: diğer kanıt dosyası
-  satır  783  27,59            bulundu: olcumler.csv
-  satır  783  26,39            bulundu: diğer kanıt dosyası
-  satır  783  23,98            bulundu: diğer kanıt dosyası
-  satır  783  25,14            bulundu: diğer kanıt dosyası
-  satır  784  1,24             bulundu: olcumler.csv
-  satır  784  1,62             bulundu: diğer kanıt dosyası
-  satır  784  1,66             bulundu: olcumler.csv
-  satır  784  2,11             bulundu: diğer kanıt dosyası
-  satır  784  2,40             bulundu: olcumler.csv
-  satır  784  3,02             bulundu: olcumler.csv
-  satır  790  2,10             bulundu: olcumler.csv
-  satır  791  1,15             bulundu: olcumler.csv
-  satır  792  1,00             bulundu: olcumler.csv
-  satır  793  1,18             bulundu: olcumler.csv
-  satır  794  1,15             bulundu: olcumler.csv
-  satır  800  0,109            bulundu: olcumler.csv
-  satır  800  0,445            bulundu: olcumler.csv
-  satır  801  0,145            bulundu: olcumler.csv
-  satır  801  0,170            bulundu: olcumler.csv
-  satır  802  0,089            bulundu: olcumler.csv
-  satır  802  0,166            bulundu: olcumler.csv
-  satır  803  20               bulundu: olcumler.csv
-  satır  803  0,110            bulundu: olcumler.csv
-  satır  803  0,142            bulundu: olcumler.csv
-  satır  804  0,086            bulundu: olcumler.csv
-  satır  804  0,108            bulundu: olcumler.csv
-  satır  805  0,099            bulundu: olcumler.csv
-  satır  805  0,124            bulundu: olcumler.csv
-  satır  806  0,086            bulundu: olcumler.csv
+  satır  701  17               bulundu: olcumler.csv
+  satır  713  8601             açıklandı: ISO 8601 tarih standardının adı, ölçüm değil
+  satır  715  20               bulundu: olcumler.csv
+  satır  716  500              bulundu: olcumler.csv
+  satır  717  20               bulundu: olcumler.csv
+  satır  717  200              bulundu: senaryo kartı
+  satır  721  500              bulundu: olcumler.csv
+  satır  721  20               bulundu: olcumler.csv
+  satır  721  500              bulundu: olcumler.csv
+  satır  782  41,21            bulundu: olcumler.csv
+  satır  782  40,40            bulundu: diğer kanıt dosyası
+  satır  782  27,59            bulundu: olcumler.csv
+  satır  782  26,39            bulundu: diğer kanıt dosyası
+  satır  782  23,98            bulundu: diğer kanıt dosyası
+  satır  782  25,14            bulundu: diğer kanıt dosyası
+  satır  783  1,24             bulundu: olcumler.csv
+  satır  783  1,62             bulundu: diğer kanıt dosyası
+  satır  783  1,66             bulundu: olcumler.csv
+  satır  783  2,11             bulundu: diğer kanıt dosyası
+  satır  783  2,40             bulundu: olcumler.csv
+  satır  783  3,02             bulundu: olcumler.csv
+  satır  789  2,10             bulundu: olcumler.csv
+  satır  790  1,15             bulundu: olcumler.csv
+  satır  791  1,00             bulundu: olcumler.csv
+  satır  792  1,18             bulundu: olcumler.csv
+  satır  793  1,15             bulundu: olcumler.csv
+  satır  799  0,109            bulundu: olcumler.csv
+  satır  799  0,445            bulundu: olcumler.csv
+  satır  800  0,145            bulundu: olcumler.csv
+  satır  800  0,170            bulundu: olcumler.csv
+  satır  801  0,089            bulundu: olcumler.csv
+  satır  801  0,166            bulundu: olcumler.csv
+  satır  802  20               bulundu: olcumler.csv
+  satır  802  0,110            bulundu: olcumler.csv
+  satır  802  0,142            bulundu: olcumler.csv
+  satır  803  0,086            bulundu: olcumler.csv
+  satır  803  0,108            bulundu: olcumler.csv
+  satır  804  0,099            bulundu: olcumler.csv
+  satır  804  0,124            bulundu: olcumler.csv
+  satır  805  0,086            bulundu: olcumler.csv
+  satır  805  0,108            bulundu: olcumler.csv
   satır  806  0,108            bulundu: olcumler.csv
-  satır  807  0,108            bulundu: olcumler.csv
-  satır  807  0,146            bulundu: olcumler.csv
+  satır  806  0,146            bulundu: olcumler.csv
