@@ -79,7 +79,7 @@ lang: tr
 - Yapay zekâ payı: kod %… · metin %…
 :::
 ::: {.s .turuncu .dar style="flex:0 0 4.2in"}
-[588]{.n} [rapordaki sayı kanıt dosyasıyla denetlendi]{.e} [bulunamayan: 0]{.k}
+[0]{.n} [kanıt dosyasında bulunamayan sayı]{.e} [rapordaki her sayı denetlendi]{.k}
 :::
 :::
 

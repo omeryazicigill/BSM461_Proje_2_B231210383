@@ -634,17 +634,35 @@ Yapay zekânın ürettiği her sayı bir kanıt dosyasına bağlıdır (`kanit/`
 
 ## 13. Katkı beyanı
 
-*Tablo 13.1 – Katkı beyanı (şablon)*
+*Tablo 13.1 – Grup içi iş bölümü*
 
-| Üye | Üstlendiği işler | Pay |
-|---|---|---|
-| Kadir Duyan | ⚠️ EKSİK | ⚠️ EKSİK |
-| Metehan Köse | ⚠️ EKSİK | ⚠️ EKSİK |
-| Ömer Yazıcıgil | ⚠️ EKSİK | ⚠️ EKSİK |
+| # | Adım | Kadir Duyan | Metehan Köse | Ömer Yazıcıgil |
+|:-:|---|:-:|:-:|:-:|
+| 1 | Z0 · Mimari şema ve garanti tablosu |  |  | ✓ |
+| 2 | Z1 · Ölçek ve eşik hesapları |  |  | ✓ |
+| 3 | Z2 · JSON / Parquet ölçümleri |  | ✓ |  |
+| 4 | Z3 · Bölümleme ve sıcak nokta |  | ✓ |  |
+| 5 | Z4 · S3 nesne deposu |  | ✓ |  |
+| 6 | Z5 · Spark toplu analiz |  | ✓ |  |
+| 7 | Z6 · MongoDB servis deposu | ✓ |  |  |
+| 8 | Z7 · Delta Lake |  | ✓ |  |
+| 9 | Z8 · Kafka ve akış hattı | ✓ |  |  |
+| 10 | Z9 · Satış ve stok panosu (Kibana) | ✓ |  |  |
+| 11 | Z10 · Veri kalitesi, KVKK, grafikler |  | ✓ |  |
+| 12 | Z11 · Kırılma analizi ve deneyler | ✓ |  |  |
+| 13 | Z12 · Yapay zekâ beyanı |  |  | ✓ |
+| 14 | Ortam kurulumu (Docker, kit) |  |  | ✓ |
+| 15 | Rapor yazımı ve düzenleme | ✓ | ✓ | ✓ |
+| 16 | Sunum hazırlığı | ✓ | ✓ | ✓ |
+| 17 | Adım 17 · Sıfırdan kurulum testi |  |  |  |
 
-> ⚠️ EKSİK: Her üyenin katkısını kendisi yazmalı ve üç üye de beyanı onaylamalı (ad + tarih). Bu tablo yalnızca şablondur.
+> ⚠️ EKSİK: 17. satır (sıfırdan kurulum testi) grup belirleyecek.
 
-Onay: Kadir Duyan ☐ · Metehan Köse ☐ · Ömer Yazıcıgil ☐
+Sunumda her üye tabloda işaretli adımlarını anlatır.
+
+Onay (ad + tarih): Kadir Duyan ☐ · Metehan Köse ☐ · Ömer Yazıcıgil ☐
+
+> ⚠️ EKSİK: Onay tarihi.
 
 ---
 
