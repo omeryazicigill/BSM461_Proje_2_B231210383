@@ -258,8 +258,8 @@ if a.sablon == "satis":
     with open(EXPLAIN, "w", encoding="utf-8") as f:
         f.write(tampon.getvalue())
     plan = tampon.getvalue()
-    print(f"\nexplain çıktıları: kanit/explain-1.txt · BroadcastHashJoin: {plan.count('BroadcastHashJoin (')} · "
-          f"SortMergeJoin: {plan.count('SortMergeJoin (')} · Exchange: {plan.count('Exchange (')} · "
+    print(f"\nexplain çıktıları: kanit/explain-1.txt · BroadcastHashJoin geçişi: {plan.count('BroadcastHashJoin')} · "
+          f"SortMergeJoin: {plan.count('SortMergeJoin')} · Exchange: {plan.count('Exchange ')} · "
           f"InMemoryTableScan: {plan.count('InMemoryTableScan (')}")
 
 # ── 7. Çarpıklık kontrolü (H3, H7) ─────────────────────────────────────────

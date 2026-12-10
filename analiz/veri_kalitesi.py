@@ -115,6 +115,11 @@ def incele(kaynak, satir_listesi):
             icerik_sid[icerik].add(g["siparis_id"])
             sid_icerik[g["siparis_id"]].add(icerik)
         diger["zaman: " + g["olay_zamani"][:10]] += 1
+    if toplam == 0:
+        yaz(f"=== {kaynak} ===")
+        yaz("satır: 0 · kayıt bulunamadı, veri kalitesi hesabı atlandı.")
+        return akibet
+
     fazla = sum(n - 1 for n in kopya.values() if n > 1)
     diger["aynı ürüne birden çok fiyat (ürün)"] = sum(1 for v in fiyatlar.values() if len(v) > 1)
     diger["aynı içerik, farklı siparis_id (grup)"] = sum(1 for v in icerik_sid.values() if len(v) > 1)
@@ -144,7 +149,8 @@ def incele(kaynak, satir_listesi):
         if not ad.startswith("zaman"):
             yaz(f"  {ad:<46}{n:>10,}")
     gunler = sorted((a[7:], n) for a, n in diger.items() if a.startswith("zaman"))
-    yaz(f"  olay_zamani günleri (UTC): {gunler[0][0]} … {gunler[-1][0]} ({len(gunler)} gün)")
+    if gunler:
+        yaz(f"  olay_zamani günleri (UTC): {gunler[0][0]} … {gunler[-1][0]} ({len(gunler)} gün)")
     yaz()
     return akibet
 
@@ -185,22 +191,26 @@ from confluent_kafka import Consumer, TopicPartition
 c = Consumer({"bootstrap.servers": "kafka:29092", "group.id": f"z10-sayim-{time.time()}",
               "enable.auto.commit": False, "auto.offset.reset": "earliest"})
 meta = c.list_topics("satislar", timeout=10).topics["satislar"].partitions
-sonlar = {p: c.get_watermark_offsets(TopicPartition("satislar", p), timeout=10)[1] for p in meta}
-c.assign([TopicPartition("satislar", p, 0) for p in meta])
+araliklar = {p: c.get_watermark_offsets(TopicPartition("satislar", p), timeout=10) for p in meta}
+c.assign([TopicPartition("satislar", p, ilk) for p, (ilk, son) in araliklar.items() if ilk < son])
 
 
 def kafka_satirlar():
-    kalan = {p: s for p, s in sonlar.items() if s > 0}
+    kalan = {p: son for p, (ilk, son) in araliklar.items() if ilk < son}
     while kalan:
         m = c.poll(5)
         if m is None or m.error():
             continue
-        yield m.value()
-        if m.offset() + 1 >= sonlar[m.partition()]:
-            kalan.pop(m.partition(), None)
+        bolum = m.partition()
+        if bolum not in kalan:
+            continue
+        if m.offset() < kalan[bolum]:
+            yield m.value()
+        if m.offset() + 1 >= kalan[bolum]:
+            kalan.pop(bolum)
 
 
-yaz(f"Akış kaynağı: Kafka 'satislar' ({len(meta)} bölüm, toplam {sum(sonlar.values()):,} mesaj, okuma anı sonları)")
+yaz(f"Akış kaynağı: Kafka 'satislar' ({len(meta)} bölüm, toplam {sum(son - ilk for ilk, son in araliklar.values()):,} offset, okuma anı aralıkları)")
 yaz()
 incele("AKIŞ Kafka satislar", kafka_satirlar())
 c.close()

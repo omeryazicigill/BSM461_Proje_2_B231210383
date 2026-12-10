@@ -217,9 +217,11 @@ def main():
                 durum = "BULUNAMADI"
             sonuclar.append((satir_no, metin, durum, ham_satir.strip()[:90]))
 
-    # Resim yolları: ![...](yol) → docs/ klasörüne göre
+    # Markdown ve HTML resim yolları → docs/ klasörüne göre
     resimler = []
-    for yol in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", ham_rapor):
+    yollar = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", ham_rapor)
+    yollar += re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', ham_rapor)
+    for yol in yollar:
         tam = os.path.normpath(os.path.join(PROJE, "docs", yol))
         resimler.append((yol, os.path.exists(tam)))
 

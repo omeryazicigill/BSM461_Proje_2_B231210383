@@ -1,6 +1,6 @@
 # Kit dosyası değil. Docker Desktop 4.99'da konteyner içinde "localhost" önce ::1 (IPv6)
 # adresine çözülüyor, SeaweedFS yalnızca IPv4'te dinlediği için kitin s3 healthcheck'i
-# hep "Connection refused" alıyordu. Sadece adresi 127.0.0.1 yapıyoruz.
+# hep "Connection refused" alıyordu.
 services:
   s3:
     healthcheck:
@@ -12,3 +12,7 @@ services:
   kafka:
     environment:
       KAFKA_LOG_DIRS: /var/lib/kafka/data
+
+  # Deneyde kullanılan yama sürümünü sabitle.
+  mongo:
+    image: mongo:7.0.48

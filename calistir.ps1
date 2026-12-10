@@ -19,15 +19,33 @@ $KONU = "satislar"
 $PAKETLER = "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3,org.apache.hadoop:hadoop-aws:3.3.4,io.delta:delta-spark_2.12:3.2.1,org.mongodb.spark:mongo-spark-connector_2.12:10.4.1"
 $PROFILLER = @("--profile", "servis", "--profile", "arama", "--profile", "pano")
 
+function Spark-Submit {
+    param([string[]]$SparkArgumanlari)
+
+    docker compose exec -T spark spark-submit @SparkArgumanlari 2>&1 | ForEach-Object {
+        $satir = $_.ToString()
+        if ($satir -notmatch '^Picked up JAVA_TOOL_OPTIONS:') {
+            Write-Host $satir
+        }
+    }
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+
 function Konu-Olustur {
     # Konu yoksa 6 bölümle oluştur (konu yokken başlayan akış işi çöker)
     docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 `
         --create --if-not-exists --topic $KONU --partitions 6 --replication-factor 1
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
 switch ($Komut) {
     "baslat" {
+        docker compose version --short | Out-Null
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        docker info --format "{{.ServerVersion}}" | Out-Null
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         docker compose --profile servis up -d
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         Konu-Olustur
         Write-Host "Servisler basladi. Simdi: .\calistir.ps1 dogrula"
     }
@@ -36,7 +54,7 @@ switch ($Komut) {
         $adet = if ($Secenek1) { $Secenek1 } else { "3000000" }
         docker compose exec -T araclar python araclar/uretici.py --grup $GRUP --sablon $SABLON --toplu $adet --gun 14
     }
-    "toplu" { docker compose exec -T spark spark-submit is/toplu_is.py --sablon $SABLON }
+    "toplu" { Spark-Submit @("is/toplu_is.py", "--sablon", $SABLON) }
     "mongo" { docker compose exec -T araclar python is/mongodb_yukle.py }
     "sorgu" { docker compose exec -T araclar python is/mongodb_sorgular.py }
     "uretici" {
@@ -48,10 +66,9 @@ switch ($Komut) {
     "akis" {
         $sure = if ($Secenek1) { $Secenek1 } else { "0" }
         Konu-Olustur
-        docker compose exec spark spark-submit --conf "spark.jars.packages=$PAKETLER" `
-            is/akis_iskelet.py --sablon $SABLON --cikti tam --sure $sure
+        Spark-Submit @("--conf", "spark.jars.packages=$PAKETLER", "is/akis_iskelet.py", "--sablon", $SABLON, "--cikti", "tam", "--sure", $sure)
     }
-    "akis-dogrula" { docker compose exec -T spark spark-submit is/akis_dogrula.py --konu $KONU }
+    "akis-dogrula" { Spark-Submit @("is/akis_dogrula.py", "--konu", $KONU) }
     "pano" {
         docker compose @PROFILLER up -d
         Write-Host "Kibana'nin acilmasi bekleniyor (1-3 dk)..."

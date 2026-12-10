@@ -241,3 +241,82 @@ tarih,bilesen,ne_olculdu,deger,birim,kac_kez,veri_boyutu,kaynak_dosya,not
 2026-11-20,olay hızı · Z11-C,en uzun mikro-yığın / en yüksek işleme hızı,"6,8 sn / 25211",sn / olay/sn,1,"yığın başına ≤ 87.180 satır, tetik 30 sn",kanit/kirilma-deneyi-hiz.csv,"tetik hiç aşılmadı; kayıp 0, iki kez 0"
 2026-11-20,olay hızı · Z11-C,spark kapsayıcısı bellek (en yüksek örnek),1.947,GiB,6,2.750 olay/sn,kanit/kirilma-deneyi-hiz.txt,"docker stats, 20 sn'de bir"
 2026-11-20,olay hızı · Z11-C,konu yokken başlayan akış işi,çöktü 1 sn'de,—,1,deney-hiz,kanit/kirilma-deneyi-hiz-deneme1.txt,UnknownTopicOrPartition → 3 sorgu terminated
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a) kritik stok · p50,0.088,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a) kritik stok · p95,0.124,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a) kritik stok · p99,0.273,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a) kritik stok · en büyük,5.530,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a') indekssiz alan · p50,0.139,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a') indekssiz alan · p95,0.178,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a') indekssiz alan · p99,0.355,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(a') indekssiz alan · en büyük,7.048,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(b) tek ürün stoğu · p50,0.080,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(b) tek ürün stoğu · p95,0.115,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(b) tek ürün stoğu · p99,0.251,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(b) tek ürün stoğu · en büyük,6.271,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(c) mağaza cirosu, 20 sıralı · p50",0.110,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(c) mağaza cirosu, 20 sıralı · p95",0.150,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(c) mağaza cirosu, 20 sıralı · p99",0.320,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(c) mağaza cirosu, 20 sıralı · en büyük",6.746,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(c') tek mağaza · p50,0.080,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(c') tek mağaza · p95,0.113,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(c') tek mağaza · p99,0.243,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(c') tek mağaza · en büyük,6.529,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(d) en çok satan 10 · p50,0.094,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(d) en çok satan 10 · p95,0.131,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(d) en çok satan 10 · p99,0.278,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,(d) en çok satan 10 · en büyük,14.071,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e1) stok + kategori, gömülü · p50",0.082,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e1) stok + kategori, gömülü · p95",0.116,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e1) stok + kategori, gömülü · p99",0.247,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e1) stok + kategori, gömülü · en büyük",4.553,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e2) stok + kategori, $lookup · p50",0.108,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e2) stok + kategori, $lookup · p95",0.159,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e2) stok + kategori, $lookup · p99",0.357,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,"(e2) stok + kategori, $lookup · en büyük",5.794,ms,1,174229 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 40 olay/sn,8 sorgu arasındaki en yüksek p99,0.357,ms,1,8 sorgu türü / 150 sn,kanit/yuk_altinda_olcum.txt,
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a) kritik stok · p50,0.088,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a) kritik stok · p95,0.131,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a) kritik stok · p99,0.312,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a) kritik stok · en büyük,11.784,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a') indekssiz alan · p50,0.137,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a') indekssiz alan · p95,0.181,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a') indekssiz alan · p99,0.406,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(a') indekssiz alan · en büyük,10.442,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(b) tek ürün stoğu · p50,0.081,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(b) tek ürün stoğu · p95,0.121,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(b) tek ürün stoğu · p99,0.286,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(b) tek ürün stoğu · en büyük,19.153,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(c) mağaza cirosu, 20 sıralı · p50",0.110,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(c) mağaza cirosu, 20 sıralı · p95",0.158,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(c) mağaza cirosu, 20 sıralı · p99",0.366,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(c) mağaza cirosu, 20 sıralı · en büyük",4.448,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(c') tek mağaza · p50,0.080,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(c') tek mağaza · p95,0.120,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(c') tek mağaza · p99,0.274,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(c') tek mağaza · en büyük,5.020,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(d) en çok satan 10 · p50,0.094,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(d) en çok satan 10 · p95,0.138,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(d) en çok satan 10 · p99,0.320,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,(d) en çok satan 10 · en büyük,5.625,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e1) stok + kategori, gömülü · p50",0.082,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e1) stok + kategori, gömülü · p95",0.122,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e1) stok + kategori, gömülü · p99",0.275,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e1) stok + kategori, gömülü · en büyük",5.460,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e2) stok + kategori, $lookup · p50",0.109,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e2) stok + kategori, $lookup · p95",0.171,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e2) stok + kategori, $lookup · p99",0.414,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,"(e2) stok + kategori, $lookup · en büyük",19.408,ms,1,170754 sorgu / 150 sn,kanit/yuk_altinda_olcum.txt,"Aynı sunucu, farklı veritabanına yazma, yerel istemci"
+2026-12-08,MongoDB yük altında · Z6 · 320 olay/sn,8 sorgu arasındaki en yüksek p99,0.414,ms,1,8 sorgu türü / 150 sn,kanit/yuk_altinda_olcum.txt,
+2026-12-08,Kibana canlı demo · Z9,Olay → Elasticsearch görünürlüğü · en düşük,13.1,sn,1,6 işaret olayı,kanit/yuk_altinda_olcum.txt,Elasticsearch görünürlüğü ölçüldü
+2026-12-08,Kibana canlı demo · Z9,Olay → Elasticsearch görünürlüğü · ortalama,47.5,sn,1,6 işaret olayı,kanit/yuk_altinda_olcum.txt,Elasticsearch görünürlüğü ölçüldü
+2026-12-08,Kibana canlı demo · Z9,Olay → Elasticsearch görünürlüğü · en yüksek,68.3,sn,1,6 işaret olayı,kanit/yuk_altinda_olcum.txt,Elasticsearch görünürlüğü ölçüldü
+2026-12-08,Kibana canlı demo · Z9,bsm461-spark tepe bellek,1957.9,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Kapsayıcı başına tepe
+2026-12-08,Kibana canlı demo · Z9,bsm461-es tepe bellek,1494.0,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Kapsayıcı başına tepe
+2026-12-08,Kibana canlı demo · Z9,bsm461-kafka tepe bellek,831.7,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Kapsayıcı başına tepe
+2026-12-08,Kibana canlı demo · Z9,bsm461-kibana tepe bellek,677.8,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Kapsayıcı başına tepe
+2026-12-08,Kibana canlı demo · Z9,bsm461-s3 tepe bellek,624.2,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Kapsayıcı başına tepe
+2026-12-08,Kibana canlı demo · Z9,bsm461-mongo tepe bellek,272.7,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Kapsayıcı başına tepe
+2026-12-08,Kibana canlı demo · Z9,bsm461-araclar tepe bellek,229.6,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Kapsayıcı başına tepe
+2026-12-08,Kibana canlı demo · Z9,Eşzamanlı toplam tepe bellek,5780.7,MiB,1,244 örnek,kanit/canli_demo_bellek.txt,Aynı anda alınan örneklerin toplamı
+2026-12-08,Kibana canlı demo · Z9,Eşzamanlı toplam tepe bellek,5.65,GiB,1,244 örnek,kanit/canli_demo_bellek.txt,Aynı anda alınan örneklerin toplamı
+2026-12-08,Kibana canlı demo · Z9,Eşzamanlı toplam tepe bellek,72.9,%,1,244 örnek,kanit/canli_demo_bellek.txt,Aynı anda alınan örneklerin toplamı

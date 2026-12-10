@@ -1,7 +1,7 @@
 # MongoDB servis deposu — Z6 (grup B231210383, şablon satis)
 
 **Kurulum:**
-- Kitin `servis` profili kullanıldı: `mongo:7.0`, port 27017, birim `mongo-veri`.
+- Kitin `servis` profili kullanıldı: `mongo:7.0.48`, port 27017, birim `mongo-veri`.
 - Tek düğüm, replica set yok, kimlik doğrulama yok.
 
 ```bash
@@ -27,7 +27,7 @@ Gecikme sınırı senaryo kartından geliyor: **servis sorgusu p99 ≤ 200 ms**.
 | (b) Tek ürünün güncel stoğu | Satış noktası, sipariş ekranı | Çok sık (her satışta) | `stok` · `_id` |
 | (c) Mağaza bazlı ciro (sıralı liste / tek mağaza) | Yönetim panosu | Dakikada bir | `magaza_satis` · `{net_ciro: -1}`, `_id` |
 | (d) En çok satan 10 ürün | Yönetim panosu | Dakikada bir | `urun_satis` · `{toplam_adet: -1}` |
-| (e) Mağazanın saatlik cirosu | Pano (akış) | Her yeni pencerede | `magaza_saatlik_ciro` · `{magaza_id: 1, saat: 1}` benzersiz. **Şimdilik boş.** Akış hattı (Z8) dolduracak |
+| (e) Mağazanın saatlik cirosu | Pano (akış) | Her yeni pencerede | `magaza_saatlik_ciro` · `{magaza_id: 1, saat: 1}` benzersiz. Akış hattı (Z8) günceller |
 
 ## 2. Koleksiyonlar ve gerçek belge örnekleri
 

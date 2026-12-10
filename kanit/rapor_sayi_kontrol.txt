@@ -1,17 +1,16 @@
 RAPOR SAYI KONTROLÜ — docs/rapor.md
 Betik: analiz/rapor_sayi_kontrol.py
-Aranan kanıt: olcumler.csv, senaryo.txt ve 99 diğer kanıt dosyası
+Aranan kanıt: olcumler.csv, senaryo.txt ve 98 diğer kanıt dosyası
 12'ye kadar tam sayılar, sürüm numaraları, tarih/saat, kod ve dosya adları aranmadı.
 
 ÖZET
   açıklandı              7
-  bulundu                543
-  hesap                  22
-  sürüm (atlandı)        51
-  toplam                 623
+  bulundu                556
+  hesap                  21
+  sürüm (atlandı)        52
+  toplam                 636
 
 RESİM YOLLARI
-  VAR   ../kanit/mimari.png
   VAR   ../kanit/spark-ui-stages.png
   VAR   ../kanit/kibana-pano-tam.png
   VAR   ../analiz/cikti/grafik_1_en_cok_satan.png
@@ -19,6 +18,8 @@ RESİM YOLLARI
   VAR   ../analiz/cikti/grafik_3_kusur_turleri.png
   VAR   ../analiz/cikti/grafik_4_saatlik_satis.png
   VAR   ../kanit/kirilma-deneyi.png
+  VAR   ../kanit/ortam.png
+  VAR   ../kanit/mimari.png
 
 BULUNAMAYAN SAYILAR (düzeltilmeli ya da işaretlenmeli)
   yok
@@ -51,81 +52,86 @@ BÜTÜN SAYILAR
   satır   67  84               bulundu: olcumler.csv
   satır   67  2.750            bulundu: olcumler.csv
   satır   73  3.1              sürüm (atlandı)
-  satır   90  3.12             sürüm (atlandı)
-  satır   90  2.6.1            sürüm (atlandı)
-  satır   91  4.0.0            sürüm (atlandı)
-  satır   92  4.48             sürüm (atlandı)
-  satır   93  3.5.3            sürüm (atlandı)
-  satır   94  3.2.1            sürüm (atlandı)
-  satır   95  7.0.48           sürüm (atlandı)
-  satır   96  10.4.1           sürüm (atlandı)
-  satır   97  4.10.1           sürüm (atlandı)
-  satır   97  1.1.3            sürüm (atlandı)
-  satır   97  8.15.1           sürüm (atlandı)
-  satır   97  30               bulundu: olcumler.csv
-  satır   98  8.15.3           sürüm (atlandı)
-  satır   98  8.15.3           sürüm (atlandı)
-  satır  100  3.2              sürüm (atlandı)
-  satır  108  84               bulundu: olcumler.csv
-  satır  111  78,3             bulundu: olcumler.csv
-  satır  117  103,0            bulundu: olcumler.csv
-  satır  122  0,1              bulundu: olcumler.csv
-  satır  127  3.3              sürüm (atlandı)
-  satır  134  1095             bulundu: senaryo kartı
-  satır  145  40               bulundu: olcumler.csv
-  satır  145  1095             bulundu: senaryo kartı
-  satır  145  154,33           bulundu: olcumler.csv
-  satır  145  20.000           bulundu: olcumler.csv
-  satır  145  24               bulundu: olcumler.csv
-  satır  147  86.400           hesap
-  satır  147  154,33           bulundu: olcumler.csv
-  satır  149  100              bulundu: olcumler.csv
-  satır  151  40               bulundu: olcumler.csv
-  satır  151  320              bulundu: olcumler.csv
-  satır  151  400              bulundu: diğer kanıt dosyası
-  satır  151  3.200            bulundu: diğer kanıt dosyası
-  satır  151  4.000            bulundu: diğer kanıt dosyası
-  satır  151  32.000           bulundu: diğer kanıt dosyası
-  satır  152  0,049            hesap
-  satır  152  0,494            hesap
-  satır  152  4,94             bulundu: diğer kanıt dosyası
-  satır  153  3.456.000        hesap
-  satır  153  34.560.000       hesap
-  satır  153  345.600.000      hesap
-  satır  154  0,533            hesap
-  satır  154  5,33             hesap
-  satır  154  53,3             hesap
-  satır  155  1095             bulundu: senaryo kartı
-  satır  155  0,584            hesap
-  satır  155  5,84             hesap
-  satır  155  58,4             hesap
+  satır   91  3.12             sürüm (atlandı)
+  satır   91  2.6.1            sürüm (atlandı)
+  satır   92  4.0.0            sürüm (atlandı)
+  satır   93  4.48             sürüm (atlandı)
+  satır   94  3.5.3            sürüm (atlandı)
+  satır   95  3.2.1            sürüm (atlandı)
+  satır   96  7.0.48           sürüm (atlandı)
+  satır   97  10.4.1           sürüm (atlandı)
+  satır   98  4.10.1           sürüm (atlandı)
+  satır   98  1.1.3            sürüm (atlandı)
+  satır   98  8.15.1           sürüm (atlandı)
+  satır   98  30               bulundu: olcumler.csv
+  satır   99  8.15.3           sürüm (atlandı)
+  satır   99  8.15.3           sürüm (atlandı)
+  satır  101  3.2              sürüm (atlandı)
+  satır  109  84               bulundu: olcumler.csv
+  satır  112  78,3             bulundu: olcumler.csv
+  satır  118  103,0            bulundu: olcumler.csv
+  satır  123  0,1              bulundu: olcumler.csv
+  satır  128  3.3              sürüm (atlandı)
+  satır  135  1095             bulundu: senaryo kartı
+  satır  146  40               bulundu: olcumler.csv
+  satır  146  1095             bulundu: senaryo kartı
+  satır  146  154,33           bulundu: olcumler.csv
+  satır  146  20.000           bulundu: olcumler.csv
+  satır  146  24               bulundu: olcumler.csv
+  satır  148  86.400           hesap
+  satır  148  154,33           bulundu: olcumler.csv
+  satır  150  100              bulundu: olcumler.csv
+  satır  152  40               bulundu: olcumler.csv
+  satır  152  320              bulundu: olcumler.csv
+  satır  152  400              bulundu: diğer kanıt dosyası
+  satır  152  3.200            bulundu: diğer kanıt dosyası
+  satır  152  4.000            bulundu: diğer kanıt dosyası
+  satır  152  32.000           bulundu: diğer kanıt dosyası
+  satır  153  0,049            hesap
+  satır  153  0,494            hesap
+  satır  153  4,94             bulundu: diğer kanıt dosyası
+  satır  154  3.456.000        hesap
+  satır  154  34.560.000       hesap
+  satır  154  345.600.000      hesap
+  satır  155  0,533            hesap
+  satır  155  5,33             hesap
+  satır  155  53,3             hesap
   satır  156  1095             bulundu: senaryo kartı
-  satır  156  1,75             bulundu: diğer kanıt dosyası
-  satır  156  17,5             hesap
-  satır  156  175              bulundu: diğer kanıt dosyası
+  satır  156  0,584            hesap
+  satır  156  5,84             hesap
+  satır  156  58,4             hesap
   satır  157  1095             bulundu: senaryo kartı
-  satır  157  9,93             bulundu: olcumler.csv
-  satır  157  37,6             hesap
-  satır  157  376              bulundu: diğer kanıt dosyası
-  satır  157  3,76             bulundu: diğer kanıt dosyası
-  satır  159  9,93             bulundu: olcumler.csv
-  satır  159  3.000.000        bulundu: olcumler.csv
-  satır  161  320              bulundu: olcumler.csv
-  satır  161  120              bulundu: olcumler.csv
-  satır  161  200              bulundu: senaryo kartı
-  satır  165  0,584            hesap
-  satır  165  691              bulundu: diğer kanıt dosyası
-  satır  165  1,75             bulundu: diğer kanıt dosyası
-  satır  165  37,6             hesap
-  satır  166  17.946           bulundu: olcumler.csv
-  satır  166  25.211           bulundu: olcumler.csv
+  satır  157  1,75             bulundu: diğer kanıt dosyası
+  satır  157  17,5             hesap
+  satır  157  175              bulundu: diğer kanıt dosyası
+  satır  158  1095             bulundu: senaryo kartı
+  satır  158  9,93             bulundu: olcumler.csv
+  satır  158  37,6             hesap
+  satır  158  376              bulundu: diğer kanıt dosyası
+  satır  158  3,76             bulundu: diğer kanıt dosyası
+  satır  160  9,93             bulundu: olcumler.csv
+  satır  160  3.000.000        bulundu: olcumler.csv
+  satır  162  320              bulundu: olcumler.csv
+  satır  162  120              bulundu: olcumler.csv
+  satır  162  200              bulundu: senaryo kartı
+  satır  164  100              bulundu: olcumler.csv
+  satır  164  100              bulundu: olcumler.csv
+  satır  164  500              bulundu: olcumler.csv
+  satır  164  500              bulundu: olcumler.csv
+  satır  164  18               bulundu: olcumler.csv
+  satır  166  584              bulundu: diğer kanıt dosyası
+  satır  166  691              bulundu: diğer kanıt dosyası
+  satır  166  1,75             bulundu: diğer kanıt dosyası
+  satır  166  37,6             hesap
   satır  166  320              bulundu: olcumler.csv
-  satır  166  100              bulundu: olcumler.csv
-  satır  166  32.000           bulundu: diğer kanıt dosyası
-  satır  167  1095             bulundu: senaryo kartı
   satır  167  5,84             hesap
-  satır  167  100              bulundu: olcumler.csv
-  satır  167  58,4             hesap
+  satır  167  376              bulundu: diğer kanıt dosyası
+  satır  168  100              bulundu: olcumler.csv
+  satır  168  58,4             hesap
+  satır  168  3,76             bulundu: diğer kanıt dosyası
+  satır  168  32.000           bulundu: diğer kanıt dosyası
+  satır  168  17.946           bulundu: olcumler.csv
+  satır  168  25.211           bulundu: olcumler.csv
   satır  176  5.1              sürüm (atlandı)
   satır  178  3.000.000        bulundu: olcumler.csv
   satır  178  14               bulundu: olcumler.csv
@@ -199,451 +205,459 @@ BÜTÜN SAYILAR
   satır  211  68,7             bulundu: olcumler.csv
   satır  211  4,5              bulundu: olcumler.csv
   satır  212  1095             bulundu: senaryo kartı
-  satır  215  5.4              sürüm (atlandı)
-  satır  217  2.991.041        bulundu: olcumler.csv
-  satır  219  2.808.632        bulundu: olcumler.csv
+  satır  213  7.014            bulundu: olcumler.csv
+  satır  213  14               bulundu: olcumler.csv
+  satır  217  5.4              sürüm (atlandı)
   satır  219  2.991.041        bulundu: olcumler.csv
-  satır  219  182.409          bulundu: olcumler.csv
-  satır  220  3.173.450        bulundu: olcumler.csv
-  satır  220  2.991.041        bulundu: olcumler.csv
-  satır  221  2.994.123        bulundu: diğer kanıt dosyası
+  satır  221  2.808.632        bulundu: olcumler.csv
   satır  221  2.991.041        bulundu: olcumler.csv
+  satır  221  182.409          bulundu: olcumler.csv
+  satır  222  3.173.450        bulundu: olcumler.csv
+  satır  222  2.991.041        bulundu: olcumler.csv
+  satır  223  2.994.123        bulundu: diğer kanıt dosyası
   satır  223  2.991.041        bulundu: olcumler.csv
-  satır  223  38               bulundu: olcumler.csv
-  satır  223  20               bulundu: olcumler.csv
-  satır  223  13               bulundu: olcumler.csv
-  satır  229  2.991.041        bulundu: olcumler.csv
-  satır  231  76               bulundu: olcumler.csv
-  satır  231  38               bulundu: olcumler.csv
-  satır  231  38               bulundu: olcumler.csv
-  satır  231  38               bulundu: olcumler.csv
-  satır  231  103              bulundu: olcumler.csv
-  satır  244  6.1              sürüm (atlandı)
-  satır  246  1,00             bulundu: olcumler.csv
-  satır  248  3.000.000        bulundu: olcumler.csv
-  satır  252  14               bulundu: olcumler.csv
-  satır  252  10,37            bulundu: olcumler.csv
-  satır  252  3,02             bulundu: olcumler.csv
-  satır  253  21               bulundu: olcumler.csv
-  satır  253  10,73            bulundu: olcumler.csv
-  satır  253  1,72             bulundu: olcumler.csv
-  satır  254  501              bulundu: olcumler.csv
-  satır  254  20,11            bulundu: olcumler.csv
-  satır  254  2,16             bulundu: olcumler.csv
-  satır  255  89,95            bulundu: olcumler.csv
-  satır  255  7,52             bulundu: olcumler.csv
-  satır  256  10.245           bulundu: olcumler.csv
+  satır  225  2.991.041        bulundu: olcumler.csv
+  satır  225  38               bulundu: olcumler.csv
+  satır  225  20               bulundu: olcumler.csv
+  satır  225  13               bulundu: olcumler.csv
+  satır  231  2.991.041        bulundu: olcumler.csv
+  satır  233  76               bulundu: olcumler.csv
+  satır  233  38               bulundu: olcumler.csv
+  satır  233  38               bulundu: olcumler.csv
+  satır  233  38               bulundu: olcumler.csv
+  satır  233  103              bulundu: olcumler.csv
+  satır  246  6.1              sürüm (atlandı)
+  satır  248  1,00             bulundu: olcumler.csv
+  satır  250  3.000.000        bulundu: olcumler.csv
+  satır  254  14               bulundu: olcumler.csv
+  satır  254  10,37            bulundu: olcumler.csv
+  satır  254  3,02             bulundu: olcumler.csv
+  satır  255  21               bulundu: olcumler.csv
+  satır  255  10,73            bulundu: olcumler.csv
+  satır  255  1,72             bulundu: olcumler.csv
+  satır  256  501              bulundu: olcumler.csv
+  satır  256  20,11            bulundu: olcumler.csv
   satır  256  2,16             bulundu: olcumler.csv
-  satır  256  1,38             bulundu: olcumler.csv
-  satır  257  294              bulundu: olcumler.csv
-  satır  257  1,12             bulundu: olcumler.csv
-  satır  257  1,15             bulundu: olcumler.csv
-  satır  261  50               bulundu: olcumler.csv
-  satır  261  50               bulundu: olcumler.csv
-  satır  261  50               bulundu: olcumler.csv
-  satır  262  1,00             bulundu: olcumler.csv
-  satır  262  1,18             bulundu: olcumler.csv
-  satır  262  1,15             bulundu: olcumler.csv
-  satır  262  0,35             bulundu: olcumler.csv
-  satır  262  0,40             bulundu: olcumler.csv
-  satır  265  6.2              sürüm (atlandı)
-  satır  267  1095             bulundu: senaryo kartı
-  satır  267  1,75             bulundu: diğer kanıt dosyası
-  satır  269  6.3              sürüm (atlandı)
-  satır  286  6.4              sürüm (atlandı)
-  satır  288  5.877            bulundu: olcumler.csv
-  satır  288  0,196            bulundu: olcumler.csv
-  satır  288  6.205            bulundu: olcumler.csv
-  satır  288  0,207            bulundu: olcumler.csv
-  satır  296  19.174           bulundu: olcumler.csv
-  satır  302  7.1              sürüm (atlandı)
-  satır  304  500              bulundu: olcumler.csv
-  satır  304  20               bulundu: olcumler.csv
-  satır  304  500              bulundu: olcumler.csv
-  satır  310  3.000.000        bulundu: olcumler.csv
-  satır  311  5.877            bulundu: olcumler.csv
-  satır  312  3.082            bulundu: olcumler.csv
-  satır  313  2.991.041        bulundu: olcumler.csv
-  satır  314  1.015            bulundu: olcumler.csv
-  satır  314  1.061            bulundu: olcumler.csv
-  satır  318  7.2              sürüm (atlandı)
-  satır  320  1.623.645        bulundu: diğer kanıt dosyası
-  satır  320  1.691.529.597,45 bulundu: diğer kanıt dosyası
-  satır  320  750.905          bulundu: diğer kanıt dosyası
-  satır  320  2.909.741.894,05 bulundu: diğer kanıt dosyası
-  satır  320  938.548.891,36   bulundu: diğer kanıt dosyası
-  satır  321  4,44             bulundu: diğer kanıt dosyası
-  satır  321  4,31             bulundu: diğer kanıt dosyası
-  satır  321  18               bulundu: olcumler.csv
-  satır  321  4,56             bulundu: diğer kanıt dosyası
-  satır  321  15               bulundu: olcumler.csv
-  satır  322  13               bulundu: olcumler.csv
-  satır  322  966.580.501,36   bulundu: diğer kanıt dosyası
-  satır  322  963.788.007,43   bulundu: diğer kanıt dosyası
-  satır  324  14               bulundu: olcumler.csv
-  satır  324  427              bulundu: diğer kanıt dosyası
-  satır  324  1.181            bulundu: diğer kanıt dosyası
-  satır  326  7.3              sürüm (atlandı)
-  satır  334  84,8             açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stage-detay.png)
-  satır  336  500              bulundu: olcumler.csv
-  satır  337  64               bulundu: diğer kanıt dosyası
-  satır  340  7.4              sürüm (atlandı)
-  satır  348  102,7            bulundu: olcumler.csv
-  satır  348  101,2            bulundu: olcumler.csv
-  satır  348  96,5             bulundu: olcumler.csv
-  satır  348  100,1            bulundu: olcumler.csv
-  satır  349  29,0             bulundu: olcumler.csv
-  satır  349  28,8             bulundu: olcumler.csv
-  satır  349  33,0             bulundu: olcumler.csv
-  satır  349  30,3             bulundu: olcumler.csv
-  satır  351  3,31             bulundu: olcumler.csv
-  satır  351  100,1            bulundu: olcumler.csv
-  satır  351  30,3             bulundu: olcumler.csv
-  satır  351  103.470.216      bulundu: diğer kanıt dosyası
-  satır  353  7.5              sürüm (atlandı)
-  satır  359  115              açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stages.png)
-  satır  359  135              açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stages.png)
-  satır  359  15               bulundu: olcumler.csv
-  satır  359  14               bulundu: olcumler.csv
-  satır  359  1.065            bulundu: diğer kanıt dosyası
-  satır  359  1.294            bulundu: diğer kanıt dosyası
-  satır  359  2.350            bulundu: diğer kanıt dosyası
-  satır  359  6,3              açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stage-detay.png)
-  satır  359  1,7              bulundu: olcumler.csv
-  satır  359  0,9              bulundu: olcumler.csv
-  satır  359  14               bulundu: olcumler.csv
-  satır  361  3,6              bulundu: diğer kanıt dosyası
-  satır  361  20,11            bulundu: olcumler.csv
-  satır  369  8.1              sürüm (atlandı)
-  satır  371  320              bulundu: olcumler.csv
-  satır  371  640              bulundu: olcumler.csv
-  satır  371  60               bulundu: olcumler.csv
-  satır  371  17.945,9         bulundu: olcumler.csv
-  satır  371  18.024,4         bulundu: olcumler.csv
-  satır  373  20,17            bulundu: olcumler.csv
-  satır  373  41,21            bulundu: olcumler.csv
-  satır  373  27,59            bulundu: olcumler.csv
-  satır  373  41               bulundu: olcumler.csv
-  satır  373  28               bulundu: olcumler.csv
-  satır  375  8.2              sürüm (atlandı)
-  satır  379  8.3              sürüm (atlandı)
-  satır  381  30               bulundu: olcumler.csv
-  satır  383  14.997           bulundu: olcumler.csv
-  satır  383  14.997           bulundu: olcumler.csv
-  satır  384  32               bulundu: olcumler.csv
-  satır  384  32               bulundu: olcumler.csv
-  satır  384  27               bulundu: olcumler.csv
-  satır  384  27               bulundu: olcumler.csv
-  satır  384  106              bulundu: olcumler.csv
-  satır  384  106              bulundu: olcumler.csv
-  satır  385  51               bulundu: olcumler.csv
-  satır  385  631              bulundu: olcumler.csv
-  satır  385  194              bulundu: olcumler.csv
-  satır  387  8.4              sürüm (atlandı)
-  satır  387  25               bulundu: olcumler.csv
-  satır  389  30               bulundu: olcumler.csv
-  satır  389  30               bulundu: olcumler.csv
-  satır  389  30               bulundu: olcumler.csv
-  satır  389  30               bulundu: olcumler.csv
-  satır  389  29,5             hesap
-  satır  389  24               bulundu: olcumler.csv
-  satır  389  25               bulundu: olcumler.csv
-  satır  389  50               bulundu: olcumler.csv
-  satır  389  300              bulundu: diğer kanıt dosyası
-  satır  389  15.000           bulundu: diğer kanıt dosyası
-  satır  389  25               bulundu: olcumler.csv
+  satır  257  89,95            bulundu: olcumler.csv
+  satır  257  7,52             bulundu: olcumler.csv
+  satır  258  10.245           bulundu: olcumler.csv
+  satır  258  2,16             bulundu: olcumler.csv
+  satır  258  1,38             bulundu: olcumler.csv
+  satır  259  294              bulundu: olcumler.csv
+  satır  259  1,12             bulundu: olcumler.csv
+  satır  259  1,15             bulundu: olcumler.csv
+  satır  263  50               bulundu: olcumler.csv
+  satır  263  50               bulundu: olcumler.csv
+  satır  263  50               bulundu: olcumler.csv
+  satır  264  1,00             bulundu: olcumler.csv
+  satır  264  1,18             bulundu: olcumler.csv
+  satır  264  1,15             bulundu: olcumler.csv
+  satır  264  0,35             bulundu: olcumler.csv
+  satır  264  0,40             bulundu: olcumler.csv
+  satır  267  6.2              sürüm (atlandı)
+  satır  269  1095             bulundu: senaryo kartı
+  satır  269  1,75             bulundu: diğer kanıt dosyası
+  satır  271  6.3              sürüm (atlandı)
+  satır  282  19               bulundu: olcumler.csv
+  satır  288  6.4              sürüm (atlandı)
+  satır  290  5.877            bulundu: olcumler.csv
+  satır  290  0,196            bulundu: olcumler.csv
+  satır  290  6.205            bulundu: olcumler.csv
+  satır  290  0,207            bulundu: olcumler.csv
+  satır  298  19.174           bulundu: olcumler.csv
+  satır  304  7.1              sürüm (atlandı)
+  satır  306  500              bulundu: olcumler.csv
+  satır  306  20               bulundu: olcumler.csv
+  satır  306  500              bulundu: olcumler.csv
+  satır  312  3.000.000        bulundu: olcumler.csv
+  satır  313  5.877            bulundu: olcumler.csv
+  satır  314  3.082            bulundu: olcumler.csv
+  satır  315  2.991.041        bulundu: olcumler.csv
+  satır  316  1.015            bulundu: olcumler.csv
+  satır  316  1.061            bulundu: olcumler.csv
+  satır  320  7.2              sürüm (atlandı)
+  satır  322  1.623.645        bulundu: diğer kanıt dosyası
+  satır  322  1.691.529.597,45 bulundu: diğer kanıt dosyası
+  satır  322  750.905          bulundu: diğer kanıt dosyası
+  satır  322  2.909.741.894,05 bulundu: diğer kanıt dosyası
+  satır  322  938.548.891,36   bulundu: diğer kanıt dosyası
+  satır  323  4,44             bulundu: diğer kanıt dosyası
+  satır  323  4,31             bulundu: diğer kanıt dosyası
+  satır  323  18               bulundu: olcumler.csv
+  satır  323  4,56             bulundu: diğer kanıt dosyası
+  satır  323  15               bulundu: olcumler.csv
+  satır  324  13               bulundu: olcumler.csv
+  satır  324  966.580.501,36   bulundu: diğer kanıt dosyası
+  satır  324  963.788.007,43   bulundu: diğer kanıt dosyası
+  satır  326  14               bulundu: olcumler.csv
+  satır  326  427              bulundu: diğer kanıt dosyası
+  satır  326  1.181            bulundu: diğer kanıt dosyası
+  satır  328  7.3              sürüm (atlandı)
+  satır  336  84,8             açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stage-detay.png)
+  satır  338  500              bulundu: olcumler.csv
+  satır  339  64               bulundu: diğer kanıt dosyası
+  satır  344  7.4              sürüm (atlandı)
+  satır  352  102,7            bulundu: olcumler.csv
+  satır  352  101,2            bulundu: olcumler.csv
+  satır  352  96,5             bulundu: olcumler.csv
+  satır  352  100,1            bulundu: olcumler.csv
+  satır  353  29,0             bulundu: olcumler.csv
+  satır  353  28,8             bulundu: olcumler.csv
+  satır  353  33,0             bulundu: olcumler.csv
+  satır  353  30,3             bulundu: olcumler.csv
+  satır  355  3,31             bulundu: olcumler.csv
+  satır  355  100,1            bulundu: olcumler.csv
+  satır  355  30,3             bulundu: olcumler.csv
+  satır  355  103.470.216      bulundu: diğer kanıt dosyası
+  satır  357  7.5              sürüm (atlandı)
+  satır  363  115              açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stages.png)
+  satır  363  135              açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stages.png)
+  satır  363  15               bulundu: olcumler.csv
+  satır  363  14               bulundu: olcumler.csv
+  satır  363  1.065            bulundu: diğer kanıt dosyası
+  satır  363  1.294            bulundu: diğer kanıt dosyası
+  satır  363  2.350            bulundu: diğer kanıt dosyası
+  satır  363  6,3              açıklandı: Spark UI ekran görüntüsünden okundu (kanit/spark-ui-stage-detay.png)
+  satır  363  1,7              bulundu: olcumler.csv
+  satır  363  0,9              bulundu: olcumler.csv
+  satır  363  14               bulundu: olcumler.csv
+  satır  365  3,6              bulundu: diğer kanıt dosyası
+  satır  365  20,11            bulundu: olcumler.csv
+  satır  373  8.1              sürüm (atlandı)
+  satır  375  320              bulundu: olcumler.csv
+  satır  375  640              bulundu: olcumler.csv
+  satır  375  60               bulundu: olcumler.csv
+  satır  375  17.945,9         bulundu: olcumler.csv
+  satır  375  18.024,4         bulundu: olcumler.csv
+  satır  377  20,17            bulundu: olcumler.csv
+  satır  377  41,21            bulundu: olcumler.csv
+  satır  377  27,59            bulundu: olcumler.csv
+  satır  377  41               bulundu: olcumler.csv
+  satır  377  28               bulundu: olcumler.csv
+  satır  381  8.2              sürüm (atlandı)
+  satır  385  8.3              sürüm (atlandı)
+  satır  387  30               bulundu: olcumler.csv
+  satır  389  14.997           bulundu: olcumler.csv
+  satır  389  14.997           bulundu: olcumler.csv
+  satır  390  32               bulundu: olcumler.csv
+  satır  390  32               bulundu: olcumler.csv
+  satır  390  27               bulundu: olcumler.csv
+  satır  390  27               bulundu: olcumler.csv
+  satır  390  106              bulundu: olcumler.csv
+  satır  390  106              bulundu: olcumler.csv
+  satır  391  51               bulundu: olcumler.csv
+  satır  391  631              bulundu: olcumler.csv
+  satır  391  194              bulundu: olcumler.csv
+  satır  393  8.4              sürüm (atlandı)
+  satır  393  25               bulundu: olcumler.csv
+  satır  395  30               bulundu: olcumler.csv
+  satır  395  30               bulundu: olcumler.csv
+  satır  395  30               bulundu: olcumler.csv
+  satır  395  30               bulundu: olcumler.csv
+  satır  395  29,5             hesap
+  satır  395  24               bulundu: olcumler.csv
   satır  395  25               bulundu: olcumler.csv
-  satır  395  14.109           bulundu: olcumler.csv
-  satır  395  85               bulundu: olcumler.csv
-  satır  395  0,60             bulundu: olcumler.csv
-  satır  396  14.109           bulundu: olcumler.csv
-  satır  396  590              bulundu: olcumler.csv
-  satır  396  4,18             bulundu: olcumler.csv
-  satır  397  30               bulundu: olcumler.csv
-  satır  397  25               bulundu: olcumler.csv
-  satır  397  14.087           bulundu: olcumler.csv
-  satır  397  517              bulundu: olcumler.csv
-  satır  397  3,67             bulundu: olcumler.csv
-  satır  398  30               bulundu: olcumler.csv
-  satır  398  14.087           bulundu: olcumler.csv
-  satır  398  3.475            bulundu: olcumler.csv
-  satır  398  24,67            bulundu: olcumler.csv
-  satır  400  120              bulundu: olcumler.csv
-  satır  400  25               bulundu: olcumler.csv
-  satır  406  30               bulundu: olcumler.csv
-  satır  406  320              bulundu: olcumler.csv
-  satır  406  180              bulundu: diğer kanıt dosyası
-  satır  406  10,8             bulundu: olcumler.csv
-  satır  406  26,3             bulundu: olcumler.csv
-  satır  406  32,3             bulundu: olcumler.csv
-  satır  406  37,0             bulundu: olcumler.csv
-  satır  406  30               bulundu: olcumler.csv
+  satır  395  50               bulundu: olcumler.csv
+  satır  395  300              bulundu: diğer kanıt dosyası
+  satır  395  15.000           bulundu: diğer kanıt dosyası
+  satır  395  25               bulundu: olcumler.csv
+  satır  401  25               bulundu: olcumler.csv
+  satır  401  14.109           bulundu: olcumler.csv
+  satır  401  85               bulundu: olcumler.csv
+  satır  401  0,60             bulundu: olcumler.csv
+  satır  402  14.109           bulundu: olcumler.csv
+  satır  402  590              bulundu: olcumler.csv
+  satır  402  4,18             bulundu: olcumler.csv
+  satır  403  30               bulundu: olcumler.csv
+  satır  403  25               bulundu: olcumler.csv
+  satır  403  14.087           bulundu: olcumler.csv
+  satır  403  517              bulundu: olcumler.csv
+  satır  403  3,67             bulundu: olcumler.csv
+  satır  404  30               bulundu: olcumler.csv
+  satır  404  14.087           bulundu: olcumler.csv
+  satır  404  3.475            bulundu: olcumler.csv
+  satır  404  24,67            bulundu: olcumler.csv
   satır  406  120              bulundu: olcumler.csv
-  satır  408  25               bulundu: olcumler.csv
-  satır  410  120              bulundu: olcumler.csv
-  satır  410  4,18             bulundu: olcumler.csv
-  satır  410  13,8             bulundu: olcumler.csv
-  satır  410  17,7             bulundu: olcumler.csv
-  satır  412  8.5              sürüm (atlandı)
-  satır  414  500              bulundu: olcumler.csv
-  satır  414  20               bulundu: olcumler.csv
-  satır  414  50               bulundu: olcumler.csv
-  satır  418  8.6              sürüm (atlandı)
-  satır  431  18               bulundu: olcumler.csv
-  satır  431  36               bulundu: olcumler.csv
-  satır  431  55               bulundu: olcumler.csv
-  satır  431  55               bulundu: olcumler.csv
-  satır  433  15               bulundu: olcumler.csv
-  satır  433  13               bulundu: olcumler.csv
-  satır  433  18.036           bulundu: olcumler.csv
-  satır  433  17.982           bulundu: olcumler.csv
-  satır  433  132.621          bulundu: olcumler.csv
-  satır  433  449              bulundu: olcumler.csv
-  satır  433  40               bulundu: olcumler.csv
-  satır  433  80.548           bulundu: olcumler.csv
-  satır  443  0,60             bulundu: olcumler.csv
-  satır  449  9.1              sürüm (atlandı)
-  satır  451  7.0.48           sürüm (atlandı)
-  satır  455  20               bulundu: olcumler.csv
-  satır  457  1095             bulundu: senaryo kartı
-  satır  457  16               açıklandı: MongoDB belge boyutu sınırı (Kaynakça 12), ölçüm değil
-  satır  461  20               bulundu: olcumler.csv
-  satır  461  1000             bulundu: olcumler.csv
-  satır  465  0,082            bulundu: olcumler.csv
-  satır  465  0,158            bulundu: olcumler.csv
-  satır  466  0,126            bulundu: olcumler.csv
-  satır  466  0,154            bulundu: olcumler.csv
-  satır  467  0,074            bulundu: olcumler.csv
-  satır  467  0,105            bulundu: olcumler.csv
-  satır  468  20               bulundu: olcumler.csv
-  satır  468  0,097            bulundu: olcumler.csv
-  satır  468  0,117            bulundu: olcumler.csv
-  satır  469  0,086            bulundu: olcumler.csv
-  satır  469  0,107            bulundu: olcumler.csv
-  satır  470  0,074            bulundu: olcumler.csv
-  satır  470  0,095            bulundu: olcumler.csv
-  satır  471  0,093            bulundu: olcumler.csv
-  satır  471  0,121            bulundu: olcumler.csv
-  satır  473  0,158            bulundu: olcumler.csv
-  satır  473  200              bulundu: senaryo kartı
-  satır  475  150              bulundu: olcumler.csv
-  satır  475  40               bulundu: olcumler.csv
-  satır  475  0,357            bulundu: diğer kanıt dosyası
-  satır  475  320              bulundu: olcumler.csv
-  satır  475  0,414            bulundu: diğer kanıt dosyası
-  satır  475  0,158            bulundu: olcumler.csv
-  satır  475  19,408           bulundu: diğer kanıt dosyası
-  satır  481  9.2              sürüm (atlandı)
-  satır  483  30               bulundu: olcumler.csv
-  satır  485  30               bulundu: olcumler.csv
-  satır  487  1,2              bulundu: olcumler.csv
-  satır  493  50               bulundu: olcumler.csv
-  satır  493  240              bulundu: diğer kanıt dosyası
-  satır  493  12.000           bulundu: diğer kanıt dosyası
-  satır  493  449              bulundu: olcumler.csv
-  satır  493  500              bulundu: olcumler.csv
-  satır  493  40               bulundu: olcumler.csv
-  satır  493  62               bulundu: diğer kanıt dosyası
-  satır  493  9.005.700.755,29 bulundu: diğer kanıt dosyası
-  satır  493  210.310.294,92   bulundu: diğer kanıt dosyası
-  satır  493  4,44             bulundu: diğer kanıt dosyası
-  satır  493  4,22             bulundu: diğer kanıt dosyası
-  satır  493  53               bulundu: olcumler.csv
-  satır  495  95               bulundu: olcumler.csv
-  satır  495  30               bulundu: olcumler.csv
-  satır  495  30               bulundu: olcumler.csv
-  satır  495  30               bulundu: olcumler.csv
-  satır  495  2,1              bulundu: olcumler.csv
-  satır  495  1,425            bulundu: diğer kanıt dosyası
-  satır  495  665,6            bulundu: diğer kanıt dosyası
-  satır  495  7,75             bulundu: diğer kanıt dosyası
-  satır  497  40               bulundu: olcumler.csv
-  satır  497  320              bulundu: olcumler.csv
-  satır  497  30               bulundu: olcumler.csv
-  satır  499  5,65             bulundu: diğer kanıt dosyası
-  satır  499  7,75             bulundu: diğer kanıt dosyası
-  satır  499  72,9             bulundu: diğer kanıt dosyası
-  satır  499  1957,9           bulundu: diğer kanıt dosyası
-  satır  499  1494,0           bulundu: diğer kanıt dosyası
-  satır  499  831,7            bulundu: diğer kanıt dosyası
-  satır  499  677,8            bulundu: diğer kanıt dosyası
-  satır  500  21               bulundu: olcumler.csv
-  satır  500  13,1             bulundu: diğer kanıt dosyası
-  satır  500  47,5             bulundu: diğer kanıt dosyası
-  satır  500  68,3             bulundu: diğer kanıt dosyası
-  satır  500  30               bulundu: olcumler.csv
-  satır  500  68,3             bulundu: diğer kanıt dosyası
-  satır  500  30               bulundu: olcumler.csv
-  satır  500  95               bulundu: olcumler.csv
-  satır  506  10.1             sürüm (atlandı)
-  satır  508  0,2              bulundu: olcumler.csv
-  satır  508  0,2              bulundu: olcumler.csv
-  satır  510  3.000.000        bulundu: olcumler.csv
-  satır  510  69.740           bulundu: olcumler.csv
-  satır  514  5.877            bulundu: olcumler.csv
-  satır  514  140              bulundu: olcumler.csv
-  satır  515  3.082            bulundu: olcumler.csv
-  satır  515  69               bulundu: olcumler.csv
-  satır  516  1.015            bulundu: olcumler.csv
-  satır  516  15               bulundu: olcumler.csv
-  satır  517  1.061            bulundu: olcumler.csv
-  satır  517  20               bulundu: olcumler.csv
-  satır  518  1.035            bulundu: olcumler.csv
-  satır  518  18               bulundu: olcumler.csv
-  satır  519  53               bulundu: olcumler.csv
-  satır  519  199              bulundu: olcumler.csv
-  satır  521  3.000.000        bulundu: olcumler.csv
-  satır  521  2.991.041        bulundu: olcumler.csv
-  satır  521  5.877            bulundu: olcumler.csv
-  satır  521  3.082            bulundu: olcumler.csv
-  satır  521  6.205            bulundu: olcumler.csv
-  satır  521  6.193            bulundu: diğer kanıt dosyası
-  satır  521  3.082            bulundu: olcumler.csv
-  satır  521  1.015            bulundu: olcumler.csv
-  satır  521  1.061            bulundu: olcumler.csv
-  satır  521  1.035            bulundu: olcumler.csv
-  satır  521  6.193            bulundu: diğer kanıt dosyası
-  satır  523  1.066            bulundu: olcumler.csv
-  satır  523  0,103            hesap
-  satır  523  0,099            bulundu: olcumler.csv
-  satır  525  10.2             sürüm (atlandı)
-  satır  527  69.740           bulundu: olcumler.csv
-  satır  528  3.920            bulundu: diğer kanıt dosyası
-  satır  528  104              bulundu: diğer kanıt dosyası
-  satır  529  1095             bulundu: senaryo kartı
-  satır  532  10.3             sürüm (atlandı)
-  satır  536  1.623.645        bulundu: diğer kanıt dosyası
-  satır  536  2,16             bulundu: olcumler.csv
-  satır  536  53,0             bulundu: olcumler.csv
-  satır  540  4,31             bulundu: diğer kanıt dosyası
-  satır  540  4,56             bulundu: diğer kanıt dosyası
-  satır  540  0,25             bulundu: diğer kanıt dosyası
-  satır  544  995              bulundu: diğer kanıt dosyası
-  satır  544  1.070            bulundu: diğer kanıt dosyası
-  satır  544  3.155            bulundu: olcumler.csv
-  satır  544  3.050            bulundu: olcumler.csv
-  satır  548  862.078          bulundu: diğer kanıt dosyası
-  satır  548  197.613          bulundu: diğer kanıt dosyası
-  satır  548  4,4              bulundu: olcumler.csv
-  satır  548  30,4             bulundu: diğer kanıt dosyası
-  satır  548  21,4             bulundu: diğer kanıt dosyası
-  satır  564  84               bulundu: olcumler.csv
-  satır  564  120              bulundu: olcumler.csv
-  satır  565  86               bulundu: olcumler.csv
-  satır  566  2.750            bulundu: olcumler.csv
-  satır  566  320              bulundu: olcumler.csv
-  satır  567  30               bulundu: olcumler.csv
-  satır  567  3,67             bulundu: olcumler.csv
-  satır  573  40               bulundu: olcumler.csv
-  satır  573  84               bulundu: olcumler.csv
-  satır  574  9.619            bulundu: olcumler.csv
-  satır  574  9.600            bulundu: olcumler.csv
-  satır  574  19               bulundu: olcumler.csv
-  satır  574  78,3             bulundu: olcumler.csv
-  satır  574  3.246            bulundu: olcumler.csv
-  satır  574  4,0              bulundu: olcumler.csv
-  satır  574  9.588            bulundu: olcumler.csv
-  satır  576  30               bulundu: olcumler.csv
-  satır  576  80               bulundu: diğer kanıt dosyası
-  satır  576  120              bulundu: olcumler.csv
-  satır  576  84               bulundu: olcumler.csv
-  satır  576  300.000          açıklandı: librdkafka message.timeout.ms varsayılanı (Kaynakça 4), ölçüm değil
-  satır  581  3.000.000        bulundu: olcumler.csv
-  satır  581  86               bulundu: olcumler.csv
-  satır  582  103,0            bulundu: olcumler.csv
-  satır  582  3.000.000        bulundu: olcumler.csv
-  satır  582  0,1              bulundu: olcumler.csv
-  satır  584  1095             bulundu: senaryo kartı
-  satır  589  30               bulundu: olcumler.csv
-  satır  590  360.000          bulundu: olcumler.csv
-  satır  590  131              bulundu: olcumler.csv
-  satır  590  2.750            bulundu: olcumler.csv
-  satır  590  69               bulundu: olcumler.csv
-  satır  590  87.180           bulundu: olcumler.csv
-  satır  590  6,8              bulundu: olcumler.csv
-  satır  590  25.211           bulundu: olcumler.csv
-  satır  590  1,947            bulundu: olcumler.csv
-  satır  590  678              bulundu: diğer kanıt dosyası
-  satır  590  500              bulundu: olcumler.csv
-  satır  592  100              bulundu: olcumler.csv
-  satır  592  32.000           bulundu: diğer kanıt dosyası
-  satır  592  6.400            hesap
-  satır  592  20               bulundu: olcumler.csv
-  satır  592  32.000           bulundu: diğer kanıt dosyası
-  satır  592  25               bulundu: olcumler.csv
-  satır  592  7,75             bulundu: diğer kanıt dosyası
-  satır  597  30               bulundu: olcumler.csv
-  satır  598  25               bulundu: olcumler.csv
-  satır  598  0,60             bulundu: olcumler.csv
-  satır  598  3,67             bulundu: olcumler.csv
-  satır  598  3,7              bulundu: olcumler.csv
-  satır  598  3,67             bulundu: olcumler.csv
-  satır  605  106              bulundu: olcumler.csv
-  satır  605  106              bulundu: olcumler.csv
-  satır  605  19               bulundu: olcumler.csv
-  satır  605  19               bulundu: olcumler.csv
-  satır  605  678              bulundu: diğer kanıt dosyası
-  satır  605  678              bulundu: diğer kanıt dosyası
-  satır  605  51               bulundu: olcumler.csv
-  satır  629  80               bulundu: olcumler.csv
-  satır  630  90               bulundu: olcumler.csv
-  satır  630  80               bulundu: olcumler.csv
-  satır  630  85               bulundu: olcumler.csv
-  satır  630  80               bulundu: olcumler.csv
-  satır  637  13               bulundu: olcumler.csv
-  satır  655  13               bulundu: olcumler.csv
-  satır  656  14               bulundu: olcumler.csv
-  satır  657  15               bulundu: olcumler.csv
-  satır  658  16               bulundu: olcumler.csv
-  satır  659  17               bulundu: olcumler.csv
-  satır  671  4.0              sürüm (atlandı)
-  satır  673  3.5.3            sürüm (atlandı)
-  satır  680  7.0              sürüm (atlandı)
-  satır  681  7.0              sürüm (atlandı)
-  satır  682  7.0              sürüm (atlandı)
-  satır  683  8.15             sürüm (atlandı)
-  satır  684  8.15             sürüm (atlandı)
-  satır  685  8.15             sürüm (atlandı)
-  satır  705  17               bulundu: olcumler.csv
-  satır  717  8601             açıklandı: ISO 8601 tarih standardının adı, ölçüm değil
-  satır  719  20               bulundu: olcumler.csv
-  satır  720  500              bulundu: olcumler.csv
-  satır  721  20               bulundu: olcumler.csv
-  satır  721  200              bulundu: senaryo kartı
-  satır  725  500              bulundu: olcumler.csv
-  satır  725  20               bulundu: olcumler.csv
-  satır  725  500              bulundu: olcumler.csv
-  satır  786  41,21            bulundu: olcumler.csv
-  satır  786  40,40            bulundu: diğer kanıt dosyası
-  satır  786  27,59            bulundu: olcumler.csv
-  satır  786  26,39            bulundu: diğer kanıt dosyası
-  satır  786  23,98            bulundu: diğer kanıt dosyası
-  satır  786  25,14            bulundu: diğer kanıt dosyası
-  satır  787  1,24             bulundu: olcumler.csv
-  satır  787  1,62             bulundu: diğer kanıt dosyası
-  satır  787  1,66             bulundu: olcumler.csv
-  satır  787  2,11             bulundu: diğer kanıt dosyası
-  satır  787  2,40             bulundu: olcumler.csv
-  satır  787  3,02             bulundu: olcumler.csv
-  satır  793  2,10             bulundu: olcumler.csv
-  satır  794  1,15             bulundu: olcumler.csv
-  satır  795  1,00             bulundu: olcumler.csv
-  satır  796  1,18             bulundu: olcumler.csv
-  satır  797  1,15             bulundu: olcumler.csv
-  satır  803  0,109            bulundu: olcumler.csv
-  satır  803  0,445            bulundu: olcumler.csv
-  satır  804  0,145            bulundu: olcumler.csv
-  satır  804  0,170            bulundu: olcumler.csv
-  satır  805  0,089            bulundu: olcumler.csv
-  satır  805  0,166            bulundu: olcumler.csv
-  satır  806  20               bulundu: olcumler.csv
-  satır  806  0,110            bulundu: olcumler.csv
-  satır  806  0,142            bulundu: olcumler.csv
-  satır  807  0,086            bulundu: olcumler.csv
-  satır  807  0,108            bulundu: olcumler.csv
-  satır  808  0,099            bulundu: olcumler.csv
-  satır  808  0,124            bulundu: olcumler.csv
-  satır  809  0,086            bulundu: olcumler.csv
-  satır  809  0,108            bulundu: olcumler.csv
-  satır  810  0,108            bulundu: olcumler.csv
-  satır  810  0,146            bulundu: olcumler.csv
+  satır  406  25               bulundu: olcumler.csv
+  satır  412  30               bulundu: olcumler.csv
+  satır  412  320              bulundu: olcumler.csv
+  satır  412  180              bulundu: diğer kanıt dosyası
+  satır  412  10,8             bulundu: olcumler.csv
+  satır  412  26,3             bulundu: olcumler.csv
+  satır  412  32,3             bulundu: olcumler.csv
+  satır  412  37,0             bulundu: olcumler.csv
+  satır  412  30               bulundu: olcumler.csv
+  satır  412  120              bulundu: olcumler.csv
+  satır  414  25               bulundu: olcumler.csv
+  satır  416  120              bulundu: olcumler.csv
+  satır  416  120              bulundu: olcumler.csv
+  satır  416  4,18             bulundu: olcumler.csv
+  satır  416  13,8             bulundu: olcumler.csv
+  satır  416  17,7             bulundu: olcumler.csv
+  satır  418  8.5              sürüm (atlandı)
+  satır  420  500              bulundu: olcumler.csv
+  satır  420  20               bulundu: olcumler.csv
+  satır  420  50               bulundu: olcumler.csv
+  satır  424  8.6              sürüm (atlandı)
+  satır  437  18               bulundu: olcumler.csv
+  satır  437  36               bulundu: olcumler.csv
+  satır  437  55               bulundu: olcumler.csv
+  satır  437  55               bulundu: olcumler.csv
+  satır  439  15               bulundu: olcumler.csv
+  satır  439  13               bulundu: olcumler.csv
+  satır  439  18.036           bulundu: olcumler.csv
+  satır  439  17.982           bulundu: olcumler.csv
+  satır  439  132.621          bulundu: olcumler.csv
+  satır  439  449              bulundu: olcumler.csv
+  satır  439  40               bulundu: olcumler.csv
+  satır  439  80.548           bulundu: olcumler.csv
+  satır  449  0,60             bulundu: olcumler.csv
+  satır  455  9.1              sürüm (atlandı)
+  satır  457  7.0.48           sürüm (atlandı)
+  satır  461  200              bulundu: senaryo kartı
+  satır  465  30               bulundu: olcumler.csv
+  satır  471  20               bulundu: olcumler.csv
+  satır  473  1095             bulundu: senaryo kartı
+  satır  473  16               açıklandı: MongoDB belge boyutu sınırı (Kaynakça 12), ölçüm değil
+  satır  477  20               bulundu: olcumler.csv
+  satır  477  1000             bulundu: olcumler.csv
+  satır  481  0,082            bulundu: olcumler.csv
+  satır  481  0,158            bulundu: olcumler.csv
+  satır  482  0,126            bulundu: olcumler.csv
+  satır  482  0,154            bulundu: olcumler.csv
+  satır  483  0,074            bulundu: olcumler.csv
+  satır  483  0,105            bulundu: olcumler.csv
+  satır  484  20               bulundu: olcumler.csv
+  satır  484  0,097            bulundu: olcumler.csv
+  satır  484  0,117            bulundu: olcumler.csv
+  satır  485  0,086            bulundu: olcumler.csv
+  satır  485  0,107            bulundu: olcumler.csv
+  satır  486  0,074            bulundu: olcumler.csv
+  satır  486  0,095            bulundu: olcumler.csv
+  satır  487  0,093            bulundu: olcumler.csv
+  satır  487  0,121            bulundu: olcumler.csv
+  satır  489  0,158            bulundu: olcumler.csv
+  satır  489  200              bulundu: senaryo kartı
+  satır  491  150              bulundu: olcumler.csv
+  satır  491  40               bulundu: olcumler.csv
+  satır  491  0,357            bulundu: olcumler.csv
+  satır  491  320              bulundu: olcumler.csv
+  satır  491  0,414            bulundu: olcumler.csv
+  satır  491  0,158            bulundu: olcumler.csv
+  satır  491  19,408           bulundu: olcumler.csv
+  satır  497  9.2              sürüm (atlandı)
+  satır  499  30               bulundu: olcumler.csv
+  satır  501  30               bulundu: olcumler.csv
+  satır  503  1,2              bulundu: olcumler.csv
+  satır  509  50               bulundu: olcumler.csv
+  satır  509  240              bulundu: diğer kanıt dosyası
+  satır  509  12.000           bulundu: diğer kanıt dosyası
+  satır  509  449              bulundu: olcumler.csv
+  satır  509  500              bulundu: olcumler.csv
+  satır  509  40               bulundu: olcumler.csv
+  satır  509  62               bulundu: diğer kanıt dosyası
+  satır  509  9.005.700.755,29 bulundu: diğer kanıt dosyası
+  satır  509  210.310.294,92   bulundu: diğer kanıt dosyası
+  satır  509  4,44             bulundu: diğer kanıt dosyası
+  satır  509  4,22             bulundu: diğer kanıt dosyası
+  satır  509  53               bulundu: olcumler.csv
+  satır  511  95               bulundu: olcumler.csv
+  satır  511  30               bulundu: olcumler.csv
+  satır  511  30               bulundu: olcumler.csv
+  satır  511  30               bulundu: olcumler.csv
+  satır  511  2,1              bulundu: olcumler.csv
+  satır  511  1,425            bulundu: diğer kanıt dosyası
+  satır  511  665,6            bulundu: diğer kanıt dosyası
+  satır  511  7,75             bulundu: diğer kanıt dosyası
+  satır  513  40               bulundu: olcumler.csv
+  satır  513  320              bulundu: olcumler.csv
+  satır  513  30               bulundu: olcumler.csv
+  satır  515  5,65             bulundu: olcumler.csv
+  satır  515  7,75             bulundu: diğer kanıt dosyası
+  satır  515  72,9             bulundu: olcumler.csv
+  satır  515  1957,9           bulundu: olcumler.csv
+  satır  515  1494,0           bulundu: olcumler.csv
+  satır  515  831,7            bulundu: olcumler.csv
+  satır  515  677,8            bulundu: olcumler.csv
+  satır  516  21               bulundu: olcumler.csv
+  satır  516  13,1             bulundu: olcumler.csv
+  satır  516  47,5             bulundu: olcumler.csv
+  satır  516  68,3             bulundu: olcumler.csv
+  satır  516  30               bulundu: olcumler.csv
+  satır  516  68,3             bulundu: olcumler.csv
+  satır  516  30               bulundu: olcumler.csv
+  satır  516  95               bulundu: olcumler.csv
+  satır  522  10.1             sürüm (atlandı)
+  satır  528  20,08            bulundu: diğer kanıt dosyası
+  satır  529  1.215            bulundu: diğer kanıt dosyası
+  satır  533  0,2              bulundu: olcumler.csv
+  satır  533  0,2              bulundu: olcumler.csv
+  satır  535  3.000.000        bulundu: olcumler.csv
+  satır  535  69.740           bulundu: olcumler.csv
+  satır  539  5.877            bulundu: olcumler.csv
+  satır  539  140              bulundu: olcumler.csv
+  satır  540  3.082            bulundu: olcumler.csv
+  satır  540  69               bulundu: olcumler.csv
+  satır  541  1.015            bulundu: olcumler.csv
+  satır  541  15               bulundu: olcumler.csv
+  satır  542  1.061            bulundu: olcumler.csv
+  satır  542  20               bulundu: olcumler.csv
+  satır  543  1.035            bulundu: olcumler.csv
+  satır  543  18               bulundu: olcumler.csv
+  satır  544  53               bulundu: olcumler.csv
+  satır  544  199              bulundu: olcumler.csv
+  satır  546  3.000.000        bulundu: olcumler.csv
+  satır  546  2.991.041        bulundu: olcumler.csv
+  satır  546  5.877            bulundu: olcumler.csv
+  satır  546  3.082            bulundu: olcumler.csv
+  satır  546  6.205            bulundu: olcumler.csv
+  satır  546  6.193            bulundu: diğer kanıt dosyası
+  satır  546  3.082            bulundu: olcumler.csv
+  satır  546  1.015            bulundu: olcumler.csv
+  satır  546  1.061            bulundu: olcumler.csv
+  satır  546  1.035            bulundu: olcumler.csv
+  satır  546  6.193            bulundu: diğer kanıt dosyası
+  satır  548  1.066            bulundu: olcumler.csv
+  satır  548  0,103            hesap
+  satır  548  0,099            bulundu: olcumler.csv
+  satır  550  10.2             sürüm (atlandı)
+  satır  552  69.740           bulundu: olcumler.csv
+  satır  553  3.920            bulundu: diğer kanıt dosyası
+  satır  553  104              bulundu: diğer kanıt dosyası
+  satır  554  1095             bulundu: senaryo kartı
+  satır  557  10.3             sürüm (atlandı)
+  satır  561  1.623.645        bulundu: diğer kanıt dosyası
+  satır  561  2,16             bulundu: olcumler.csv
+  satır  561  53,0             bulundu: olcumler.csv
+  satır  565  4,31             bulundu: diğer kanıt dosyası
+  satır  565  4,56             bulundu: diğer kanıt dosyası
+  satır  565  0,25             bulundu: olcumler.csv
+  satır  569  995              bulundu: diğer kanıt dosyası
+  satır  569  1.070            bulundu: diğer kanıt dosyası
+  satır  569  3.155            bulundu: olcumler.csv
+  satır  569  3.050            bulundu: olcumler.csv
+  satır  573  862.078          bulundu: diğer kanıt dosyası
+  satır  573  197.613          bulundu: diğer kanıt dosyası
+  satır  573  4,4              bulundu: olcumler.csv
+  satır  573  30,4             bulundu: diğer kanıt dosyası
+  satır  573  21,4             bulundu: diğer kanıt dosyası
+  satır  589  84               bulundu: olcumler.csv
+  satır  590  86               bulundu: olcumler.csv
+  satır  591  2.750            bulundu: olcumler.csv
+  satır  592  30               bulundu: olcumler.csv
+  satır  592  3,67             bulundu: olcumler.csv
+  satır  598  40               bulundu: olcumler.csv
+  satır  598  84               bulundu: olcumler.csv
+  satır  599  9.619            bulundu: olcumler.csv
+  satır  599  9.600            bulundu: olcumler.csv
+  satır  599  19               bulundu: olcumler.csv
+  satır  599  78,3             bulundu: olcumler.csv
+  satır  599  3.246            bulundu: olcumler.csv
+  satır  599  4,0              bulundu: olcumler.csv
+  satır  599  9.588            bulundu: olcumler.csv
+  satır  601  30               bulundu: olcumler.csv
+  satır  601  80               bulundu: olcumler.csv
+  satır  601  120              bulundu: olcumler.csv
+  satır  601  84               bulundu: olcumler.csv
+  satır  601  300.000          açıklandı: librdkafka message.timeout.ms varsayılanı (Kaynakça 4), ölçüm değil
+  satır  606  3.000.000        bulundu: olcumler.csv
+  satır  606  86               bulundu: olcumler.csv
+  satır  607  103,0            bulundu: olcumler.csv
+  satır  607  3.000.000        bulundu: olcumler.csv
+  satır  607  0,1              bulundu: olcumler.csv
+  satır  609  1095             bulundu: senaryo kartı
+  satır  614  30               bulundu: olcumler.csv
+  satır  615  360.000          bulundu: olcumler.csv
+  satır  615  131              bulundu: olcumler.csv
+  satır  615  2.750            bulundu: olcumler.csv
+  satır  615  69               bulundu: olcumler.csv
+  satır  615  87.180           bulundu: olcumler.csv
+  satır  615  6,8              bulundu: olcumler.csv
+  satır  615  25.211           bulundu: olcumler.csv
+  satır  615  1,947            bulundu: olcumler.csv
+  satır  615  678              bulundu: olcumler.csv
+  satır  615  500              bulundu: olcumler.csv
+  satır  617  100              bulundu: olcumler.csv
+  satır  617  32.000           bulundu: diğer kanıt dosyası
+  satır  617  6.400            hesap
+  satır  617  20               bulundu: olcumler.csv
+  satır  617  32.000           bulundu: diğer kanıt dosyası
+  satır  617  25               bulundu: olcumler.csv
+  satır  617  7,75             bulundu: diğer kanıt dosyası
+  satır  622  30               bulundu: olcumler.csv
+  satır  623  25               bulundu: olcumler.csv
+  satır  623  0,60             bulundu: olcumler.csv
+  satır  623  3,67             bulundu: olcumler.csv
+  satır  623  3,7              bulundu: olcumler.csv
+  satır  623  3,67             bulundu: olcumler.csv
+  satır  630  106              bulundu: olcumler.csv
+  satır  630  106              bulundu: olcumler.csv
+  satır  630  19               bulundu: olcumler.csv
+  satır  630  19               bulundu: olcumler.csv
+  satır  630  678              bulundu: olcumler.csv
+  satır  630  678              bulundu: olcumler.csv
+  satır  630  51               bulundu: olcumler.csv
+  satır  654  80               bulundu: olcumler.csv
+  satır  655  90               bulundu: olcumler.csv
+  satır  655  80               bulundu: olcumler.csv
+  satır  655  85               bulundu: olcumler.csv
+  satır  655  80               bulundu: olcumler.csv
+  satır  662  13               bulundu: olcumler.csv
+  satır  680  13               bulundu: olcumler.csv
+  satır  681  14               bulundu: olcumler.csv
+  satır  682  15               bulundu: olcumler.csv
+  satır  683  16               bulundu: olcumler.csv
+  satır  684  17               bulundu: olcumler.csv
+  satır  702  4.0              sürüm (atlandı)
+  satır  704  3.5.3            sürüm (atlandı)
+  satır  711  7.0              sürüm (atlandı)
+  satır  712  7.0              sürüm (atlandı)
+  satır  713  7.0              sürüm (atlandı)
+  satır  714  8.15             sürüm (atlandı)
+  satır  715  8.15             sürüm (atlandı)
+  satır  716  8.15             sürüm (atlandı)
+  satır  717  461              bulundu: olcumler.csv
+  satır  718  8.15             sürüm (atlandı)
+  satır  744  17               bulundu: olcumler.csv
+  satır  756  8601             açıklandı: ISO 8601 tarih standardının adı, ölçüm değil
+  satır  758  20               bulundu: olcumler.csv
+  satır  759  500              bulundu: olcumler.csv
+  satır  760  20               bulundu: olcumler.csv
+  satır  760  200              bulundu: senaryo kartı
+  satır  764  500              bulundu: olcumler.csv
+  satır  764  20               bulundu: olcumler.csv
+  satır  764  500              bulundu: olcumler.csv
+  satır  825  41,21            bulundu: olcumler.csv
+  satır  825  40,40            bulundu: diğer kanıt dosyası
+  satır  825  27,59            bulundu: olcumler.csv
+  satır  825  26,39            bulundu: diğer kanıt dosyası
+  satır  825  23,98            bulundu: diğer kanıt dosyası
+  satır  825  25,14            bulundu: diğer kanıt dosyası
+  satır  826  1,24             bulundu: olcumler.csv
+  satır  826  1,62             bulundu: diğer kanıt dosyası
+  satır  826  1,66             bulundu: olcumler.csv
+  satır  826  2,11             bulundu: diğer kanıt dosyası
+  satır  826  2,40             bulundu: olcumler.csv
+  satır  826  3,02             bulundu: olcumler.csv
+  satır  832  2,10             bulundu: olcumler.csv
+  satır  833  1,15             bulundu: olcumler.csv
+  satır  834  1,00             bulundu: olcumler.csv
+  satır  835  1,18             bulundu: olcumler.csv
+  satır  836  1,15             bulundu: olcumler.csv
+  satır  842  0,109            bulundu: olcumler.csv
+  satır  842  0,445            bulundu: olcumler.csv
+  satır  843  0,145            bulundu: olcumler.csv
+  satır  843  0,170            bulundu: olcumler.csv
+  satır  844  0,089            bulundu: olcumler.csv
+  satır  844  0,166            bulundu: olcumler.csv
+  satır  845  20               bulundu: olcumler.csv
+  satır  845  0,110            bulundu: olcumler.csv
+  satır  845  0,142            bulundu: olcumler.csv
+  satır  846  0,086            bulundu: olcumler.csv
+  satır  846  0,108            bulundu: olcumler.csv
+  satır  847  0,099            bulundu: olcumler.csv
+  satır  847  0,124            bulundu: olcumler.csv
+  satır  848  0,086            bulundu: olcumler.csv
+  satır  848  0,108            bulundu: olcumler.csv
+  satır  849  0,108            bulundu: olcumler.csv
+  satır  849  0,146            bulundu: olcumler.csv

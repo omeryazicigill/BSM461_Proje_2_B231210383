@@ -70,9 +70,11 @@ Kapsayıcılardaki sürümler (`docker-compose.yml`, `araclar/Dockerfile`, `spar
 | S3: SeaweedFS | `chrislusf/seaweedfs:4.48` |
 | Spark (toplu + akış) | `apache/spark:3.5.3` (Scala 2.12, Java 17, Python 3) |
 | Delta Lake | `delta-spark_2.12:3.2.1` |
-| MongoDB + Spark bağlayıcısı | `mongo:7.0` (7.0.48) · `mongo-spark-connector_2.12:10.4.1` |
+| MongoDB + Spark bağlayıcısı | `mongo:7.0.48` (Compose override) · `mongo-spark-connector_2.12:10.4.1` |
 | Elasticsearch / Kibana | 8.15.3 / 8.15.3 |
 | Python araçları (`araclar` imajı) | Python 3.12, confluent-kafka 2.6.1, boto3 1.35.54, pandas 2.2.3, pyarrow 18.0.0, duckdb 1.1.3, elasticsearch 8.15.1, pymongo 4.10.1 |
+
+**İlk kurulumda sertifika hatası:** İmaj veya paket indirme sırasında `CERTIFICATE_VERIFY_FAILED` görülürse §13’teki sertifika adımlarını kontrol edin.
 
 **Bellek ayarı:** macOS'ta Docker Desktop → *Settings* → *Resources* → *Memory*. Windows'ta Docker Desktop'ı **WSL 2** ile kurun ve
 `%UserProfile%\.wslconfig` dosyasına şunu yazıp PowerShell'de `wsl --shutdown` çalıştırın:
@@ -320,7 +322,7 @@ Bellek geri gelsin diye iş bitince: `docker compose --profile arama --profile p
 | `analiz/cikti/` | Toplu analiz sonuçları (`a1…a7*.csv`), grafikler (`grafik_*.png`), deney günlükleri ve ilerleme kayıtları |
 | [kanit/senaryo.txt](kanit/senaryo.txt) | Grubun senaryo kartı |
 | [docs/rapor.md](docs/rapor.md) | Dönem raporu (teslim sürümü, Markdown) |
-| [sunum/sunum.md](sunum/sunum.md) | Sunum (13 slayt; her `## ` başlığı bir slayt) |
+| [sunum/sunum.md](sunum/sunum.md) | Sunum (6 slayt; her `## ` başlığı bir slayt) |
 | `teslim_taslak/` | `./calistir.sh pdf` ile üretilen rapor ve sunum PDF'leri (depoya girmez) |
 
 Belgeler (`docs/`):
@@ -357,6 +359,7 @@ Belgeler (`docs/`):
 | Windows'ta `./dogrula.sh: bad interpreter` ya da `$'\r': command not found` | Git, dosyaları Windows satır sonuna (CRLF) çevirdi | Klonlamadan önce `git config --global core.autocrlf input`; ya da `calistir.ps1` ve Python komutlarını kullanın |
 | `calistir.ps1` çalışmıyor: "running scripts is disabled" | PowerShell betik izni | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` |
 | Apple M4/M5'te Java çöküyor (`SIGILL`) | JVM'in SVE algılaması | Kitin `JAVA_TOOL_OPTIONS: -XX:UseSVE=0` ayarı bunu çözer; değiştirmeyin |
+| `CERTIFICATE_VERIFY_FAILED` | HTTPS taraması yapan antivirüs (ör. Avast) veya kurumsal proxy indirme bağlantısında farklı bir sertifika sunuyor olabilir | Hatayı veren bileşenin sertifika zincirini kontrol edin. Yönetilen bir bağlantıda kurumun veya güvenlik yazılımının doğrulanmış kök sertifikasını ilgili sistem ya da kapsayıcı güven deposuna ekleme prosedürünü izleyin |
 | İlk Spark işi uzun süre "downloading" yazıyor | Kütüphaneler ilk kez iniyor (`spark-ivy` birimine) | Bekleyin; ikinci çalıştırmada inmez. İnternet bağlantısını kontrol edin |
 | Çalıştırdıktan sonra `git status` `kanit/` ve `analiz/cikti/` altında değişiklik gösteriyor | Toplu iş, MongoDB sorguları ve veri kalitesi betiği ölçümlerini kanıt dosyalarına yazıyor | Bilerek yeni ölçüm almadıysanız `git checkout -- kanit analiz/cikti` ile geri alın |
 | Kibana "Your data is not secure" uyarısı | Kitte güvenlik bilerek kapalı | Yerel çalışmada sorun değil |
@@ -386,7 +389,7 @@ Kitin altyapı dosyaları (`docker-compose.yml`, `spark-defaults.conf`, `log4j2.
 
 | Dosya | Neden |
 |---|---|
-| `docker-compose.override.yml` | S3 sağlık kontrolü (IPv6) ve Kafka kalıcılığı düzeltmeleri (§13) |
+| `docker-compose.override.yml` | S3 sağlık kontrolü (IPv6), Kafka kalıcılığı ve MongoDB yama sürümü (§13) |
 | `calistir.sh`, `calistir.ps1` | Kod yazmadan çalıştırmak için kısa yollar (§3) |
 | `sunum/`, `docs/pdf/rapor.css` | Sunum kaynağı ve PDF biçim dosyaları (§11) |
 | `is/`, `analiz/`, `pano/`, `docs/`, `kanit/` | Projenin işleri, ölçüm betikleri, pano, belgeler ve kanıtlar |
@@ -433,11 +436,11 @@ Ayrıntı: [kanit/temiz_kurulum_testi.txt](kanit/temiz_kurulum_testi.txt).
 | 14 | §11 Veri kalitesi sayımı | `python analiz/veri_kalitesi.py` (araclar) | ✅ |
 | 15 | §11 Rapor sayı kontrolü | `./calistir.sh kontrol` | ✅ bulunamayan 0, eksik resim 0 |
 | 16 | §14 Durdurma | `./calistir.sh durdur` | ✅ veri birimleri duruyor |
-| 17 | §11 Rapor ve sunum PDF'i (2026-12-07, ayrı çalıştırma) | `./calistir.sh pdf` | ✅ rapor 26 sayfa (Kapak–§13: 22), sunum 13 slayt |
+| 17 | §11 Rapor ve sunum PDF'i (2026-12-10, ayrı çalıştırma) | `./calistir.sh pdf` | ✅ rapor 27 sayfa (Kapak–§13: 24), sunum 6 slayt |
 | — | `pano-canli`, `durum`, `--onbellek kapali`, `--bekle`, `--cikti delta` | | **test edilmedi** (bu provada) |
-| — | Windows: `calistir.ps1`, `.wslconfig`, `core.autocrlf` | | **test edilmedi** (Windows bilgisayar yok) |
+| — | Windows: `calistir.ps1`, `.wslconfig`, `core.autocrlf` | | Bu Mac provasında denenmedi. Sonraki Windows kurulumu ekip tarafından bildirildi. |
 | — | GitHub'dan gerçek `git clone` | | ✅ 2026-12-08, Ömer (yukarıdaki not) |
-| — | Sıfırdan imaj indirme ve `araclar` imajını derleme | | **test edilmedi** (imajlar önbellekteydi) |
+| — | Sıfırdan imaj indirme ve `araclar` imajını derleme | | Bu Mac provasında imajlar önbellekteydi. Sonraki Windows ilk indirme testi ekip tarafından bildirildi. |
 | — | Grafikleri yeniden çizme (`analiz/grafikler.py`, bilgisayarın Python'u) | | **test edilmedi** |
 
 > Daha güçlü bir kanıt için aynı adımlar başka bir bilgisayarda (imajlar önbellekte olmadan) tekrarlanabilir; bu yapılmadı.

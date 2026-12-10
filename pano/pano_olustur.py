@@ -108,7 +108,7 @@ def xy_param(tip, seriler, x_baslik, y_baslik, yatay=False, kip="normal"):
         "fittingFunction": "linear", "radiusRatio": 9, "isVislibVis": True}
 
 
-# (1) Toplam ciro — tüm dönem, kaynağa göre ayrı (toplu: 05–18 Kasım Parquet; akış: canlı Kafka)
+# (1) Toplam ciro — tüm dönem, kaynağa göre ayrı (toplu: Parquet; akış: canlı Kafka)
 gorsel("g1-toplam-ciro", "Toplam ciro (tüm dönem, kaynağa göre)", "dv-satis-saatlik-z", "metric", METRIK_PARAM,
        [metrik(1, "sum", "net_ciro", "net ciro (₺)"), metrik(2, "sum", "brut_ciro", "brüt ciro (₺)"),
         terimler(3, "kaynak", 5, sema="group")])
@@ -137,7 +137,7 @@ gorsel("g3b-kritik-sayi", "Kritik ürün sayısı (kaynağa göre)", "dv-satis-s
        [metrik(1, "count", etiket="kritik ürün"),
         {"id": "2", "enabled": True, "type": "filters", "schema": "group",
          "params": {"filters": [{"input": {"query": "kaynak : toplu and kritik : true", "language": "kuery"},
-                                 "label": "toplu (18 Kasım sonu)"},
+                                 "label": "toplu"},
                                 {"input": {"query": "kaynak : akis and kritik : true", "language": "kuery"},
                                  "label": "akış (canlı)"}]}}])
 
@@ -152,7 +152,7 @@ gorsel("g5-cok-iade", "En çok iade edilen 10 ürün (adet)", "dv-satis-urun", "
        [metrik(1, "sum", "iade_adet", "iade adet"), terimler(2, "urun_adi", 10, etiket="ürün")])
 
 # (6) Mağaza bazlı satış karşılaştırması (net ciro, büyükten küçüğe)
-gorsel("g6-magaza", "Mağaza bazlı satış karşılaştırması (net ciro, 05–18 Kasım)", "dv-satis-magaza", "histogram",
+gorsel("g6-magaza", "Mağaza bazlı satış karşılaştırması (net ciro)", "dv-satis-magaza", "histogram",
        xy_param("histogram", [("1", "net ciro (₺)")], "mağaza", "net ciro (₺)"),
        [metrik(1, "sum", "net_ciro", "net ciro (₺)"), terimler(2, "magaza_adi", 20, etiket="mağaza")])
 
@@ -212,7 +212,7 @@ for n, (kimlik, x, y, w, h) in enumerate(YERLESIM, 1):
     refs.append({"name": f"{n}:panel_{n}", "type": "visualization", "id": kimlik})
 nesneler.append({"type": "dashboard", "id": PANO_ID, "references": refs, "attributes": {
     "title": "Satış ve Stok Takibi",
-    "description": "BSM461 · toplu (05–18 Kasım, kaynak=toplu) ve canlı akış (kaynak=akis) sonuçları. "
+    "description": "BSM461 · toplu (kaynak=toplu) ve canlı akış (kaynak=akis) sonuçları. "
                    "Veri analiz/es_aktar.py ile MongoDB + S3 Parquet'ten eşitlenir.",
     "panelsJSON": json.dumps(paneller), "version": 1,
     "optionsJSON": json.dumps({"useMargins": True, "syncColors": False, "syncCursor": True,
